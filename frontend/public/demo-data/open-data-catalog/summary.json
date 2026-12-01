@@ -1,0 +1,27 @@
+{
+  "id": "open-data-catalog",
+  "name": "Open-Data-Catalog",
+  "repo": "opendataphilly/Open-Data-Catalog",
+  "url": "https://github.com/opendataphilly/Open-Data-Catalog",
+  "sha": "2c9e5337dcebf144466028dce25618df52cf36d2",
+  "last_commit": "2014-01-13T06:18:45-08:00",
+  "outcome": "failed",
+  "kind": null,
+  "label": "Stayed dead",
+  "reason": "no fixer left (tried: replace-vcs-dep, relax-pins, rename-package)",
+  "attempts": 3,
+  "fixers": [
+    "replace-vcs-dep",
+    "relax-pins",
+    "rename-package"
+  ],
+  "duration_s": 50.553442000004,
+  "cause_of_death": "dead-vcs-dependency",
+  "score": null,
+  "final_failure": {
+    "primary_cause": "unknown",
+    "evidence": null,
+    "fingerprint": "1229caafdd5dc07dcb4bf8aa7c01027611a98213b322265aa6c65bce8bb960be"
+  },
+  "has_autopsy": false
+}

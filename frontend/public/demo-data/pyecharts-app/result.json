@@ -1,0 +1,52 @@
+{
+  "outcome": "partial",
+  "reason": "install and compile passed; http boot failed: the app process exited before answering; last log lines: Error response from daemon: No such container: seance-svc-f7c0cd10309a",
+  "smoke_kind": "http",
+  "attempts": [
+    {
+      "number": 1,
+      "fixer_id": "preinstall-build-dep",
+      "patch_fingerprint": "70b59192857d5e87611df8091b3755acaa4f68563ff4d9089c5c1774bc9b6984",
+      "build": {
+        "install_exit": 0,
+        "compile_exit": 0,
+        "timed_out": false,
+        "duration_s": 42.47241930000018
+      },
+      "progress": true
+    }
+  ],
+  "tried": [
+    {
+      "fixer_id": "preinstall-build-dep",
+      "failure_fingerprint": "8f3ff32da6bfbcdb3b15f968bd5de5424567351b69510a03924032df8afeba30"
+    }
+  ],
+  "recipe": {
+    "pip_preinstall": [
+      "jupyter-pip",
+      "setuptools",
+      "wheel"
+    ],
+    "pip_flags": [
+      "--no-build-isolation"
+    ],
+    "base_image": "python:3.12-slim"
+  },
+  "final_failure": {
+    "primary_cause": "unknown",
+    "evidence": "the app process exited before answering; last log lines: Error response from daemon: No such container: seance-svc-f7c0cd10309a",
+    "fingerprint": "5d9b82e9a9165af8655efc02fb00eae1a7b5a3cddc99fa4ceea2f70425fb6e33"
+  },
+  "duration_s": 45.87100719998125,
+  "boot": {
+    "kind": "http",
+    "ok": false,
+    "status": "exited",
+    "detail": "the app process exited before answering; last log lines: Error response from daemon: No such container: seance-svc-f7c0cd10309a",
+    "url": "http://127.0.0.1:50988/",
+    "log_tail": [
+      "Error response from daemon: No such container: seance-svc-f7c0cd10309a"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Backend tests after agent writes",
+      "description": "Fallback: run the backend tests after the agent uses a write tool.",
+      "trigger": "PostToolUse",
+      "matcher": "write",
+      "action": {
+        "type": "command",
+        "command": "python scripts/run_tests.py"
+      },
+      "timeout": 120,
+      "enabled": true
+    }
+  ]
+}

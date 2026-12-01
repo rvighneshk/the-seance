@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Autopsy tests after agent edits",
+      "description": "Run the fast backend tests (skips slow property tests) whenever the agent saves a Python file.",
+      "trigger": "PostFileSave",
+      "matcher": "backend[\\\\/](app[\\\\/]autopsy|tests)[\\\\/].*\\.py$",
+      "action": {
+        "type": "command",
+        "command": "python scripts/run_tests.py --fast"
+      },
+      "timeout": 180,
+      "enabled": true
+    }
+  ]
+}

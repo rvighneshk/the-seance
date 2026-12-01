@@ -1,0 +1,73 @@
+##STAGE install
+Processing /work
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting django-modeldict>=1.2.0 (from gargoyle==0.11.0)
+  Downloading django-modeldict-1.4.1.tar.gz (10 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting nexus>=0.2.3 (from gargoyle==0.11.0)
+  Downloading nexus-0.3.1-py2.py3-none-any.whl.metadata (448 bytes)
+Collecting django-jsonfield<0.9.13,>=0.9.2 (from gargoyle==0.11.0)
+  Downloading django-jsonfield-0.9.12.tar.gz (11 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Downloading nexus-0.3.1-py2.py3-none-any.whl (101 kB)
+Building wheels for collected packages: gargoyle, django-jsonfield, django-modeldict
+  Building wheel for gargoyle (pyproject.toml): started
+  Building wheel for gargoyle (pyproject.toml): finished with status 'done'
+  Created wheel for gargoyle: filename=gargoyle-0.11.0-py2.py3-none-any.whl size=36647 sha256=693c92bb6bab13f7b2faaab60de95905f3a4da1a61be419338b8df8885744074
+  Stored in directory: /tmp/pip-ephem-wheel-cache-4_mr8saj/wheels/c3/be/f9/d4edc8a6a5fc130baa8821785099dbd6f21e4c903787b290b5
+  Building wheel for django-jsonfield (pyproject.toml): started
+  Building wheel for django-jsonfield (pyproject.toml): finished with status 'done'
+  Created wheel for django-jsonfield: filename=django_jsonfield-0.9.12-py3-none-any.whl size=11927 sha256=d31358a11658c7f4964435d221fe2cca669d34e37e6b5ed266e847de709705ba
+  Stored in directory: /tmp/pipcache/wheels/d1/6a/d7/ec25d6b8d06973fb0013b85e4e83106220013b8580985a4e82
+  Building wheel for django-modeldict (pyproject.toml): started
+  Building wheel for django-modeldict (pyproject.toml): finished with status 'done'
+  Created wheel for django-modeldict: filename=django_modeldict-1.4.1-py3-none-any.whl size=12960 sha256=4ae445436522eb7199ea7a9c1e879af7c56395cee21af05d78d15df102b73a11
+  Stored in directory: /tmp/pipcache/wheels/ba/f6/82/19c876fc1d7bfd34996d458b2dbdadaaad1b9be663db05cf93
+Successfully built gargoyle django-jsonfield django-modeldict
+Installing collected packages: nexus, django-modeldict, django-jsonfield, gargoyle
+Successfully installed django-jsonfield-0.9.12 django-modeldict-1.4.1 gargoyle-0.11.0 nexus-0.3.1
+##EXIT_INSTALL 0
+##STAGE compile
+./gargoyle/templatetags/gargoyle_helpers.py:49: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+  is_negative = currently.find('-') is 0
+*** Error compiling './example_project/settings.py'...
+  File "./example_project/settings.py", line 110
+    except ImportError, e:
+           ^^^^^^^^^^^^^^
+SyntaxError: multiple exception types must be parenthesized
+
+*** Error compiling './gargoyle/__init__.py'...
+  File "./gargoyle/__init__.py", line 14
+    except Exception, e:
+           ^^^^^^^^^^^^
+SyntaxError: multiple exception types must be parenthesized
+
+*** Error compiling './gargoyle/conditions.py'...
+  File "./gargoyle/conditions.py", line 155
+    except ValueError, e:
+           ^^^^^^^^^^^^^
+SyntaxError: multiple exception types must be parenthesized
+
+*** Error compiling './gargoyle/nexus_modules.py'...
+  File "./gargoyle/nexus_modules.py", line 49
+    except GargoyleException, exc:
+           ^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: multiple exception types must be parenthesized
+
+##EXIT_COMPILE 1
+

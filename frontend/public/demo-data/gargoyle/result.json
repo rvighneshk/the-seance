@@ -1,0 +1,66 @@
+{
+  "outcome": "partial",
+  "reason": "install and compile passed; exec smoke failed: exit code 1; last log lines:   File \"/work/gargoyle/manager.py\", line 2, in <module> |     from django.core.cache import get_cache | ImportError: cannot import name 'get_cache' from 'django.core.cache' (/venv/lib/python3.12/site-packages/django/core/cache/__init__.py)",
+  "smoke_kind": "exec",
+  "attempts": [
+    {
+      "number": 1,
+      "fixer_id": "py2to3",
+      "patch_fingerprint": "06bf969364c040ce13b8f445421025c1c2fee0ba15fcb29522c7f9127cbd378a",
+      "build": {
+        "install_exit": 0,
+        "compile_exit": 0,
+        "timed_out": false,
+        "duration_s": 39.171521299984306
+      },
+      "progress": true
+    }
+  ],
+  "tried": [
+    {
+      "fixer_id": "py2to3",
+      "failure_fingerprint": "f099d75646c8dfb3ce997bcf86c1bc6973092940d26ee6ab5504f23b1671f4b3"
+    }
+  ],
+  "recipe": {
+    "pip_preinstall": [],
+    "pip_flags": [],
+    "base_image": "python:3.12-slim"
+  },
+  "final_failure": {
+    "primary_cause": "unknown",
+    "evidence": "exit code 1; last log lines:   File \"/work/gargoyle/manager.py\", line 2, in <module> |     from django.core.cache import get_cache | ImportError: cannot import name 'get_cache' from 'django.core.cache' (/venv/lib/python3.12/site-packages/django/core/cache/__init__.py)",
+    "fingerprint": "76cb6d45040ddca26317e5e683d1d9de9c6701f2cdd5eff805149a3d349e34bf"
+  },
+  "duration_s": 56.4680309999967,
+  "boot": {
+    "kind": "exec",
+    "ok": false,
+    "status": "exit-code",
+    "detail": "exit code 1; last log lines:   File \"/work/gargoyle/manager.py\", line 2, in <module> |     from django.core.cache import get_cache | ImportError: cannot import name 'get_cache' from 'django.core.cache' (/venv/lib/python3.12/site-packages/django/core/cache/__init__.py)",
+    "url": null,
+    "log_tail": [
+      "Collecting Django<5,>=4.2",
+      "  Downloading django-4.2.30-py3-none-any.whl.metadata (4.2 kB)",
+      "Collecting asgiref<4,>=3.6.0 (from Django<5,>=4.2)",
+      "  Downloading asgiref-3.13.0-py3-none-any.whl.metadata (12 kB)",
+      "Collecting sqlparse>=0.3.1 (from Django<5,>=4.2)",
+      "  Downloading sqlparse-0.6.1-py3-none-any.whl.metadata (6.9 kB)",
+      "Downloading django-4.2.30-py3-none-any.whl (8.0 MB)",
+      "   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 3.7 MB/s eta 0:00:00",
+      "Downloading asgiref-3.13.0-py3-none-any.whl (27 kB)",
+      "Downloading sqlparse-0.6.1-py3-none-any.whl (51 kB)",
+      "Installing collected packages: sqlparse, asgiref, Django",
+      "Successfully installed Django-4.2.30 asgiref-3.13.0 sqlparse-0.6.1",
+      "[notice] A new release of pip is available: 25.0.1 -> 26.3",
+      "[notice] To update, run: pip install --upgrade pip",
+      "Traceback (most recent call last):",
+      "  File \"<string>\", line 1, in <module>",
+      "  File \"/work/gargoyle/__init__.py\", line 17, in <module>",
+      "    from gargoyle.manager import gargoyle",
+      "  File \"/work/gargoyle/manager.py\", line 2, in <module>",
+      "    from django.core.cache import get_cache",
+      "ImportError: cannot import name 'get_cache' from 'django.core.cache' (/venv/lib/python3.12/site-packages/django/core/cache/__init__.py)"
+    ]
+  }
+}

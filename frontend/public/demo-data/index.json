@@ -1,0 +1,127 @@
+[
+  {
+    "id": "open-data-catalog",
+    "name": "Open-Data-Catalog",
+    "repo": "opendataphilly/Open-Data-Catalog",
+    "url": "https://github.com/opendataphilly/Open-Data-Catalog",
+    "sha": "2c9e5337dcebf144466028dce25618df52cf36d2",
+    "last_commit": "2014-01-13T06:18:45-08:00",
+    "outcome": "failed",
+    "kind": null,
+    "label": "Stayed dead",
+    "reason": "no fixer left (tried: replace-vcs-dep, relax-pins, rename-package)",
+    "attempts": 3,
+    "fixers": [
+      "replace-vcs-dep",
+      "relax-pins",
+      "rename-package"
+    ],
+    "duration_s": 50.553442000004,
+    "cause_of_death": "dead-vcs-dependency",
+    "score": null,
+    "final_failure": {
+      "primary_cause": "unknown",
+      "evidence": null,
+      "fingerprint": "1229caafdd5dc07dcb4bf8aa7c01027611a98213b322265aa6c65bce8bb960be"
+    },
+    "has_autopsy": false
+  },
+  {
+    "id": "pyecharts-app",
+    "name": "pyecharts-app",
+    "repo": "pyecharts/pyecharts-app",
+    "url": "https://github.com/pyecharts/pyecharts-app",
+    "sha": "316b370622c316e49a556aab71409d79e26c0a86",
+    "last_commit": "2017-12-27T12:07:19+08:00",
+    "outcome": "partial",
+    "kind": "http",
+    "label": "Partially resurrected (installs and compiles)",
+    "reason": "install and compile passed; http boot failed: the app process exited before answering; last log lines: Error response from daemon: No such container: seance-svc-f7c0cd10309a",
+    "attempts": 1,
+    "fixers": [
+      "preinstall-build-dep"
+    ],
+    "duration_s": 45.87100719998125,
+    "cause_of_death": "undeclared-build-dependency",
+    "score": null,
+    "final_failure": {
+      "primary_cause": "unknown",
+      "evidence": "the app process exited before answering; last log lines: Error response from daemon: No such container: seance-svc-f7c0cd10309a",
+      "fingerprint": "5d9b82e9a9165af8655efc02fb00eae1a7b5a3cddc99fa4ceea2f70425fb6e33"
+    },
+    "has_autopsy": false
+  },
+  {
+    "id": "django-userena",
+    "name": "django-userena",
+    "repo": "bread-and-pepper/django-userena",
+    "url": "https://github.com/bread-and-pepper/django-userena",
+    "sha": "7dfb3d5d148127e32f217a62096d507266a3a83c",
+    "last_commit": "2016-08-24T14:09:20+02:00",
+    "outcome": "succeeded",
+    "kind": "exec",
+    "label": "Resurrected (library: install, compile, import smoke test)",
+    "reason": "library smoke test (exec) passed",
+    "attempts": 2,
+    "fixers": [
+      "relax-pins",
+      "py2to3"
+    ],
+    "duration_s": 258.8973820999963,
+    "cause_of_death": "packaging-breakage",
+    "score": null,
+    "final_failure": null,
+    "has_autopsy": false
+  },
+  {
+    "id": "channels-example",
+    "name": "channels-example",
+    "repo": "jacobian/channels-example",
+    "url": "https://github.com/jacobian/channels-example",
+    "sha": "4c3d7f3bf3f6dd35fcca76666204da9a166462a1",
+    "last_commit": "2016-05-24T12:04:57-07:00",
+    "outcome": "failed",
+    "kind": null,
+    "label": "Stayed dead",
+    "reason": "no fixer left (tried: swap-binary-wheel, relax-pins)",
+    "attempts": 2,
+    "fixers": [
+      "swap-binary-wheel",
+      "relax-pins"
+    ],
+    "duration_s": 81.19480250001652,
+    "cause_of_death": "native-build-failure",
+    "score": null,
+    "final_failure": {
+      "primary_cause": "native-build-failure",
+      "evidence": "ERROR: Failed building wheel for Twisted",
+      "fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"
+    },
+    "has_autopsy": false
+  },
+  {
+    "id": "gargoyle",
+    "name": "gargoyle",
+    "repo": "disqus/gargoyle",
+    "url": "https://github.com/disqus/gargoyle",
+    "sha": "47a79e34b093d56e11c344296d6b78854ed35f12",
+    "last_commit": "2016-02-23T13:56:10-08:00",
+    "outcome": "partial",
+    "kind": "exec",
+    "label": "Partially resurrected (installs and compiles)",
+    "reason": "install and compile passed; exec smoke failed: exit code 1; last log lines:   File \"/work/gargoyle/manager.py\", line 2, in <module> |     from django.core.cache import get_cache | ImportError: cannot import name 'get_cache' from 'django.core.cache' (/venv/lib/python3.12/site-packages/django/core/cache/__init__.py)",
+    "attempts": 1,
+    "fixers": [
+      "py2to3"
+    ],
+    "duration_s": 56.4680309999967,
+    "cause_of_death": "python2-syntax",
+    "score": null,
+    "final_failure": {
+      "primary_cause": "unknown",
+      "evidence": "exit code 1; last log lines:   File \"/work/gargoyle/manager.py\", line 2, in <module> |     from django.core.cache import get_cache | ImportError: cannot import name 'get_cache' from 'django.core.cache' (/venv/lib/python3.12/site-packages/django/core/cache/__init__.py)",
+      "fingerprint": "76cb6d45040ddca26317e5e683d1d9de9c6701f2cdd5eff805149a3d349e34bf"
+    },
+    "has_autopsy": false
+  }
+]

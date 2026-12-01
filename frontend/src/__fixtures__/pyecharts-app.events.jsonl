@@ -1,0 +1,164 @@
+{"type": "autopsy.started", "repo_url": "https://github.com/pyecharts/pyecharts-app"}
+{"type": "clone.done", "sha": "316b370622c316e49a556aab71409d79e26c0a86", "last_commit_iso": "2017-12-27T04:07:19+00:00", "days_dead": 3260, "license_file": true, "license_spdx": "MIT"}
+{"type": "scan.done", "py_files": 33, "frameworks": ["flask"], "entrypoints": ["manage.py", "Procfile"], "manifests": ["requirements.txt"], "py2_total_hits": 0}
+{"type": "build.started", "install_manifest": "requirements.txt"}
+{"type": "build.log", "line": "##STAGE install"}
+{"type": "build.log", "line": "Collecting Flask==0.12.2 (from -r requirements.txt (line 1))"}
+{"type": "build.log", "line": "  Downloading Flask-0.12.2-py2.py3-none-any.whl.metadata (1.9 kB)"}
+{"type": "build.log", "line": "Collecting Flask-Bootstrap==3.3.7.1 (from -r requirements.txt (line 2))"}
+{"type": "build.log", "line": "  Downloading Flask-Bootstrap-3.3.7.1.tar.gz (456 kB)"}
+{"type": "build.log", "line": "  Installing build dependencies: started"}
+{"type": "build.log", "line": "  Installing build dependencies: finished with status 'done'"}
+{"type": "build.log", "line": "  Getting requirements to build wheel: started"}
+{"type": "build.log", "line": "  Getting requirements to build wheel: finished with status 'done'"}
+{"type": "build.log", "line": "  Preparing metadata (pyproject.toml): started"}
+{"type": "build.log", "line": "  Preparing metadata (pyproject.toml): finished with status 'done'"}
+{"type": "build.log", "line": "Collecting pyecharts==0.2.7 (from -r requirements.txt (line 3))"}
+{"type": "build.log", "line": "  Downloading pyecharts-0.2.7.tar.gz (7.2 MB)"}
+{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 5.1 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "  Installing build dependencies: started"}
+{"type": "build.log", "line": "  Installing build dependencies: finished with status 'done'"}
+{"type": "build.log", "line": "  Getting requirements to build wheel: started"}
+{"type": "build.log", "line": "  Getting requirements to build wheel: finished with status 'error'"}
+{"type": "build.log", "line": "  error: subprocess-exited-with-error"}
+{"type": "build.log", "line": "  × Getting requirements to build wheel did not run successfully."}
+{"type": "build.log", "line": "  │ exit code: 1"}
+{"type": "build.log", "line": "  ╰─> [27 lines of output]"}
+{"type": "build.log", "line": "      Traceback (most recent call last):"}
+{"type": "build.log", "line": "        File \"<string>\", line 8, in <module>"}
+{"type": "build.log", "line": "      ModuleNotFoundError: No module named 'jupyterpip'"}
+{"type": "build.log", "line": "      During handling of the above exception, another exception occurred:"}
+{"type": "build.log", "line": "      Traceback (most recent call last):"}
+{"type": "build.log", "line": "        File \"<workspace>\", line 389, in <module>"}
+{"type": "build.log", "line": "          main()"}
+{"type": "build.log", "line": "        File \"<workspace>\", line 373, in main"}
+{"type": "build.log", "line": "          json_out[\"return_val\"] = hook(**hook_input[\"kwargs\"])"}
+{"type": "build.log", "line": "                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^"}
+{"type": "build.log", "line": "        File \"<workspace>\", line 143, in get_requires_for_build_wheel"}
+{"type": "build.log", "line": "          return hook(config_settings)"}
+{"type": "build.log", "line": "                 ^^^^^^^^^^^^^^^^^^^^^"}
+{"type": "build.log", "line": "        File \"<workspace>\", line 333, in get_requires_for_build_wheel"}
+{"type": "build.log", "line": "          return self._get_build_requires(config_settings, requirements=[])"}
+{"type": "build.log", "line": "                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"}
+{"type": "build.log", "line": "        File \"<workspace>\", line 301, in _get_build_requires"}
+{"type": "build.log", "line": "          self.run_setup()"}
+{"type": "build.log", "line": "        File \"<workspace>\", line 520, in run_setup"}
+{"type": "build.log", "line": "          super().run_setup(setup_script=setup_script)"}
+{"type": "build.log", "line": "        File \"<workspace>\", line 317, in run_setup"}
+{"type": "build.log", "line": "          exec(code, locals())  # noqa: S102 # exec is intentional here"}
+{"type": "build.log", "line": "          ^^^^^^^^^^^^^^^^^^^^"}
+{"type": "build.log", "line": "        File \"<string>\", line 10, in <module>"}
+{"type": "build.log", "line": "      ModuleNotFoundError: No module named 'pip'"}
+{"type": "build.log", "line": "      [end of output]"}
+{"type": "build.log", "line": "  note: This error originates from a subprocess, and is likely not a problem with pip."}
+{"type": "build.log", "line": "error: subprocess-exited-with-error"}
+{"type": "build.log", "line": "× Getting requirements to build wheel did not run successfully."}
+{"type": "build.log", "line": "│ exit code: 1"}
+{"type": "build.log", "line": "╰─> See above for output."}
+{"type": "build.log", "line": "note: This error originates from a subprocess, and is likely not a problem with pip."}
+{"type": "build.log", "line": "##EXIT_INSTALL 1"}
+{"type": "build.log", "line": "##STAGE compile"}
+{"type": "build.log", "line": "##EXIT_COMPILE 0"}
+{"type": "build.done", "install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 19.241580299974885}
+{"type": "classify.done", "primary_cause": "undeclared-build-dependency", "grade": "OK", "signals": [{"cause": "undeclared-build-dependency", "evidence": ["ModuleNotFoundError: No module named 'jupyterpip'", "ModuleNotFoundError: No module named 'pip'"]}], "fixer_hints": ["preinstall-build-dep", "bump-dependency"]}
+{"type": "report.ready", "report": {"repo_url": "https://github.com/pyecharts/pyecharts-app", "sha": "316b370622c316e49a556aab71409d79e26c0a86", "last_commit": "2017-12-27T04:07:19Z", "days_dead": 3260, "license_file": true, "license_spdx": "MIT", "manifests": ["requirements.txt"], "install_manifest": "requirements.txt", "frameworks": ["flask"], "entrypoints": ["manage.py", "Procfile"], "runnable": true, "py2_markers": {"print_statement": 0, "except_comma": 0, "raise_comma": 0, "octal_literal": 0, "py2_imports": 0, "py_files": 33}, "install_exit": 1, "compile_exit": 0, "syntax_errors": 0, "primary_cause": "undeclared-build-dependency", "signals": [{"cause": "undeclared-build-dependency", "evidence": ["ModuleNotFoundError: No module named 'jupyterpip'", "ModuleNotFoundError: No module named 'pip'"]}], "grade": "OK", "fixer_hints": ["preinstall-build-dep", "bump-dependency"], "alive": false, "score": 70, "score_explanation": "base=60 (OK) +10 (runnable)", "log_tail": "##STAGE install\nCollecting Flask==0.12.2 (from -r requirements.txt (line 1))\n  Downloading Flask-0.12.2-py2.py3-none-any.whl.metadata (1.9 kB)\nCollecting Flask-Bootstrap==3.3.7.1 (from -r requirements.txt (line 2))\n  Downloading Flask-Bootstrap-3.3.7.1.tar.gz (456 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting pyecharts==0.2.7 (from -r requirements.txt (line 3))\n  Downloading pyecharts-0.2.7.tar.gz (7.2 MB)\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 5.1 MB/s eta 0:00:00\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'error'\n  error: subprocess-exited-with-error\n  \n  × Getting requirements to build wheel did not run successfully.\n  │ exit code: 1\n  ╰─> [27 lines of output]\n      Traceback (most recent call last):\n        File \"<string>\", line 8, in <module>\n      ModuleNotFoundError: No module named 'jupyterpip'\n      \n      During handling of the above exception, another exception occurred:\n      \n      Traceback (most recent call last):\n        File \"<workspace>\", line 389, in <module>\n          main()\n        File \"<workspace>\", line 373, in main\n          json_out[\"return_val\"] = hook(**hook_input[\"kwargs\"])\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"<workspace>\", line 143, in get_requires_for_build_wheel\n          return hook(config_settings)\n                 ^^^^^^^^^^^^^^^^^^^^^\n        File \"<workspace>\", line 333, in get_requires_for_build_wheel\n          return self._get_build_requires(config_settings, requirements=[])\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"<workspace>\", line 301, in _get_build_requires\n          self.run_setup()\n        File \"<workspace>\", line 520, in run_setup\n          super().run_setup(setup_script=setup_script)\n        File \"<workspace>\", line 317, in run_setup\n          exec(code, locals())  # noqa: S102 # exec is intentional here\n          ^^^^^^^^^^^^^^^^^^^^\n        File \"<string>\", line 10, in <module>\n      ModuleNotFoundError: No module named 'pip'\n      [end of output]\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\nerror: subprocess-exited-with-error\n\n× Getting requirements to build wheel did not run successfully.\n│ exit code: 1\n╰─> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n##EXIT_INSTALL 1\n##STAGE compile\n##EXIT_COMPILE 0\n"}}
+{"type": "ritual.started", "sha": "316b370622c316e49a556aab71409d79e26c0a86", "primary_cause": "undeclared-build-dependency", "config": {"max_attempts": 6, "build_timeout_s": 240, "total_budget_s": 600, "boot_timeout_s": 60, "llm_enabled": false}}
+{"type": "fixer.selected", "fixer_id": "preinstall-build-dep", "failure_fingerprint": "8f3ff32da6bfbcdb3b15f968bd5de5424567351b69510a03924032df8afeba30"}
+{"type": "attempt.started", "attempt": 1, "fixer_id": "preinstall-build-dep"}
+{"type": "patch.applied", "attempt": 1, "fixer_id": "preinstall-build-dep", "description": "Preinstall build dependency jupyter-pip (import 'jupyterpip') before installing", "evidence": "ModuleNotFoundError: No module named 'jupyterpip'", "patch_fingerprint": "70b59192857d5e87611df8091b3755acaa4f68563ff4d9089c5c1774bc9b6984", "files": [], "pip_preinstall": ["jupyter-pip", "setuptools", "wheel"], "pip_flags": ["--no-build-isolation"]}
+{"type": "build.log", "line": "##STAGE install"}
+{"type": "build.log", "line": "Collecting jupyter-pip"}
+{"type": "build.log", "line": "  Downloading jupyter-pip-0.3.1.tar.gz (2.2 kB)"}
+{"type": "build.log", "line": "  Installing build dependencies: started"}
+{"type": "build.log", "line": "  Installing build dependencies: finished with status 'done'"}
+{"type": "build.log", "line": "  Getting requirements to build wheel: started"}
+{"type": "build.log", "line": "  Getting requirements to build wheel: finished with status 'done'"}
+{"type": "build.log", "line": "  Preparing metadata (pyproject.toml): started"}
+{"type": "build.log", "line": "  Preparing metadata (pyproject.toml): finished with status 'done'"}
+{"type": "build.log", "line": "Building wheels for collected packages: jupyter-pip"}
+{"type": "build.log", "line": "  Building wheel for jupyter-pip (pyproject.toml): started"}
+{"type": "build.log", "line": "  Building wheel for jupyter-pip (pyproject.toml): finished with status 'done'"}
+{"type": "build.log", "line": "  Created wheel for jupyter-pip: filename=jupyter_pip-0.3.1-py3-none-any.whl size=2711 sha256=8d1c97aa34cda36032ecc947f09b0a949361e4178695e71f4a3dbf27796c3996"}
+{"type": "build.log", "line": "  Stored in directory: <workspace>"}
+{"type": "build.log", "line": "Successfully built jupyter-pip"}
+{"type": "build.log", "line": "Installing collected packages: jupyter-pip"}
+{"type": "build.log", "line": "Successfully installed jupyter-pip-0.3.1"}
+{"type": "build.log", "line": "Collecting setuptools"}
+{"type": "build.log", "line": "  Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)"}
+{"type": "build.log", "line": "Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)"}
+{"type": "build.log", "line": "Installing collected packages: setuptools"}
+{"type": "build.log", "line": "Successfully installed setuptools-84.2.1"}
+{"type": "build.log", "line": "Collecting wheel"}
+{"type": "build.log", "line": "  Downloading wheel-0.48.0-py3-none-any.whl.metadata (2.3 kB)"}
+{"type": "build.log", "line": "Collecting packaging>=24.0 (from wheel)"}
+{"type": "build.log", "line": "  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)"}
+{"type": "build.log", "line": "Downloading wheel-0.48.0-py3-none-any.whl (33 kB)"}
+{"type": "build.log", "line": "Downloading packaging-26.4-py3-none-any.whl (140 kB)"}
+{"type": "build.log", "line": "Installing collected packages: packaging, wheel"}
+{"type": "build.log", "line": "Successfully installed packaging-26.4 wheel-0.48.0"}
+{"type": "build.log", "line": "Collecting Flask==0.12.2 (from -r requirements.txt (line 1))"}
+{"type": "build.log", "line": "  Downloading Flask-0.12.2-py2.py3-none-any.whl.metadata (1.9 kB)"}
+{"type": "build.log", "line": "Collecting Flask-Bootstrap==3.3.7.1 (from -r requirements.txt (line 2))"}
+{"type": "build.log", "line": "  Downloading Flask-Bootstrap-3.3.7.1.tar.gz (456 kB)"}
+{"type": "build.log", "line": "  Preparing metadata (setup.py): started"}
+{"type": "build.log", "line": "  Preparing metadata (setup.py): finished with status 'done'"}
+{"type": "build.log", "line": "Collecting pyecharts==0.2.7 (from -r requirements.txt (line 3))"}
+{"type": "build.log", "line": "  Downloading pyecharts-0.2.7.tar.gz (7.2 MB)"}
+{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 5.1 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "  Preparing metadata (setup.py): started"}
+{"type": "build.log", "line": "  Preparing metadata (setup.py): finished with status 'done'"}
+{"type": "build.log", "line": "Collecting gunicorn==19.7.1 (from -r requirements.txt (line 4))"}
+{"type": "build.log", "line": "  Downloading gunicorn-19.7.1-py2.py3-none-any.whl.metadata (2.7 kB)"}
+{"type": "build.log", "line": "Collecting Jinja2>=2.4 (from Flask==0.12.2->-r requirements.txt (line 1))"}
+{"type": "build.log", "line": "  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)"}
+{"type": "build.log", "line": "Collecting Werkzeug>=0.7 (from Flask==0.12.2->-r requirements.txt (line 1))"}
+{"type": "build.log", "line": "  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)"}
+{"type": "build.log", "line": "Collecting click>=2.0 (from Flask==0.12.2->-r requirements.txt (line 1))"}
+{"type": "build.log", "line": "  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)"}
+{"type": "build.log", "line": "Collecting itsdangerous>=0.21 (from Flask==0.12.2->-r requirements.txt (line 1))"}
+{"type": "build.log", "line": "  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)"}
+{"type": "build.log", "line": "Collecting dominate (from Flask-Bootstrap==3.3.7.1->-r requirements.txt (line 2))"}
+{"type": "build.log", "line": "  Downloading dominate-3.1.0-py3-none-any.whl.metadata (13 kB)"}
+{"type": "build.log", "line": "Collecting visitor (from Flask-Bootstrap==3.3.7.1->-r requirements.txt (line 2))"}
+{"type": "build.log", "line": "  Downloading visitor-0.1.3.tar.gz (3.3 kB)"}
+{"type": "build.log", "line": "  Preparing metadata (setup.py): started"}
+{"type": "build.log", "line": "  Preparing metadata (setup.py): finished with status 'done'"}
+{"type": "build.log", "line": "Collecting pillow (from pyecharts==0.2.7->-r requirements.txt (line 3))"}
+{"type": "build.log", "line": "  Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)"}
+{"type": "build.log", "line": "Collecting future (from pyecharts==0.2.7->-r requirements.txt (line 3))"}
+{"type": "build.log", "line": "  Downloading future-1.0.0-py3-none-any.whl.metadata (4.0 kB)"}
+{"type": "build.log", "line": "Requirement already satisfied: jupyter-pip>=0.3.1 in /venv/lib/python3.12/site-packages (from pyecharts==0.2.7->-r requirements.txt (line 3)) (0.3.1)"}
+{"type": "build.log", "line": "Collecting MarkupSafe>=2.0 (from Jinja2>=2.4->Flask==0.12.2->-r requirements.txt (line 1))"}
+{"type": "build.log", "line": "  Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)"}
+{"type": "build.log", "line": "Downloading Flask-0.12.2-py2.py3-none-any.whl (83 kB)"}
+{"type": "build.log", "line": "Downloading gunicorn-19.7.1-py2.py3-none-any.whl (111 kB)"}
+{"type": "build.log", "line": "Downloading click-8.5.1-py3-none-any.whl (126 kB)"}
+{"type": "build.log", "line": "Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)"}
+{"type": "build.log", "line": "Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)"}
+{"type": "build.log", "line": "Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)"}
+{"type": "build.log", "line": "Downloading dominate-3.1.0-py3-none-any.whl (27 kB)"}
+{"type": "build.log", "line": "Downloading future-1.0.0-py3-none-any.whl (491 kB)"}
+{"type": "build.log", "line": "Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)"}
+{"type": "build.log", "line": "   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 5.4 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)"}
+{"type": "build.log", "line": "Building wheels for collected packages: Flask-Bootstrap, pyecharts, visitor"}
+{"type": "build.log", "line": "  Building wheel for Flask-Bootstrap (setup.py): started"}
+{"type": "build.log", "line": "  Building wheel for Flask-Bootstrap (setup.py): finished with status 'done'"}
+{"type": "build.log", "line": "  Created wheel for Flask-Bootstrap: filename=flask_bootstrap-3.3.7.1-py3-none-any.whl size=460170 sha256=7495f4dc4264d366627b8b6871d9b40a4506613b85c921f3907a4d67e1cc8220"}
+{"type": "build.log", "line": "  Stored in directory: <workspace>"}
+{"type": "build.log", "line": "  Building wheel for pyecharts (setup.py): started"}
+{"type": "build.log", "line": "  Building wheel for pyecharts (setup.py): finished with status 'done'"}
+{"type": "build.log", "line": "  Created wheel for pyecharts: filename=pyecharts-0.2.7-py2.py3-none-any.whl size=7625254 sha256=2a9bb101708ac53ce80b72f2e1c107aa38210fad35430eadb049125f410d81ae"}
+{"type": "build.log", "line": "  Stored in directory: <workspace>"}
+{"type": "build.log", "line": "  Building wheel for visitor (setup.py): started"}
+{"type": "build.log", "line": "  Building wheel for visitor (setup.py): finished with status 'done'"}
+{"type": "build.log", "line": "  Created wheel for visitor: filename=visitor-0.1.3-py3-none-any.whl size=3999 sha256=989462f47c2f5ae4de2bdbea990d028b656872a03e640f1a95eca86f4c0502ee"}
+{"type": "build.log", "line": "  Stored in directory: <workspace>"}
+{"type": "build.log", "line": "Successfully built Flask-Bootstrap pyecharts visitor"}
+{"type": "build.log", "line": "Installing collected packages: visitor, gunicorn, pillow, MarkupSafe, itsdangerous, future, dominate, click, Werkzeug, Jinja2, pyecharts, Flask, Flask-Bootstrap"}
+{"type": "build.log", "line": "Successfully installed Flask-0.12.2 Flask-Bootstrap-3.3.7.1 Jinja2-3.1.6 MarkupSafe-3.0.4 Werkzeug-3.1.9 click-8.5.1 dominate-3.1.0 future-1.0.0 gunicorn-19.7.1 itsdangerous-2.2.0 pillow-13.0.0 pyecharts-0.2.7 visitor-0.1.3"}
+{"type": "build.log", "line": "##EXIT_INSTALL 0"}
+{"type": "build.log", "line": "##STAGE compile"}
+{"type": "build.log", "line": "##EXIT_COMPILE 0"}
+{"type": "build.result", "attempt": 1, "install_exit": 0, "compile_exit": 0, "timed_out": false, "duration_s": 29.45368600002257, "primary_cause": null, "failure_fingerprint": null}
+{"type": "ritual.finished", "result": {"outcome": "partial", "reason": "install and compile passed; boot failed: boot not configured for this tomb (smoke_test.command is null)", "attempts": [{"number": 1, "fixer_id": "preinstall-build-dep", "patch_fingerprint": "70b59192857d5e87611df8091b3755acaa4f68563ff4d9089c5c1774bc9b6984", "build": {"install_exit": 0, "compile_exit": 0, "timed_out": false, "duration_s": 29.45368600002257}, "progress": true}], "tried": [{"fixer_id": "preinstall-build-dep", "failure_fingerprint": "8f3ff32da6bfbcdb3b15f968bd5de5424567351b69510a03924032df8afeba30"}], "recipe": {"pip_preinstall": ["jupyter-pip", "setuptools", "wheel"], "pip_flags": ["--no-build-isolation"], "base_image": "python:3.12-slim"}, "final_failure": {"primary_cause": "unknown", "evidence": "boot not configured for this tomb (smoke_test.command is null)", "fingerprint": "0b784f8dc99f898a7fdec52a2ae1aeafb3f4e227104568613f958fb7e878d4e1"}, "duration_s": 29.673082699999213}}

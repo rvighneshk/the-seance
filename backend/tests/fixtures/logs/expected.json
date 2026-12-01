@@ -1,0 +1,72 @@
+{
+  "Open-Data-Catalog.log": {
+    "primary": "dead-vcs-dependency",
+    "signals": [
+      "dead-vcs-dependency"
+    ]
+  },
+  "pyecharts-app.log": {
+    "primary": "undeclared-build-dependency",
+    "signals": [
+      "undeclared-build-dependency"
+    ]
+  },
+  "django-userena.log": {
+    "primary": "packaging-breakage",
+    "signals": [
+      "python2-syntax",
+      "packaging-breakage"
+    ]
+  },
+  "channels-example.log": {
+    "primary": "native-build-failure",
+    "signals": [
+      "native-build-failure"
+    ]
+  },
+  "gargoyle.log": {
+    "primary": "python2-syntax",
+    "signals": [
+      "python2-syntax"
+    ]
+  },
+  "timeout_synthetic.log": {
+    "primary": "install-timeout",
+    "signals": [
+      "install-timeout"
+    ]
+  },
+  "empty_output_synthetic.log": {
+    "primary": "tool-error",
+    "signals": []
+  },
+  "removed_stdlib_synthetic.log": {
+    "primary": "removed-stdlib",
+    "signals": [
+      "removed-stdlib",
+      "undeclared-build-dependency"
+    ]
+  },
+  "package_not_found_synthetic.log": {
+    "primary": "package-not-found",
+    "signals": [
+      "package-not-found"
+    ]
+  },
+  "unknown_synthetic.log": {
+    "primary": "unknown",
+    "signals": []
+  },
+  "django-base-template.log": {
+    "primary": "unknown",
+    "signals": []
+  },
+  "flask-sslify.log": {
+    "primary": "unknown",
+    "signals": []
+  },
+  "drf_openapi.log": {
+    "primary": "unknown",
+    "signals": []
+  }
+}

@@ -1,0 +1,872 @@
+{
+  "$defs": {
+    "Attempt": {
+      "description": "One applied patch and what the rebuild showed.",
+      "properties": {
+        "number": {
+          "minimum": 1,
+          "title": "Number",
+          "type": "integer"
+        },
+        "fixer_id": {
+          "minLength": 1,
+          "title": "Fixer Id",
+          "type": "string"
+        },
+        "patch_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Patch Fingerprint",
+          "type": "string"
+        },
+        "build": {
+          "$ref": "#/$defs/BuildSummary"
+        },
+        "progress": {
+          "description": "True when the failure fingerprint changed (or the build passed).",
+          "title": "Progress",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "number",
+        "fixer_id",
+        "patch_fingerprint",
+        "build",
+        "progress"
+      ],
+      "title": "Attempt",
+      "type": "object"
+    },
+    "AttemptBuildResult": {
+      "description": "``build.result``: the rebuild after an attempt, with the new classification.",
+      "properties": {
+        "type": {
+          "const": "build.result",
+          "default": "build.result",
+          "title": "Type",
+          "type": "string"
+        },
+        "attempt": {
+          "minimum": 1,
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "install_exit": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Install Exit"
+        },
+        "compile_exit": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Compile Exit"
+        },
+        "timed_out": {
+          "default": false,
+          "title": "Timed Out",
+          "type": "boolean"
+        },
+        "duration_s": {
+          "minimum": 0,
+          "title": "Duration S",
+          "type": "number"
+        },
+        "primary_cause": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "None when install and compile passed.",
+          "title": "Primary Cause"
+        },
+        "failure_fingerprint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Failure Fingerprint"
+        }
+      },
+      "required": [
+        "attempt",
+        "duration_s"
+      ],
+      "title": "AttemptBuildResult",
+      "type": "object"
+    },
+    "AttemptStarted": {
+      "properties": {
+        "type": {
+          "const": "attempt.started",
+          "default": "attempt.started",
+          "title": "Type",
+          "type": "string"
+        },
+        "attempt": {
+          "minimum": 1,
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "fixer_id": {
+          "title": "Fixer Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "attempt",
+        "fixer_id"
+      ],
+      "title": "AttemptStarted",
+      "type": "object"
+    },
+    "BootResult": {
+      "properties": {
+        "type": {
+          "const": "boot.result",
+          "default": "boot.result",
+          "title": "Type",
+          "type": "string"
+        },
+        "kind": {
+          "default": "http",
+          "enum": [
+            "http",
+            "exec"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ok": {
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "http_status": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Http Status"
+        },
+        "timed_out": {
+          "default": false,
+          "title": "Timed Out",
+          "type": "boolean"
+        },
+        "duration_s": {
+          "minimum": 0,
+          "title": "Duration S",
+          "type": "number"
+        },
+        "log_tail": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 80,
+          "title": "Log Tail",
+          "type": "array"
+        }
+      },
+      "required": [
+        "ok",
+        "duration_s"
+      ],
+      "title": "BootResult",
+      "type": "object"
+    },
+    "BootStarted": {
+      "properties": {
+        "type": {
+          "const": "boot.started",
+          "default": "boot.started",
+          "title": "Type",
+          "type": "string"
+        },
+        "kind": {
+          "default": "http",
+          "enum": [
+            "http",
+            "exec"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "command": {
+          "title": "Command",
+          "type": "string"
+        },
+        "url_path": {
+          "title": "Url Path",
+          "type": "string"
+        },
+        "boot_timeout_s": {
+          "exclusiveMinimum": 0,
+          "title": "Boot Timeout S",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "command",
+        "url_path",
+        "boot_timeout_s"
+      ],
+      "title": "BootStarted",
+      "type": "object"
+    },
+    "BuildLog": {
+      "description": "One line of streaming build output (scrubbed).",
+      "properties": {
+        "type": {
+          "const": "build.log",
+          "default": "build.log",
+          "title": "Type",
+          "type": "string"
+        },
+        "line": {
+          "title": "Line",
+          "type": "string"
+        }
+      },
+      "required": [
+        "line"
+      ],
+      "title": "BuildLog",
+      "type": "object"
+    },
+    "BuildRecipe": {
+      "description": "Extra steps for the build: requirements installed first, pip flags, base image.",
+      "properties": {
+        "pip_preinstall": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Pip Preinstall",
+          "type": "array"
+        },
+        "pip_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Pip Flags",
+          "type": "array"
+        },
+        "base_image": {
+          "default": "python:3.12-slim",
+          "title": "Base Image",
+          "type": "string"
+        }
+      },
+      "title": "BuildRecipe",
+      "type": "object"
+    },
+    "BuildSummary": {
+      "description": "What one rebuild did, without the log.",
+      "properties": {
+        "install_exit": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Install Exit"
+        },
+        "compile_exit": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Compile Exit"
+        },
+        "timed_out": {
+          "default": false,
+          "title": "Timed Out",
+          "type": "boolean"
+        },
+        "duration_s": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Duration S",
+          "type": "number"
+        }
+      },
+      "title": "BuildSummary",
+      "type": "object"
+    },
+    "FailureSummary": {
+      "description": "The failure the Ritual ended on (or last saw).",
+      "properties": {
+        "primary_cause": {
+          "title": "Primary Cause",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "First scrubbed evidence line.",
+          "title": "Evidence"
+        },
+        "fingerprint": {
+          "title": "Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "primary_cause",
+        "fingerprint"
+      ],
+      "title": "FailureSummary",
+      "type": "object"
+    },
+    "FixerSelected": {
+      "properties": {
+        "type": {
+          "const": "fixer.selected",
+          "default": "fixer.selected",
+          "title": "Type",
+          "type": "string"
+        },
+        "fixer_id": {
+          "title": "Fixer Id",
+          "type": "string"
+        },
+        "failure_fingerprint": {
+          "title": "Failure Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fixer_id",
+        "failure_fingerprint"
+      ],
+      "title": "FixerSelected",
+      "type": "object"
+    },
+    "LLMCompleted": {
+      "description": "Sizes and status only; the response text is never part of an event.",
+      "properties": {
+        "type": {
+          "const": "llm.completed",
+          "default": "llm.completed",
+          "title": "Type",
+          "type": "string"
+        },
+        "call": {
+          "minimum": 1,
+          "title": "Call",
+          "type": "integer"
+        },
+        "ok": {
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "output_chars": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Output Chars",
+          "type": "integer"
+        },
+        "edits": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Edits",
+          "type": "integer"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Short scrubbed error class/message, if any.",
+          "title": "Error"
+        }
+      },
+      "required": [
+        "call",
+        "ok"
+      ],
+      "title": "LLMCompleted",
+      "type": "object"
+    },
+    "LLMRequested": {
+      "description": "Sizes only; the prompt text is never part of an event.",
+      "properties": {
+        "type": {
+          "const": "llm.requested",
+          "default": "llm.requested",
+          "title": "Type",
+          "type": "string"
+        },
+        "call": {
+          "description": "1-based call number within this Ritual.",
+          "minimum": 1,
+          "title": "Call",
+          "type": "integer"
+        },
+        "input_chars": {
+          "minimum": 0,
+          "title": "Input Chars",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "call",
+        "input_chars"
+      ],
+      "title": "LLMRequested",
+      "type": "object"
+    },
+    "Outcome": {
+      "description": "How a Ritual ended.",
+      "enum": [
+        "succeeded",
+        "partial",
+        "failed"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "PatchApplied": {
+      "properties": {
+        "type": {
+          "const": "patch.applied",
+          "default": "patch.applied",
+          "title": "Type",
+          "type": "string"
+        },
+        "attempt": {
+          "minimum": 1,
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "fixer_id": {
+          "title": "Fixer Id",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence": {
+          "title": "Evidence",
+          "type": "string"
+        },
+        "patch_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Patch Fingerprint",
+          "type": "string"
+        },
+        "files": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Files",
+          "type": "array"
+        },
+        "pip_preinstall": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Pip Preinstall",
+          "type": "array"
+        },
+        "pip_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Pip Flags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "attempt",
+        "fixer_id",
+        "description",
+        "evidence",
+        "patch_fingerprint"
+      ],
+      "title": "PatchApplied",
+      "type": "object"
+    },
+    "PatchNoop": {
+      "properties": {
+        "type": {
+          "const": "patch.noop",
+          "default": "patch.noop",
+          "title": "Type",
+          "type": "string"
+        },
+        "fixer_id": {
+          "title": "Fixer Id",
+          "type": "string"
+        },
+        "failure_fingerprint": {
+          "title": "Failure Fingerprint",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "no-patch",
+            "no-change",
+            "rejected"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        }
+      },
+      "required": [
+        "fixer_id",
+        "failure_fingerprint",
+        "reason"
+      ],
+      "title": "PatchNoop",
+      "type": "object"
+    },
+    "ProgressChanged": {
+      "properties": {
+        "type": {
+          "const": "progress.changed",
+          "default": "progress.changed",
+          "title": "Type",
+          "type": "string"
+        },
+        "attempt": {
+          "minimum": 1,
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "progress": {
+          "title": "Progress",
+          "type": "boolean"
+        },
+        "previous_fingerprint": {
+          "title": "Previous Fingerprint",
+          "type": "string"
+        },
+        "failure_fingerprint": {
+          "title": "Failure Fingerprint",
+          "type": "string"
+        },
+        "reverted": {
+          "default": false,
+          "description": "True when an ineffective patch was reverted.",
+          "title": "Reverted",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "attempt",
+        "progress",
+        "previous_fingerprint",
+        "failure_fingerprint"
+      ],
+      "title": "ProgressChanged",
+      "type": "object"
+    },
+    "RitualConfig": {
+      "additionalProperties": false,
+      "description": "Loop limits. Defaults are overridable per tomb (see ``config_from_manifest_entry``).",
+      "properties": {
+        "max_attempts": {
+          "default": 6,
+          "description": "Maximum fixer attempts.",
+          "exclusiveMinimum": 0,
+          "title": "Max Attempts",
+          "type": "integer"
+        },
+        "build_timeout_s": {
+          "default": 240,
+          "description": "Per-build timeout.",
+          "exclusiveMinimum": 0,
+          "title": "Build Timeout S",
+          "type": "integer"
+        },
+        "total_budget_s": {
+          "default": 600,
+          "description": "Wall-clock budget for the Ritual.",
+          "exclusiveMinimum": 0,
+          "title": "Total Budget S",
+          "type": "integer"
+        },
+        "boot_timeout_s": {
+          "default": 60,
+          "description": "Time allowed for the app to answer.",
+          "exclusiveMinimum": 0,
+          "title": "Boot Timeout S",
+          "type": "integer"
+        },
+        "llm_enabled": {
+          "default": false,
+          "description": "Offer the LLM fixer as a last resort.",
+          "title": "Llm Enabled",
+          "type": "boolean"
+        }
+      },
+      "title": "RitualConfig",
+      "type": "object"
+    },
+    "RitualFinished": {
+      "properties": {
+        "type": {
+          "const": "ritual.finished",
+          "default": "ritual.finished",
+          "title": "Type",
+          "type": "string"
+        },
+        "result": {
+          "$ref": "#/$defs/RitualResult"
+        }
+      },
+      "required": [
+        "result"
+      ],
+      "title": "RitualFinished",
+      "type": "object"
+    },
+    "RitualResult": {
+      "description": "Final record of a Ritual, honest about what stopped it.",
+      "properties": {
+        "outcome": {
+          "$ref": "#/$defs/Outcome"
+        },
+        "reason": {
+          "description": "Plain-text reason, for example 'booted', 'library smoke test (exec) passed' or 'no fixer left'.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "smoke_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "http",
+                "exec"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Kind of the boot-stage smoke test that ran; null when it did not run or is not configured.",
+          "title": "Smoke Kind"
+        },
+        "attempts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Attempt"
+          },
+          "title": "Attempts",
+          "type": "array"
+        },
+        "tried": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TriedPair"
+          },
+          "title": "Tried",
+          "type": "array"
+        },
+        "recipe": {
+          "$ref": "#/$defs/BuildRecipe"
+        },
+        "final_failure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FailureSummary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "duration_s": {
+          "minimum": 0,
+          "title": "Duration S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "outcome",
+        "reason",
+        "duration_s"
+      ],
+      "title": "RitualResult",
+      "type": "object"
+    },
+    "RitualStarted": {
+      "properties": {
+        "type": {
+          "const": "ritual.started",
+          "default": "ritual.started",
+          "title": "Type",
+          "type": "string"
+        },
+        "sha": {
+          "pattern": "^[0-9a-f]{40}$",
+          "title": "Sha",
+          "type": "string"
+        },
+        "primary_cause": {
+          "title": "Primary Cause",
+          "type": "string"
+        },
+        "config": {
+          "$ref": "#/$defs/RitualConfig"
+        }
+      },
+      "required": [
+        "sha",
+        "primary_cause",
+        "config"
+      ],
+      "title": "RitualStarted",
+      "type": "object"
+    },
+    "TriedPair": {
+      "description": "A (fixer, failure fingerprint) pair that must not be tried again.",
+      "properties": {
+        "fixer_id": {
+          "title": "Fixer Id",
+          "type": "string"
+        },
+        "failure_fingerprint": {
+          "title": "Failure Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fixer_id",
+        "failure_fingerprint"
+      ],
+      "title": "TriedPair",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "attempt.started": "#/$defs/AttemptStarted",
+      "boot.result": "#/$defs/BootResult",
+      "boot.started": "#/$defs/BootStarted",
+      "build.log": "#/$defs/BuildLog",
+      "build.result": "#/$defs/AttemptBuildResult",
+      "fixer.selected": "#/$defs/FixerSelected",
+      "llm.completed": "#/$defs/LLMCompleted",
+      "llm.requested": "#/$defs/LLMRequested",
+      "patch.applied": "#/$defs/PatchApplied",
+      "patch.noop": "#/$defs/PatchNoop",
+      "progress.changed": "#/$defs/ProgressChanged",
+      "ritual.finished": "#/$defs/RitualFinished",
+      "ritual.started": "#/$defs/RitualStarted"
+    },
+    "propertyName": "type"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/RitualStarted"
+    },
+    {
+      "$ref": "#/$defs/AttemptStarted"
+    },
+    {
+      "$ref": "#/$defs/FixerSelected"
+    },
+    {
+      "$ref": "#/$defs/PatchApplied"
+    },
+    {
+      "$ref": "#/$defs/PatchNoop"
+    },
+    {
+      "$ref": "#/$defs/BuildLog"
+    },
+    {
+      "$ref": "#/$defs/AttemptBuildResult"
+    },
+    {
+      "$ref": "#/$defs/ProgressChanged"
+    },
+    {
+      "$ref": "#/$defs/LLMRequested"
+    },
+    {
+      "$ref": "#/$defs/LLMCompleted"
+    },
+    {
+      "$ref": "#/$defs/BootStarted"
+    },
+    {
+      "$ref": "#/$defs/BootResult"
+    },
+    {
+      "$ref": "#/$defs/RitualFinished"
+    }
+  ]
+}

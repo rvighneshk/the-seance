@@ -1,0 +1,11 @@
+{
+  "pip_preinstall": [
+    "jupyter-pip",
+    "setuptools",
+    "wheel"
+  ],
+  "pip_flags": [
+    "--no-build-isolation"
+  ],
+  "base_image": "python:3.12-slim"
+}

@@ -1,0 +1,58 @@
+{
+  "outcome": "succeeded",
+  "reason": "library smoke test (exec) passed",
+  "smoke_kind": "exec",
+  "attempts": [
+    {
+      "number": 1,
+      "fixer_id": "relax-pins",
+      "patch_fingerprint": "e1cc33bcae2a0bda19c54bbe1fc720ff9f1b9432958799e8b4e63b3d256c3026",
+      "build": {
+        "install_exit": 0,
+        "compile_exit": 1,
+        "timed_out": false,
+        "duration_s": 123.4309744000202
+      },
+      "progress": true
+    },
+    {
+      "number": 2,
+      "fixer_id": "py2to3",
+      "patch_fingerprint": "1b6bcf53cef0ebbfb24004e42303cca081335a2509530aaee58c36e5c6d3e351",
+      "build": {
+        "install_exit": 0,
+        "compile_exit": 0,
+        "timed_out": false,
+        "duration_s": 126.0539213999873
+      },
+      "progress": true
+    }
+  ],
+  "tried": [
+    {
+      "fixer_id": "relax-pins",
+      "failure_fingerprint": "cdb278ec2a7fadad57219f4617e6f23dc0ba9b88be3eed1a758948b09578da0f"
+    },
+    {
+      "fixer_id": "py2to3",
+      "failure_fingerprint": "91044eb6dd93be16fcb66f414bc9aaf7cbcc793adbad94ef0bd8ac0729e81bf8"
+    }
+  ],
+  "recipe": {
+    "pip_preinstall": [],
+    "pip_flags": [],
+    "base_image": "python:3.12-slim"
+  },
+  "final_failure": null,
+  "duration_s": 258.8973820999963,
+  "boot": {
+    "kind": "exec",
+    "ok": true,
+    "status": "ok",
+    "detail": "exec smoke passed",
+    "url": null,
+    "log_tail": [
+      "userena imported"
+    ]
+  }
+}

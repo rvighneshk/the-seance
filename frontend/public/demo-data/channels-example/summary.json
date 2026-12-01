@@ -1,0 +1,26 @@
+{
+  "id": "channels-example",
+  "name": "channels-example",
+  "repo": "jacobian/channels-example",
+  "url": "https://github.com/jacobian/channels-example",
+  "sha": "4c3d7f3bf3f6dd35fcca76666204da9a166462a1",
+  "last_commit": "2016-05-24T12:04:57-07:00",
+  "outcome": "failed",
+  "kind": null,
+  "label": "Stayed dead",
+  "reason": "no fixer left (tried: swap-binary-wheel, relax-pins)",
+  "attempts": 2,
+  "fixers": [
+    "swap-binary-wheel",
+    "relax-pins"
+  ],
+  "duration_s": 81.19480250001652,
+  "cause_of_death": "native-build-failure",
+  "score": null,
+  "final_failure": {
+    "primary_cause": "native-build-failure",
+    "evidence": "ERROR: Failed building wheel for Twisted",
+    "fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"
+  },
+  "has_autopsy": false
+}

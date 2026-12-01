@@ -1,0 +1,25 @@
+{
+  "id": "pyecharts-app",
+  "name": "pyecharts-app",
+  "repo": "pyecharts/pyecharts-app",
+  "url": "https://github.com/pyecharts/pyecharts-app",
+  "sha": "316b370622c316e49a556aab71409d79e26c0a86",
+  "last_commit": "2017-12-27T12:07:19+08:00",
+  "outcome": "partial",
+  "kind": "http",
+  "label": "Partially resurrected (installs and compiles)",
+  "reason": "install and compile passed; http boot failed: the app process exited before answering; last log lines: Error response from daemon: No such container: seance-svc-f7c0cd10309a",
+  "attempts": 1,
+  "fixers": [
+    "preinstall-build-dep"
+  ],
+  "duration_s": 45.87100719998125,
+  "cause_of_death": "undeclared-build-dependency",
+  "score": null,
+  "final_failure": {
+    "primary_cause": "unknown",
+    "evidence": "the app process exited before answering; last log lines: Error response from daemon: No such container: seance-svc-f7c0cd10309a",
+    "fingerprint": "5d9b82e9a9165af8655efc02fb00eae1a7b5a3cddc99fa4ceea2f70425fb6e33"
+  },
+  "has_autopsy": false
+}

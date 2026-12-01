@@ -1,0 +1,20 @@
+##STAGE install
+Collecting fabric==1.8.0
+  Downloading Fabric-1.8.0.tar.gz (234 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'error'
+  error: subprocess-exited-with-error
+
+  x python setup.py egg_info did not run successfully.
+  | exit code: 1
+  +-> [8 lines of output]
+      Traceback (most recent call last):
+        File "<string>", line 2, in <module>
+        File "<pip-setuptools-caller>", line 14, in <module>
+        File "/tmp/pip-install-abc/fabric_abc/setup.py", line 5, in <module>
+          from distutils.core import setup
+      ModuleNotFoundError: No module named 'distutils'
+      [end of output]
+##EXIT_INSTALL 1
+##STAGE compile
+##EXIT_COMPILE 0

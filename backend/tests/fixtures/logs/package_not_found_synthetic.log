@@ -1,0 +1,9 @@
+##STAGE install
+Collecting flask==0.10.1
+  Using cached Flask-0.10.1.tar.gz (544 kB)
+Collecting vanished-package==0.3
+ERROR: Could not find a version that satisfies the requirement vanished-package==0.3 (from versions: none)
+ERROR: No matching distribution found for vanished-package==0.3
+##EXIT_INSTALL 1
+##STAGE compile
+##EXIT_COMPILE 0

@@ -1,0 +1,147 @@
+diff --git a/example_project/settings.py b/example_project/settings.py
+index b53943c..3ef6110 100644
+--- a/example_project/settings.py
++++ b/example_project/settings.py
+@@ -107,5 +107,5 @@ INSTALLED_APPS = (
+ 
+ try:
+     from local_settings import *
+-except ImportError, e:
+-    print e
+\ No newline at end of file
++except ImportError as e:
++    print(e)
+\ No newline at end of file
+diff --git a/gargoyle/__init__.py b/gargoyle/__init__.py
+index 0de559a..357d856 100644
+--- a/gargoyle/__init__.py
++++ b/gargoyle/__init__.py
+@@ -11,7 +11,7 @@ __all__ = ('gargoyle', 'ConditionSet', 'autodiscover', 'VERSION')
+ try:
+     VERSION = __import__('pkg_resources') \
+         .get_distribution('gargoyle').version
+-except Exception, e:
++except Exception as e:
+     VERSION = 'unknown'
+ 
+ from gargoyle.manager import gargoyle
+diff --git a/gargoyle/conditions.py b/gargoyle/conditions.py
+index f3c4e1d..5e3d376 100644
+--- a/gargoyle/conditions.py
++++ b/gargoyle/conditions.py
+@@ -45,7 +45,7 @@ class Field(object):
+         value = data.get(self.name)
+         if value:
+             value = self.clean(value)
+-            assert isinstance(value, basestring), 'clean methods must return strings'
++            assert isinstance(value, str), 'clean methods must return strings'
+         return value
+ 
+     def clean(self, value):
+@@ -89,13 +89,13 @@ class Range(Field):
+         return value >= condition[0] and value <= condition[1]
+ 
+     def validate(self, data):
+-        value = filter(None, [data.get(self.name + '[min]'), data.get(self.name + '[max]')]) or None
++        value = [_f for _f in [data.get(self.name + '[min]'), data.get(self.name + '[max]')] if _f] or None
+         return self.clean(value)
+ 
+     def clean(self, value):
+         if value:
+             try:
+-                map(int, value)
++                list(map(int, value))
+             except (TypeError, ValueError):
+                 raise ValidationError('You must enter valid integer values.')
+         return '-'.join(value)
+@@ -115,7 +115,7 @@ class Percent(Range):
+     default_help_text = 'Enter two ranges. e.g. 0-50 is lower 50%'
+ 
+     def is_active(self, condition, value):
+-        condition = map(int, condition.split('-'))
++        condition = list(map(int, condition.split('-')))
+         mod = value % 100
+         return mod >= condition[0] and mod <= condition[1]
+ 
+@@ -152,7 +152,7 @@ class AbstractDate(Field):
+     def clean(self, value):
+         try:
+             date = self.str_to_date(value)
+-        except ValueError, e:
++        except ValueError as e:
+             raise ValidationError("Date must be a valid date in the format YYYY-MM-DD.\n(%s)" % e.message)
+ 
+         return date.strftime(self.DATE_FORMAT)
+@@ -199,7 +199,7 @@ class ConditionSetBase(type):
+             if fields:
+                 attrs['fields'].update(fields)
+ 
+-        for field_name, obj in attrs.items():
++        for field_name, obj in list(attrs.items()):
+             if isinstance(obj, Field):
+                 field = attrs.pop(field_name)
+                 field.set_values(field_name)
+@@ -210,9 +210,7 @@ class ConditionSetBase(type):
+         return instance
+ 
+ 
+-class ConditionSet(object):
+-    __metaclass__ = ConditionSetBase
+-
++class ConditionSet(object, metaclass=ConditionSetBase):
+     def __repr__(self):
+         return '<%s>' % (self.__class__.__name__,)
+ 
+@@ -276,7 +274,7 @@ class ConditionSet(object):
+         a boolean representing if the feature is active.
+         """
+         return_value = None
+-        for name, field in self.fields.iteritems():
++        for name, field in self.fields.items():
+             field_conditions = conditions.get(self.get_namespace(), {}).get(name)
+             if field_conditions:
+                 value = self.get_field_value(instance, name)
+diff --git a/gargoyle/nexus_modules.py b/gargoyle/nexus_modules.py
+index dc92ef6..ed4de29 100644
+--- a/gargoyle/nexus_modules.py
++++ b/gargoyle/nexus_modules.py
+@@ -46,7 +46,7 @@ def json(func):
+                 "success": True,
+                 "data": func(self, request, *args, **kwargs)
+             }
+-        except GargoyleException, exc:
++        except GargoyleException as exc:
+             response = {
+                 "success": False,
+                 "data": exc.message
+@@ -56,10 +56,10 @@ def json(func):
+                 "success": False,
+                 "data": "Switch cannot be found"
+             }
+-        except ValidationError, e:
++        except ValidationError as e:
+             response = {
+                 "success": False,
+-                "data": u','.join(map(unicode, e.messages)),
++                "data": ','.join(map(str, e.messages)),
+             }
+         except Exception:
+             if settings.DEBUG:
+@@ -177,7 +177,7 @@ class GargoyleModule(nexus.NexusModule):
+         )
+ 
+         changes = {}
+-        for attribute, value in values.iteritems():
++        for attribute, value in values.items():
+             new_value = getattr(switch, attribute)
+             if new_value != value:
+                 changes[attribute] = (value, new_value)
+@@ -192,7 +192,7 @@ class GargoyleModule(nexus.NexusModule):
+             switch.save()
+ 
+             logger.info('Switch %r updated %%s' % switch.key,
+-                        ', '.join('%s=%r->%r' % (k, v[0], v[1]) for k, v in sorted(changes.iteritems())))
++                        ', '.join('%s=%r->%r' % (k, v[0], v[1]) for k, v in sorted(changes.items())))
+ 
+             signals.switch_updated.send(
+                 sender=self,

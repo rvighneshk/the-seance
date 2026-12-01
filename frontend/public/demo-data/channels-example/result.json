@@ -1,0 +1,59 @@
+{
+  "outcome": "failed",
+  "reason": "no fixer left (tried: swap-binary-wheel, relax-pins)",
+  "attempts": [
+    {
+      "number": 1,
+      "fixer_id": "swap-binary-wheel",
+      "patch_fingerprint": "6f801316945519ac8ec32f491c310b68352e1ce9081bcfa5bb05a2f5bc1c9c5c",
+      "build": {
+        "install_exit": 1,
+        "compile_exit": 0,
+        "timed_out": false,
+        "duration_s": 16.65824410005007
+      },
+      "progress": true
+    },
+    {
+      "number": 2,
+      "fixer_id": "relax-pins",
+      "patch_fingerprint": "46aeaf64601125d2d59f59e50c3f8a387d7b3b1383aa626685053ea1f35275aa",
+      "build": {
+        "install_exit": 1,
+        "compile_exit": 0,
+        "timed_out": false,
+        "duration_s": 63.382241699961014
+      },
+      "progress": true
+    }
+  ],
+  "tried": [
+    {
+      "fixer_id": "swap-binary-wheel",
+      "failure_fingerprint": "699e1f91f699ab443f47fd0243786f4d57a30326658e41db4a540fc642d6c310"
+    },
+    {
+      "fixer_id": "relax-pins",
+      "failure_fingerprint": "86ef54e5dee5f2b5a4e83e393cd4c385089d43d52092957ac60d4f6a3b599ae2"
+    },
+    {
+      "fixer_id": "swap-binary-wheel",
+      "failure_fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"
+    },
+    {
+      "fixer_id": "relax-pins",
+      "failure_fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"
+    }
+  ],
+  "recipe": {
+    "pip_preinstall": [],
+    "pip_flags": [],
+    "base_image": "python:3.12-slim"
+  },
+  "final_failure": {
+    "primary_cause": "native-build-failure",
+    "evidence": "ERROR: Failed building wheel for Twisted",
+    "fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"
+  },
+  "duration_s": 81.19480250001652
+}

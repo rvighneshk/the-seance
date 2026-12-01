@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Real logs corrected the draft before any code existed",
+    "what_happened": "For django-userena the install failed because a dependency (django-guardian) uses use_2to3, while Python 2 print statements only appeared in the compile stage. Ranking causes by a fixed table would have blamed the print statements first and wasted the first fix.",
+    "why_it_matters": "The primary cause now comes from the first stage that failed (a spec change, requirement R5.7), found by reading real fixtures against the spec.",
+    "kiro_feature": "Specs + real fixtures"
+  },
+  {
+    "title": "A false positive found on 31 real successful installs",
+    "what_happened": "One pattern matched pip warnings such as \"Ignoring version ... since it has invalid metadata\" in an install that actually succeeded, so a healthy repo could be blamed for packaging-breakage.",
+    "why_it_matters": "The pattern was dropped and an install-success gate was added: warnings in a successful install are never a cause of death. Found by checking patterns against real data, not by a random test.",
+    "kiro_feature": "Spec amendment from real data"
+  },
+  {
+    "title": "Property testing exposed a flaw in the spec itself",
+    "what_happened": "Hypothesis found that replacing \"0\" with \"01\" matches again when applied twice. The same flaw would turn psycopg2 into psycopg2-binary-binary.",
+    "why_it_matters": "The patch applier is not idempotent, so every fixer must return nothing when its target state already exists. The requirement (R1.5, R3.5) was rewritten.",
+    "kiro_feature": "Property-based testing"
+  },
+  {
+    "title": "Kiro stopped instead of guessing",
+    "what_happened": "The boot check discovered that the virtualenv built in one container vanished before the app container started. Kiro stopped and offered three options as instructed instead of inventing a workaround.",
+    "why_it_matters": "A fourth option was chosen: a per-run Docker volume shared by both containers, recreated clean every attempt. Precise prompts ('stop and tell me') turned a hidden bug into a design decision.",
+    "kiro_feature": "Spec-driven prompts"
+  },
+  {
+    "title": "Security thinking built into the workspace",
+    "what_happened": "The Ritual never runs git inside a cloned repository (a hostile .git/config can execute commands). It copies files without .git, starts a fresh repository without hooks, skips symlinks, and stages with force so a repo's own ignore rules cannot hide changes.",
+    "why_it_matters": "The tool is designed for untrusted code: builds run only in a locked-down container, and the host only edits text files.",
+    "kiro_feature": "Steering (safety rules)"
+  },
+  {
+    "title": "Honest outcomes instead of inflated claims",
+    "what_happened": "Libraries cannot 'answer HTTP', so they get an exec smoke test (install, compile, import). Every result carries a label that names what was verified: resurrected (library), partially resurrected, or stayed dead.",
+    "why_it_matters": "django-userena counts as resurrected only as a library; gargoyle stops with the exact ImportError (Django removed get_cache). The tool never says 'booted' when it only imported a module.",
+    "kiro_feature": "Specs + design decisions"
+  },
+  {
+    "title": "Hooks that run the tests after every agent write",
+    "what_happened": "A Kiro hook runs the fast test suite whenever the agent saves a Python file. When the suite grew past a minute, a --fast mode skipped the slow property files and the full suite moved to a manual step before commits.",
+    "why_it_matters": "Mistakes surface within seconds of being made; the hook is tuned to stay useful as the project grows.",
+    "kiro_feature": "Agent hooks"
+  },
+  {
+    "title": "Verifying a port against the original",
+    "what_happened": "The new static scan was compared with the first script on four real repositories: every count matched. The same check showed one new counter was inflated (69 hits on a charting app that were decimals and dates) and it was fixed.",
+    "why_it_matters": "Checking AI-written code against real data before trusting it.",
+    "kiro_feature": "Parity check + review"
+  }
+]

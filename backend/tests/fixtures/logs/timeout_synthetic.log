@@ -1,0 +1,8 @@
+##STAGE install
+Collecting django==1.4.22
+  Downloading Django-1.4.22.tar.gz (7.7 MB)
+Collecting numpy==1.8.0
+  Downloading numpy-1.8.0.tar.gz (3.9 MB)
+  Preparing metadata (setup.py): started
+
+__TIMEOUT__

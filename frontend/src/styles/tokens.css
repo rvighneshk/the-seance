@@ -1,0 +1,80 @@
+/* Modern Candlelit Graveyard tokens. Fonts: Poppins (display), Inter (body), JetBrains Mono (code); all OFL. */
+:root {
+  --bg: #0e0b12; /* night */
+  --surface: #17121d; /* tombstone */
+  --surface-2: #211a29;
+  --border: #33293d;
+  --text: #efe4cc; /* parchment */
+  --text-muted: #a89c8c;
+  --accent: #f2a65a; /* candle amber: in progress */
+  --accent-2: #ffcf8a; /* candle glow */
+  --danger: #ff6b45; /* ember: death, failures */
+  --alive: #8fd3c0; /* ghost green: success */
+  --radius: 12px;
+  --font-display: "Poppins", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.8);
+  --glow: 0 0 24px -6px rgba(242, 166, 90, 0.35);
+
+  --focus-ring: 2px solid var(--accent-2);
+  --flicker-duration: 3s;
+  --fog-duration: 24s;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+pre,
+code,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Motion is decoration only; with reduced motion the content stays and the animation goes. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --flicker-duration: 0s;
+    --fog-duration: 0s;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

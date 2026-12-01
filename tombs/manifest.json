@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "generated": "2026-11-22",
+  "description": "Curated tombs for The Seance. SHAs are the commits seen during vetting; they pin each result for reproducibility.",
+  "success_definition": "A tomb counts as resurrected when it boots in the sandbox and answers an HTTP request on its smoke URL with the expected status. Full feature parity is not required.",
+  "todo_before_public_use": [
+    "Confirm each repo's license (license_spdx is null: a license file exists but the SPDX id was not checked) and credit the original authors.",
+    "Fill in smoke_test.command and url_path for each tomb once it boots.",
+    "Set status to verified only after the Ritual boots the tomb 10 of 10 consecutive runs.",
+    "autopsy_run entries record only the primary cause reported by the builder; re-run scripts/run_autopsy.py to capture signals, score and full report before citing them."
+  ],
+  "tombs": [
+    {
+      "id": "open-data-catalog",
+      "name": "Open-Data-Catalog",
+      "repo": "opendataphilly/Open-Data-Catalog",
+      "url": "https://github.com/opendataphilly/Open-Data-Catalog",
+      "sha": "2c9e5337dcebf144466028dce25618df52cf36d2",
+      "tier": "A",
+      "status": "autopsy-verified",
+      "last_commit": "2014-01-13T06:18:45-08:00",
+      "license_file_present": true,
+      "license_spdx": null,
+      "frameworks": [
+        "django"
+      ],
+      "entrypoints": [
+        "manage.py"
+      ],
+      "manifests": [
+        "requirements.txt"
+      ],
+      "expected_cause_of_death": "dead-vcs-dependency",
+      "additional_expected_signals": [],
+      "observed_in_vetting": {
+        "report": "vet_django2.json",
+        "verdict": "GOOD",
+        "install_exit": 1,
+        "syntax_errors": 0
+      },
+      "fixer_hints": [
+        "replace-vcs-dep"
+      ],
+      "smoke_test": {
+        "command": null,
+        "url_path": "/",
+        "expect_http_status": 200
+      },
+      "notes": "requirements.txt clones django-registration from Bitbucket with Mercurial (hg), which Bitbucket no longer serves. Civic open-data portal with a real UI. 2014-era Django: expect further API breakage after the first fix.",
+      "autopsy_run": {
+        "date": "2026-11-28",
+        "primary_cause": "dead-vcs-dependency",
+        "matches_expected": true,
+        "source": "reported by the builder after running backend/scripts/run_autopsy.py; full report not recorded here"
+      },
+      "ritual_run": {
+        "date": "2026-11-28",
+        "outcome": "failed",
+        "attempts": 2,
+        "fixers_applied": [
+          "replace-vcs-dep",
+          "relax-pins"
+        ],
+        "duration_s": 35.9,
+        "final": "package-not-found: Could not find a version that satisfies the requirement PIL (from versions: none)",
+        "next_step": "rename PIL to Pillow (needs a rename-package fixer)",
+        "source": "events.jsonl last lines reported by the builder; full outputs not recorded here"
+      }
+    },
+    {
+      "id": "pyecharts-app",
+      "name": "pyecharts-app",
+      "repo": "pyecharts/pyecharts-app",
+      "url": "https://github.com/pyecharts/pyecharts-app",
+      "sha": "316b370622c316e49a556aab71409d79e26c0a86",
+      "tier": "A",
+      "status": "installs-and-compiles",
+      "last_commit": "2017-12-27T12:07:19+08:00",
+      "license_file_present": true,
+      "license_spdx": null,
+      "frameworks": [
+        "flask"
+      ],
+      "entrypoints": [
+        "manage.py",
+        "Procfile"
+      ],
+      "manifests": [
+        "requirements.txt"
+      ],
+      "expected_cause_of_death": "undeclared-build-dependency",
+      "additional_expected_signals": [],
+      "observed_in_vetting": {
+        "report": "vet_flask2.json",
+        "verdict": "MAYBE",
+        "install_exit": 1,
+        "syntax_errors": 0
+      },
+      "fixer_hints": [
+        "preinstall-build-dep",
+        "bump-dependency"
+      ],
+      "smoke_test": {
+        "command": null,
+        "url_path": "/",
+        "expect_http_status": 200
+      },
+      "notes": "Build of an old dependency fails with ModuleNotFoundError: No module named 'jupyterpip' (setup.py imports a package it never declares). Shows charts, so good visual payoff. pyecharts API changed a lot since 2017: expect app-code breakage after install is fixed.",
+      "autopsy_run": {
+        "date": "2026-11-28",
+        "primary_cause": "undeclared-build-dependency",
+        "matches_expected": true,
+        "source": "reported by the builder after running backend/scripts/run_autopsy.py; full report not recorded here"
+      },
+      "ritual_run": {
+        "date": "2026-11-28",
+        "outcome": "partial",
+        "attempts": 1,
+        "fixers_applied": [
+          "preinstall-build-dep"
+        ],
+        "duration_s": 29.7,
+        "final": "install and compile pass; boot not configured (smoke_test.command is null)",
+        "next_step": "find a boot command; expect old Flask 0.12 API problems at import",
+        "source": "events.jsonl last lines reported by the builder; full outputs not recorded here"
+      }
+    },
+    {
+      "id": "django-userena",
+      "name": "django-userena",
+      "repo": "bread-and-pepper/django-userena",
+      "url": "https://github.com/bread-and-pepper/django-userena",
+      "sha": "7dfb3d5d148127e32f217a62096d507266a3a83c",
+      "tier": "A",
+      "status": "resurrected-library-smoke",
+      "last_commit": "2016-08-24T14:09:20+02:00",
+      "license_file_present": true,
+      "license_spdx": null,
+      "frameworks": [
+        "django"
+      ],
+      "entrypoints": [
+        "manage.py",
+        "wsgi.py"
+      ],
+      "manifests": [
+        "setup.py"
+      ],
+      "expected_cause_of_death": "packaging-breakage",
+      "additional_expected_signals": [
+        "python2-syntax"
+      ],
+      "observed_in_vetting": {
+        "report": "vet_django.json",
+        "verdict": "GOOD",
+        "install_exit": 1,
+        "syntax_errors": 1
+      },
+      "fixer_hints": [
+        "modernize-packaging",
+        "py2to3"
+      ],
+      "smoke_test": {
+        "kind": "exec",
+        "command": "python -c \"import userena; print('userena imported')\"",
+        "expect_output": "userena imported"
+      },
+      "notes": "Install fails first: django-guardian's setup uses use_2to3, removed from setuptools (packaging-breakage). The compile stage then also shows Python 2 print statements (demo/createdb.py). Fix the install blocker first. Reusable app with a demo project (manage.py, wsgi.py): confirm the demo project runs.",
+      "autopsy_run": {
+        "date": "2026-11-28",
+        "primary_cause": "packaging-breakage",
+        "matches_expected": true,
+        "source": "reported by the builder after running backend/scripts/run_autopsy.py; full report not recorded here"
+      },
+      "ritual_run": {
+        "date": "2026-11-28",
+        "outcome": "succeeded",
+        "attempts": 2,
+        "fixers_applied": [
+          "relax-pins",
+          "py2to3"
+        ],
+        "duration_s": 451.9,
+        "final": "succeeded via an exec (library import) smoke test, not an app boot",
+        "next_step": "keep as the verified library example; builds took 204 s and 228 s, so keep the raised timeouts",
+        "source": "events.jsonl last lines reported by the builder; full outputs not recorded here",
+        "kind": "exec"
+      },
+      "ritual": {
+        "build_timeout_s": 480,
+        "total_budget_s": 1500,
+        "boot_timeout_s": 180
+      },
+      "smoke_note": "Command copied from the suggested prompt, not from the run output; confirm it matches what you ran."
+    },
+    {
+      "id": "channels-example",
+      "name": "channels-example",
+      "repo": "jacobian/channels-example",
+      "url": "https://github.com/jacobian/channels-example",
+      "sha": "4c3d7f3bf3f6dd35fcca76666204da9a166462a1",
+      "tier": "A",
+      "status": "autopsy-verified",
+      "last_commit": "2016-05-24T12:04:57-07:00",
+      "license_file_present": true,
+      "license_spdx": null,
+      "frameworks": [
+        "django"
+      ],
+      "entrypoints": [],
+      "manifests": [
+        "requirements.txt"
+      ],
+      "expected_cause_of_death": "native-build-failure",
+      "additional_expected_signals": [],
+      "observed_in_vetting": {
+        "report": "vet_reports.json",
+        "verdict": "HARD",
+        "install_exit": 1,
+        "syntax_errors": 0
+      },
+      "fixer_hints": [
+        "swap-binary-wheel",
+        "bump-setuptools"
+      ],
+      "smoke_test": {
+        "command": null,
+        "url_path": "/",
+        "expect_http_status": 200
+      },
+      "notes": "psycopg2 fails to build (pg_config missing) and distutils-based build_py warnings. Chat demo app, good visual. Old Django Channels 1.x may be incompatible with modern Django: expect more than the psycopg2 swap.",
+      "autopsy_run": {
+        "date": "2026-11-28",
+        "primary_cause": "native-build-failure",
+        "matches_expected": true,
+        "source": "reported by the builder after running backend/scripts/run_autopsy.py; full report not recorded here"
+      },
+      "ritual_run": {
+        "date": "2026-11-28",
+        "outcome": "failed",
+        "attempts": 2,
+        "fixers_applied": [
+          "swap-binary-wheel",
+          "relax-pins"
+        ],
+        "duration_s": 100.1,
+        "final": "native-build-failure: Failed building wheel for Twisted",
+        "next_step": "let relax-pins also act on native-build-failure (Twisted pin)",
+        "source": "events.jsonl last lines reported by the builder; full outputs not recorded here"
+      }
+    },
+    {
+      "id": "gargoyle",
+      "name": "gargoyle",
+      "repo": "disqus/gargoyle",
+      "url": "https://github.com/disqus/gargoyle",
+      "sha": "47a79e34b093d56e11c344296d6b78854ed35f12",
+      "tier": "A",
+      "status": "installs-and-compiles",
+      "last_commit": "2016-02-23T13:56:10-08:00",
+      "license_file_present": true,
+      "license_spdx": null,
+      "frameworks": [
+        "django"
+      ],
+      "entrypoints": [
+        "manage.py"
+      ],
+      "manifests": [
+        "setup.py"
+      ],
+      "expected_cause_of_death": "python2-syntax",
+      "additional_expected_signals": [],
+      "observed_in_vetting": {
+        "report": "vet_django.json",
+        "verdict": "GOOD",
+        "install_exit": 0,
+        "syntax_errors": 5
+      },
+      "fixer_hints": [
+        "py2to3",
+        "fix-octal"
+      ],
+      "smoke_test": {
+        "kind": "exec",
+        "command": "pip install \"Django>=4.2,<5\" && python -c \"import django; from django.conf import settings; settings.configure(); import gargoyle; print('gargoyle imported')\"",
+        "expect_output": "gargoyle imported"
+      },
+      "notes": "Installs, but code has Python 2 octal literals and 'except X, e' syntax. Feature-switch library with an admin-style UI; confirm which syntax errors are in runtime code, not tests.",
+      "autopsy_run": {
+        "date": "2026-11-28",
+        "primary_cause": "python2-syntax",
+        "matches_expected": true,
+        "source": "reported by the builder after running backend/scripts/run_autopsy.py; full report not recorded here"
+      },
+      "ritual_run": {
+        "date": "2026-11-28",
+        "outcome": "partial",
+        "attempts": 1,
+        "fixers_applied": [
+          "py2to3"
+        ],
+        "duration_s": 73.8,
+        "final": "exec smoke failed: ImportError: cannot import name 'get_cache' from 'django.core.cache' (Django 4.2 removed it)",
+        "next_step": "code-level migration (get_cache -> caches); first real target for the optional LLM fixer",
+        "source": "events.jsonl last lines reported by the builder; full outputs not recorded here",
+        "kind": "exec"
+      },
+      "ritual": {
+        "build_timeout_s": 480,
+        "total_budget_s": 1500,
+        "boot_timeout_s": 180
+      },
+      "smoke_note": "Command taken from the boot.started event of the real run. Expected to fail today (get_cache removed in Django 4.2); that failure is the demo's honest partial result."
+    },
+    {
+      "id": "flask-realworld-example-app",
+      "name": "flask-realworld-example-app",
+      "repo": "gothinkster/flask-realworld-example-app",
+      "url": "https://github.com/gothinkster/flask-realworld-example-app",
+      "sha": "4b95fb2227dfeb5dd1a45d89b2bf48630b93fd28",
+      "tier": "B",
+      "status": "candidate-unverified",
+      "last_commit": "2019-09-01T14:36:03+01:00",
+      "license_file_present": true,
+      "license_spdx": null,
+      "frameworks": [
+        "flask"
+      ],
+      "entrypoints": [
+        "app.py",
+        "Procfile"
+      ],
+      "manifests": [
+        "requirements.txt",
+        "Pipfile"
+      ],
+      "expected_cause_of_death": "native-build-failure",
+      "additional_expected_signals": [],
+      "observed_in_vetting": {
+        "report": "vet_flask.json",
+        "verdict": "HARD",
+        "install_exit": 1,
+        "syntax_errors": 0
+      },
+      "fixer_hints": [
+        "swap-binary-wheel"
+      ],
+      "smoke_test": {
+        "command": null,
+        "url_path": "/",
+        "expect_http_status": 200
+      },
+      "notes": "Runnable Flask app (app.py, Procfile) but API only, little to show visually."
+    },
+    {
+      "id": "django-drip",
+      "name": "django-drip",
+      "repo": "zapier/django-drip",
+      "url": "https://github.com/zapier/django-drip",
+      "sha": "e4743d3e4ba2152f5316dc4c2c21647906232088",
+      "tier": "B",
+      "status": "candidate-unverified",
+      "last_commit": "2020-03-07T20:36:39-05:00",
+      "license_file_present": true,
+      "license_spdx": null,
+      "frameworks": [
+        "django"
+      ],
+      "entrypoints": [
+        "manage.py"
+      ],
+      "manifests": [
+        "requirements.txt",
+        "setup.py"
+      ],
+      "expected_cause_of_death": "packaging-breakage",
+      "additional_expected_signals": [],
+      "observed_in_vetting": {
+        "report": "vet_django.json",
+        "verdict": "OK",
+        "install_exit": 1,
+        "syntax_errors": 0
+      },
+      "fixer_hints": [
+        "modernize-packaging",
+        "drop-invalid-spec"
+      ],
+      "smoke_test": {
+        "command": null,
+        "url_path": "/",
+        "expect_http_status": 200
+      },
+      "notes": "Email drip campaigns app with manage.py. Mostly admin UI."
+    },
+    {
+      "id": "django-simple-friends",
+      "name": "django-simple-friends",
+      "repo": "muhuk/django-simple-friends",
+      "url": "https://github.com/muhuk/django-simple-friends",
+      "sha": "9c3282af3d03e4ab5daf0ce18182b8a189570813",
+      "tier": "B",
+      "status": "candidate-unverified",
+      "last_commit": "2014-02-22T17:14:36Z",
+      "license_file_present": true,
+      "license_spdx": null,
+      "frameworks": [
+        "django"
+      ],
+      "entrypoints": [
+        "manage.py"
+      ],
+      "manifests": [
+        "requirements.txt",
+        "setup.py"
+      ],
+      "expected_cause_of_death": "python2-syntax",
+      "additional_expected_signals": [],
+      "observed_in_vetting": {
+        "report": "vet_django.json",
+        "verdict": "GOOD",
+        "install_exit": 1,
+        "syntax_errors": 1
+      },
+      "fixer_hints": [
+        "py2to3"
+      ],
+      "smoke_test": {
+        "command": null,
+        "url_path": "/",
+        "expect_http_status": 200
+      },
+      "notes": "Friends/invitations app with manage.py; Python 2 print statements."
+    }
+  ],
+  "updated": "2026-11-29"
+}

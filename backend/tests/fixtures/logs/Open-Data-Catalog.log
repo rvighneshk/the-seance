@@ -1,0 +1,10 @@
+##STAGE install
+Collecting django-registration (from -r requirements.txt (line 7))
+  Cloning hg https://bitbucket.org/ubernostrum/django-registration to /tmp/pip-install-fs1_twqs/django-registration_d3ffe17686ae474f8202847b6571bd6c
+  Running command hg clone --noupdate --quiet https://bitbucket.org/ubernostrum/django-registration /tmp/pip-install-fs1_twqs/django-registration_d3ffe17686ae474f8202847b6571bd6c
+  ERROR: Error [Errno 2] No such file or directory: 'hg' while executing command hg clone --noupdate --quiet https://bitbucket.org/ubernostrum/django-registration /tmp/pip-install-fs1_twqs/django-registration_d3ffe17686ae474f8202847b6571bd6c
+ERROR: Cannot find command 'hg' - do you have 'hg' installed and in your PATH?
+##EXIT_INSTALL 1
+##STAGE compile
+##EXIT_COMPILE 0
+

@@ -1,0 +1,8 @@
+##STAGE install
+Collecting flask==0.10.1
+  Using cached Flask-0.10.1.tar.gz (544 kB)
+WARNING: Retrying (Retry(total=4)) after connection broken by 'ConnectionResetError(104)'
+ERROR: Operation cancelled by the index server
+##EXIT_INSTALL 1
+##STAGE compile
+##EXIT_COMPILE 0

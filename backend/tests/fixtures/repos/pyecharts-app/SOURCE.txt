@@ -1,0 +1,5 @@
+Repository: https://github.com/pyecharts/pyecharts-app
+Pinned commit: 316b370622c316e49a556aab71409d79e26c0a86
+Files copied for testing only (see the upstream project for its license):
+  Procfile
+  requirements.txt

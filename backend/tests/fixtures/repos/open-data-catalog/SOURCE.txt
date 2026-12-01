@@ -1,0 +1,4 @@
+Repository: https://github.com/opendataphilly/Open-Data-Catalog
+Pinned commit: 2c9e5337dcebf144466028dce25618df52cf36d2
+Files copied for testing only (see the upstream project for its license):
+  requirements.txt

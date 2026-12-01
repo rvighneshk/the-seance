@@ -1,0 +1,46 @@
+##STAGE install
+Processing /work
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting easy_thumbnails (from django-userena==2.0.1)
+  Downloading easy_thumbnails-2.10.1-py3-none-any.whl.metadata (15 kB)
+Collecting django-guardian<=1.4.1 (from django-userena==2.0.1)
+  Downloading django-guardian-1.4.1.tar.gz (295 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [5 lines of output]
+      /tmp/pip-build-env-85ii1vlf/overlay/lib/python3.12/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'tests_require'
+        warnings.warn(msg)
+      /tmp/pip-build-env-85ii1vlf/overlay/lib/python3.12/site-packages/setuptools/_distutils/dist.py:318: UserWarning: Unknown distribution option: 'test_suite'
+        warnings.warn(msg)
+      error in django-guardian setup command: use_2to3 is invalid.
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+error: subprocess-exited-with-error
+
+× Getting requirements to build wheel did not run successfully.
+│ exit code: 1
+╰─> See above for output.
+
+note: This error originates from a subprocess, and is likely not a problem with pip.
+##EXIT_INSTALL 1
+##STAGE compile
+*** Error compiling './demo/createdb.py'...
+  File "./demo/createdb.py", line 20
+    print 'creating database %s on %s' % (db_name, host)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?
+
+##EXIT_COMPILE 1
+

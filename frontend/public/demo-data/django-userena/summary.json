@@ -1,0 +1,22 @@
+{
+  "id": "django-userena",
+  "name": "django-userena",
+  "repo": "bread-and-pepper/django-userena",
+  "url": "https://github.com/bread-and-pepper/django-userena",
+  "sha": "7dfb3d5d148127e32f217a62096d507266a3a83c",
+  "last_commit": "2016-08-24T14:09:20+02:00",
+  "outcome": "succeeded",
+  "kind": "exec",
+  "label": "Resurrected (library: install, compile, import smoke test)",
+  "reason": "library smoke test (exec) passed",
+  "attempts": 2,
+  "fixers": [
+    "relax-pins",
+    "py2to3"
+  ],
+  "duration_s": 258.8973820999963,
+  "cause_of_death": "packaging-breakage",
+  "score": null,
+  "final_failure": null,
+  "has_autopsy": false
+}

@@ -1,0 +1,7 @@
+# Test fixtures must stay byte-for-byte as saved (some have CRLF line endings on purpose).
+# Without this, Git for Windows (core.autocrlf=true) rewrites them on commit and tests that check
+# exact bytes can fail on another machine.
+backend/tests/fixtures/** -text
+
+# Shell snippets must keep LF endings.
+*.sh text eol=lf

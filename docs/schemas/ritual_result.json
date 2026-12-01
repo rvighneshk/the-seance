@@ -1,0 +1,242 @@
+{
+  "$defs": {
+    "Attempt": {
+      "description": "One applied patch and what the rebuild showed.",
+      "properties": {
+        "number": {
+          "minimum": 1,
+          "title": "Number",
+          "type": "integer"
+        },
+        "fixer_id": {
+          "minLength": 1,
+          "title": "Fixer Id",
+          "type": "string"
+        },
+        "patch_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Patch Fingerprint",
+          "type": "string"
+        },
+        "build": {
+          "$ref": "#/$defs/BuildSummary"
+        },
+        "progress": {
+          "description": "True when the failure fingerprint changed (or the build passed).",
+          "title": "Progress",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "number",
+        "fixer_id",
+        "patch_fingerprint",
+        "build",
+        "progress"
+      ],
+      "title": "Attempt",
+      "type": "object"
+    },
+    "BuildRecipe": {
+      "description": "Extra steps for the build: requirements installed first, pip flags, base image.",
+      "properties": {
+        "pip_preinstall": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Pip Preinstall",
+          "type": "array"
+        },
+        "pip_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Pip Flags",
+          "type": "array"
+        },
+        "base_image": {
+          "default": "python:3.12-slim",
+          "title": "Base Image",
+          "type": "string"
+        }
+      },
+      "title": "BuildRecipe",
+      "type": "object"
+    },
+    "BuildSummary": {
+      "description": "What one rebuild did, without the log.",
+      "properties": {
+        "install_exit": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Install Exit"
+        },
+        "compile_exit": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Compile Exit"
+        },
+        "timed_out": {
+          "default": false,
+          "title": "Timed Out",
+          "type": "boolean"
+        },
+        "duration_s": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Duration S",
+          "type": "number"
+        }
+      },
+      "title": "BuildSummary",
+      "type": "object"
+    },
+    "FailureSummary": {
+      "description": "The failure the Ritual ended on (or last saw).",
+      "properties": {
+        "primary_cause": {
+          "title": "Primary Cause",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "First scrubbed evidence line.",
+          "title": "Evidence"
+        },
+        "fingerprint": {
+          "title": "Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "primary_cause",
+        "fingerprint"
+      ],
+      "title": "FailureSummary",
+      "type": "object"
+    },
+    "Outcome": {
+      "description": "How a Ritual ended.",
+      "enum": [
+        "succeeded",
+        "partial",
+        "failed"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "TriedPair": {
+      "description": "A (fixer, failure fingerprint) pair that must not be tried again.",
+      "properties": {
+        "fixer_id": {
+          "title": "Fixer Id",
+          "type": "string"
+        },
+        "failure_fingerprint": {
+          "title": "Failure Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fixer_id",
+        "failure_fingerprint"
+      ],
+      "title": "TriedPair",
+      "type": "object"
+    }
+  },
+  "description": "Final record of a Ritual, honest about what stopped it.",
+  "properties": {
+    "outcome": {
+      "$ref": "#/$defs/Outcome"
+    },
+    "reason": {
+      "description": "Plain-text reason, for example 'booted', 'library smoke test (exec) passed' or 'no fixer left'.",
+      "title": "Reason",
+      "type": "string"
+    },
+    "smoke_kind": {
+      "anyOf": [
+        {
+          "enum": [
+            "http",
+            "exec"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Kind of the boot-stage smoke test that ran; null when it did not run or is not configured.",
+      "title": "Smoke Kind"
+    },
+    "attempts": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Attempt"
+      },
+      "title": "Attempts",
+      "type": "array"
+    },
+    "tried": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/TriedPair"
+      },
+      "title": "Tried",
+      "type": "array"
+    },
+    "recipe": {
+      "$ref": "#/$defs/BuildRecipe"
+    },
+    "final_failure": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FailureSummary"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "duration_s": {
+      "minimum": 0,
+      "title": "Duration S",
+      "type": "number"
+    }
+  },
+  "required": [
+    "outcome",
+    "reason",
+    "duration_s"
+  ],
+  "title": "RitualResult",
+  "type": "object"
+}

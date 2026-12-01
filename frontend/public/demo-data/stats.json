@@ -1,0 +1,54 @@
+{
+  "generated": "2026-12-01",
+  "note": "Counted from files. Test functions are counted before parametrization, so the real number of pytest cases is higher.",
+  "backend": {
+    "source_files": 33,
+    "source_lines": 5752,
+    "test_files": 40,
+    "test_lines": 9162,
+    "test_functions": 745,
+    "property_tests": 75,
+    "modules": {
+      "autopsy": {
+        "files": 11,
+        "lines": 1971
+      },
+      "fixers": {
+        "files": 13,
+        "lines": 1846
+      },
+      "ritual": {
+        "files": 7,
+        "lines": 1222
+      },
+      "sandbox": {
+        "files": 2,
+        "lines": 713
+      }
+    },
+    "golden_log_fixtures": 13
+  },
+  "kiro": {
+    "specs": {
+      "autopsy": {
+        "done": 28,
+        "total": 33
+      },
+      "fixers": {
+        "done": 18,
+        "total": 26
+      },
+      "ritual": {
+        "done": 21,
+        "total": 29
+      }
+    },
+    "spec_tasks_done": 67,
+    "spec_tasks_total": 88,
+    "steering_docs": 5,
+    "hooks": 1,
+    "journal_entries": 51,
+    "credits_recorded": 113.95
+  },
+  "tombs_curated": 8
+}

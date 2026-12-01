@@ -1,0 +1,120 @@
+##STAGE install
+Collecting asgi-redis==0.8.3 (from -r requirements.txt (line 1))
+  Downloading asgi_redis-0.8.3.tar.gz (4.5 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting asgiref==0.9 (from -r requirements.txt (line 2))
+  Downloading asgiref-0.9.tar.gz (4.5 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting autobahn==0.12.1 (from -r requirements.txt (line 3))
+  Downloading autobahn-0.12.1.tar.gz (163 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting channels==0.9.3 (from -r requirements.txt (line 4))
+  Downloading channels-0.9.3.tar.gz (18 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting daphne==0.9.1 (from -r requirements.txt (line 5))
+  Downloading daphne-0.9.1.tar.gz (7.1 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting dj-database-url==0.4.0 (from -r requirements.txt (line 6))
+  Downloading dj-database-url-0.4.0.tar.gz (4.0 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting Django==1.9.3 (from -r requirements.txt (line 7))
+  Downloading Django-1.9.3-py2.py3-none-any.whl.metadata (1.2 kB)
+Collecting haikunator==1.0.1 (from -r requirements.txt (line 8))
+  Downloading haikunator-1.0.1-py2.py3-none-any.whl.metadata (700 bytes)
+Collecting msgpack-python==0.4.7 (from -r requirements.txt (line 9))
+  Downloading msgpack-python-0.4.7.tar.gz (126 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting psycopg2==2.6.1 (from -r requirements.txt (line 10))
+  Downloading psycopg2-2.6.1.tar.gz (371 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [34 lines of output]
+      /tmp/pip-build-env-is6drfjm/overlay/lib/python3.12/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+      !!
+      
+              ********************************************************************************
+              Please consider removing the following classifiers in favor of a SPDX license expression:
+      
+              License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)
+              License :: OSI Approved :: Zope Public License
+      
+              See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+              ********************************************************************************
+      
+      !!
+        self._finalize_license_expression()
+      /tmp/pip-build-env-is6drfjm/overlay/lib/python3.12/site-packages/setuptools/command/sdist.py:126: SetuptoolsDeprecationWarning: `build_py` command does not inherit from setuptools' `build_py`.
+      !!
+      
+              ********************************************************************************
+              Custom 'build_py' does not implement 'get_data_files_without_manifest'.
+              Please extend command classes from setuptools instead of distutils.
+      
+              See https://peps.python.org/pep-0632/ for details.
+              ********************************************************************************
+      
+      !!
+        self._add_data_files(self._safe_data_files(build_py))
+      Error: pg_config executable not found.
+      
+      Please add the directory containing pg_config to the PATH
+      or specify the full executable path with the option:
+      
+          python setup.py build_ext --pg-config /path/to/pg_config build ...
+      
+      or with the pg_config option in 'setup.cfg'.
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+error: subprocess-exited-with-error
+
+× Getting requirements to build wheel did not run successfully.
+│ exit code: 1
+╰─> See above for output.
+
+note: This error originates from a subprocess, and is likely not a problem with pip.
+##EXIT_INSTALL 1
+##STAGE compile
+##EXIT_COMPILE 0
+

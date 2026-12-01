@@ -1,0 +1,5 @@
+Repository: https://github.com/bread-and-pepper/django-userena
+Pinned commit: 7dfb3d5d148127e32f217a62096d507266a3a83c
+Files copied for testing only (see the upstream project for its license):
+  setup.cfg
+  setup.py

@@ -1,0 +1,71 @@
+{
+  "outcome": "failed",
+  "reason": "no fixer left (tried: replace-vcs-dep, relax-pins, rename-package)",
+  "attempts": [
+    {
+      "number": 1,
+      "fixer_id": "replace-vcs-dep",
+      "patch_fingerprint": "5e84fd214d6276094884832cc5fa3fa5a9e418819f6ce58725cc08fd615c7774",
+      "build": {
+        "install_exit": 1,
+        "compile_exit": 0,
+        "timed_out": false,
+        "duration_s": 14.483695800008718
+      },
+      "progress": true
+    },
+    {
+      "number": 2,
+      "fixer_id": "relax-pins",
+      "patch_fingerprint": "0384f14e2003f0fbcf57e905ffeb793e25725c8d76225e9b69386a0ed584a4df",
+      "build": {
+        "install_exit": 1,
+        "compile_exit": 0,
+        "timed_out": false,
+        "duration_s": 12.588959100015927
+      },
+      "progress": true
+    },
+    {
+      "number": 3,
+      "fixer_id": "rename-package",
+      "patch_fingerprint": "1ed5dd742763851683fd98b39e90047fa2cb62afa06d3cbe88f77b3ce7b0ef0c",
+      "build": {
+        "install_exit": 1,
+        "compile_exit": 0,
+        "timed_out": false,
+        "duration_s": 22.684331199969165
+      },
+      "progress": true
+    }
+  ],
+  "tried": [
+    {
+      "fixer_id": "replace-vcs-dep",
+      "failure_fingerprint": "010729cbcb9a264648968903a392ca3c4887d2f9eaa9b9ab430e25b282157a07"
+    },
+    {
+      "fixer_id": "relax-pins",
+      "failure_fingerprint": "ea4bc3ceeb640d641cb0e3112a4605be8e3639d3e17196d1650be6499e6aa835"
+    },
+    {
+      "fixer_id": "relax-pins",
+      "failure_fingerprint": "3e99ca15b03eb05db830b3722e2f82841d54bc15f142467d397a692f57263753"
+    },
+    {
+      "fixer_id": "rename-package",
+      "failure_fingerprint": "3e99ca15b03eb05db830b3722e2f82841d54bc15f142467d397a692f57263753"
+    }
+  ],
+  "recipe": {
+    "pip_preinstall": [],
+    "pip_flags": [],
+    "base_image": "python:3.12-slim"
+  },
+  "final_failure": {
+    "primary_cause": "unknown",
+    "evidence": null,
+    "fingerprint": "1229caafdd5dc07dcb4bf8aa7c01027611a98213b322265aa6c65bce8bb960be"
+  },
+  "duration_s": 50.553442000004
+}

@@ -1,0 +1,6 @@
+Repository: https://github.com/jacobian/channels-example
+Pinned commit: 4c3d7f3bf3f6dd35fcca76666204da9a166462a1
+Files copied for testing only (see the upstream project for its license):
+  Procfile
+  requirements.txt
+  runtime.txt

@@ -1,0 +1,5 @@
+Repository: https://github.com/disqus/gargoyle
+Pinned commit: 47a79e34b093d56e11c344296d6b78854ed35f12
+Files copied for testing only (see the upstream project for its license):
+  setup.cfg
+  setup.py

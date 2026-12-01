@@ -1,0 +1,269 @@
+{
+  "$defs": {
+    "Grade": {
+      "description": "How automatable a fix is \u2014 drives the resurrectability score base value.",
+      "enum": [
+        "GOOD",
+        "OK",
+        "HARD",
+        "SKIP"
+      ],
+      "title": "Grade",
+      "type": "string"
+    },
+    "Py2Markers": {
+      "description": "Counts of Python-2-only constructs found during static scan.",
+      "properties": {
+        "print_statement": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Print Statement",
+          "type": "integer"
+        },
+        "except_comma": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Except Comma",
+          "type": "integer"
+        },
+        "raise_comma": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Raise Comma",
+          "type": "integer"
+        },
+        "octal_literal": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Octal Literal",
+          "type": "integer"
+        },
+        "py2_imports": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Py2 Imports",
+          "type": "integer"
+        },
+        "py_files": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Py Files",
+          "type": "integer"
+        }
+      },
+      "title": "Py2Markers",
+      "type": "object"
+    },
+    "Signal": {
+      "description": "One matched cause with the scrubbed log lines that triggered it.",
+      "properties": {
+        "cause": {
+          "description": "Machine-readable cause identifier, e.g. 'python2-syntax'.",
+          "title": "Cause",
+          "type": "string"
+        },
+        "evidence": {
+          "description": "Scrubbed log lines that matched this cause (at most 5). Truncated to 5 items automatically.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "cause"
+      ],
+      "title": "Signal",
+      "type": "object"
+    }
+  },
+  "description": "Complete autopsy result for one repository.\n\nSerialises to JSON and validates against ``docs/schemas/autopsy_report.json``.",
+  "properties": {
+    "repo_url": {
+      "description": "HTTPS GitHub URL that was examined.",
+      "title": "Repo Url",
+      "type": "string"
+    },
+    "sha": {
+      "description": "Full 40-hex-character commit SHA.",
+      "maxLength": 40,
+      "minLength": 40,
+      "pattern": "^[0-9a-f]{40}$",
+      "title": "Sha",
+      "type": "string"
+    },
+    "last_commit": {
+      "description": "Timestamp of the pinned commit (UTC).",
+      "format": "date-time",
+      "title": "Last Commit",
+      "type": "string"
+    },
+    "days_dead": {
+      "description": "Days since last_commit, relative to the run date.",
+      "minimum": 0,
+      "title": "Days Dead",
+      "type": "integer"
+    },
+    "license_file": {
+      "description": "True when a LICENSE / COPYING file was found.",
+      "title": "License File",
+      "type": "boolean"
+    },
+    "license_spdx": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "SPDX identifier if detected, e.g. 'MIT', 'Apache-2.0'.",
+      "title": "License Spdx"
+    },
+    "manifests": {
+      "description": "All installable manifest filenames found.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Manifests",
+      "type": "array"
+    },
+    "install_manifest": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The manifest the install step actually used.",
+      "title": "Install Manifest"
+    },
+    "frameworks": {
+      "description": "Detected web frameworks (Flask, Django, \u2026).",
+      "items": {
+        "type": "string"
+      },
+      "title": "Frameworks",
+      "type": "array"
+    },
+    "entrypoints": {
+      "description": "Runnable entry-point filenames found.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Entrypoints",
+      "type": "array"
+    },
+    "runnable": {
+      "description": "True when both frameworks and entrypoints are non-empty.",
+      "title": "Runnable",
+      "type": "boolean"
+    },
+    "py2_markers": {
+      "$ref": "#/$defs/Py2Markers",
+      "description": "Python-2 construct counts from the static scan."
+    },
+    "install_exit": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Exit code of the install stage, None if not reached.",
+      "title": "Install Exit"
+    },
+    "compile_exit": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Exit code of the compile stage, None if not reached.",
+      "title": "Compile Exit"
+    },
+    "syntax_errors": {
+      "default": 0,
+      "description": "Number of files that failed to byte-compile.",
+      "minimum": 0,
+      "title": "Syntax Errors",
+      "type": "integer"
+    },
+    "primary_cause": {
+      "description": "Primary cause identifier, e.g. 'python2-syntax'.",
+      "title": "Primary Cause",
+      "type": "string"
+    },
+    "signals": {
+      "description": "All matched causes with evidence.",
+      "items": {
+        "$ref": "#/$defs/Signal"
+      },
+      "title": "Signals",
+      "type": "array"
+    },
+    "grade": {
+      "$ref": "#/$defs/Grade",
+      "description": "Automation difficulty grade."
+    },
+    "fixer_hints": {
+      "description": "Fixer identifiers suggested for the Ritual stage.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Fixer Hints",
+      "type": "array"
+    },
+    "alive": {
+      "description": "True when the repo installs and compiles without errors.",
+      "title": "Alive",
+      "type": "boolean"
+    },
+    "score": {
+      "description": "Resurrectability estimate 0\u2013100.",
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Score",
+      "type": "integer"
+    },
+    "score_explanation": {
+      "description": "One-line breakdown of score adjustments.",
+      "title": "Score Explanation",
+      "type": "string"
+    },
+    "log_tail": {
+      "description": "Last \u22648 000 characters of the scrubbed build log.",
+      "title": "Log Tail",
+      "type": "string"
+    }
+  },
+  "required": [
+    "repo_url",
+    "sha",
+    "last_commit",
+    "days_dead",
+    "license_file",
+    "runnable",
+    "primary_cause",
+    "grade",
+    "alive",
+    "score",
+    "score_explanation",
+    "log_tail"
+  ],
+  "title": "AutopsyReport",
+  "type": "object"
+}

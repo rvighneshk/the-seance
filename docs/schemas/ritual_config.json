@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "description": "Loop limits. Defaults are overridable per tomb (see ``config_from_manifest_entry``).",
+  "properties": {
+    "max_attempts": {
+      "default": 6,
+      "description": "Maximum fixer attempts.",
+      "exclusiveMinimum": 0,
+      "title": "Max Attempts",
+      "type": "integer"
+    },
+    "build_timeout_s": {
+      "default": 240,
+      "description": "Per-build timeout.",
+      "exclusiveMinimum": 0,
+      "title": "Build Timeout S",
+      "type": "integer"
+    },
+    "total_budget_s": {
+      "default": 600,
+      "description": "Wall-clock budget for the Ritual.",
+      "exclusiveMinimum": 0,
+      "title": "Total Budget S",
+      "type": "integer"
+    },
+    "boot_timeout_s": {
+      "default": 60,
+      "description": "Time allowed for the app to answer.",
+      "exclusiveMinimum": 0,
+      "title": "Boot Timeout S",
+      "type": "integer"
+    },
+    "llm_enabled": {
+      "default": false,
+      "description": "Offer the LLM fixer as a last resort.",
+      "title": "Llm Enabled",
+      "type": "boolean"
+    }
+  },
+  "title": "RitualConfig",
+  "type": "object"
+}

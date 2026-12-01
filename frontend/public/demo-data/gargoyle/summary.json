@@ -1,0 +1,25 @@
+{
+  "id": "gargoyle",
+  "name": "gargoyle",
+  "repo": "disqus/gargoyle",
+  "url": "https://github.com/disqus/gargoyle",
+  "sha": "47a79e34b093d56e11c344296d6b78854ed35f12",
+  "last_commit": "2016-02-23T13:56:10-08:00",
+  "outcome": "partial",
+  "kind": "exec",
+  "label": "Partially resurrected (installs and compiles)",
+  "reason": "install and compile passed; exec smoke failed: exit code 1; last log lines:   File \"/work/gargoyle/manager.py\", line 2, in <module> |     from django.core.cache import get_cache | ImportError: cannot import name 'get_cache' from 'django.core.cache' (/venv/lib/python3.12/site-packages/django/core/cache/__init__.py)",
+  "attempts": 1,
+  "fixers": [
+    "py2to3"
+  ],
+  "duration_s": 56.4680309999967,
+  "cause_of_death": "python2-syntax",
+  "score": null,
+  "final_failure": {
+    "primary_cause": "unknown",
+    "evidence": "exit code 1; last log lines:   File \"/work/gargoyle/manager.py\", line 2, in <module> |     from django.core.cache import get_cache | ImportError: cannot import name 'get_cache' from 'django.core.cache' (/venv/lib/python3.12/site-packages/django/core/cache/__init__.py)",
+    "fingerprint": "76cb6d45040ddca26317e5e683d1d9de9c6701f2cdd5eff805149a3d349e34bf"
+  },
+  "has_autopsy": false
+}
