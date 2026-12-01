@@ -95,6 +95,12 @@ function Progress({ block }: { block: AttemptBlock }) {
   if (block.progress === true) {
     text = "✓ Progress: the failure changed, so this patch moved the build forward.";
     cls = "progress--yes";
+  } else if (block.progress === false && block.regressed) {
+    text = "✕ No progress: this patch broke an earlier stage of the build.";
+    cls = "progress--no";
+  } else if (block.progress === false && block.smoke && clean) {
+    text = "✕ No progress: the build passes, but the smoke test fails the same way.";
+    cls = "progress--no";
   } else if (block.progress === false) {
     text = "✕ No progress: the same failure is still there.";
     cls = "progress--no";
@@ -153,6 +159,12 @@ function AttemptStep({ block, diffs }: { block: AttemptBlock; diffs: FileDiff[] 
       )}
       <h4 className="attempt__label">Build result</h4>
       <BuildLine block={block} />
+      {block.smoke && (
+        <p className={`build ${block.smoke.ok ? "build--ok" : "build--bad"}`}>
+          <span aria-hidden="true">{block.smoke.ok ? "✓" : "✕"} </span>
+          Smoke test ({block.smoke.kind}): {block.smoke.ok ? "passed" : "failed"}
+        </p>
+      )}
       <Progress block={block} />
     </article>
   );

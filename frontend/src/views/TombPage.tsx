@@ -7,6 +7,7 @@ import { fixesFrom, hasCertificate } from "../certificate";
 import { DataError, loadTomb, type TombData } from "../data";
 import { evidenceLine, readAutopsy } from "../plain";
 import { ArrowLeftIcon } from "../components/icons";
+import { ComparisonSection } from "../components/ComparisonSection";
 import { SiteNav } from "../components/SiteNav";
 import { GRAVEYARD_HREF } from "../router";
 import { groupAttempts } from "../timeline";
@@ -90,6 +91,9 @@ function TombBody({ data, nowYear }: { data: TombData; nowYear?: number }) {
         <RitualReplay timeline={timeline} patch={patch} />
       </section>
       <OutcomeSection summary={summary} timeline={timeline} patch={patch} />
+      {(data.llm || data.llmError) && (
+        <ComparisonSection seance={summary} seancePatch={patch} llm={data.llm ?? null} error={data.llmError ?? null} />
+      )}
       {hasCertificate(summary) && (
         <CertificateCard tomb={summary} fixes={fixesFrom(timeline, summary)} nowYear={nowYear} />
       )}

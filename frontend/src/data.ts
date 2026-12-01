@@ -122,6 +122,19 @@ export const fetchAutopsy = (id: string): Promise<AutopsyReport | null> =>
   optional(() => fetchJson<AutopsyReport>(tombUrl(id, "autopsy.json")));
 
 
+/** The recorded LLM-only run of the same tomb (comparison view). */
+export interface LlmSide {
+  summary: TombSummary;
+  /** null when llm/patch.diff was not recorded. */
+  patch: string | null;
+}
+
+export async function fetchLlmSide(id: string): Promise<LlmSide> {
+  const summary = await fetchJson<TombSummary>(tombUrl(id, "llm/summary.json"));
+  const patch = await optional(() => fetchText(tombUrl(id, "llm/patch.diff")));
+  return { summary, patch };
+}
+
 export interface TombData {
   summary: TombSummary;
   events: RitualEvent[];
@@ -129,6 +142,10 @@ export interface TombData {
   patch: string | null;
   /** null when autopsy.json was not recorded. */
   autopsy: AutopsyReport | null;
+  /** Present when the summary says an LLM run was recorded and it could be read. */
+  llm?: LlmSide | null;
+  /** Why the LLM side could not be read, if it was expected. */
+  llmError?: string | null;
 }
 
 /** Everything the tomb page needs. summary.json and events.jsonl are required; the rest is optional. */
@@ -141,5 +158,14 @@ export async function loadTomb(id: string): Promise<TombData> {
     optional(() => fetchPatch(id)),
     summary.has_autopsy ? fetchAutopsy(id) : Promise.resolve(null),
   ]);
-  return { summary, events, patch, autopsy };
+  let llm: LlmSide | null = null;
+  let llmError: string | null = null;
+  if (summary.has_llm) {
+    try {
+      llm = await fetchLlmSide(id);
+    } catch (err) {
+      llmError = err instanceof Error ? err.message : String(err);
+    }
+  }
+  return { summary, events, patch, autopsy, llm, llmError };
 }

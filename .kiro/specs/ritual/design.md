@@ -64,6 +64,24 @@ def run(report, workspace, config, fixers, build, sandbox, llm, emit) -> RitualR
 ```
 Termination argument: each loop iteration either increases `attempts` (bounded by `max_attempts`) or adds a new
 (fixer, fingerprint) pair to `tried` (the inner loop; bounded by the finite fixer list for a fixed fingerprint).
+`llm-patch` is added to `tried` after `LLM_TRIES_PER_FAILURE` uses of the same fingerprint, so the bound still holds.
+
+### Amendments (2026-12-01)
+- **Smoke stage (R7.4).** When install and compile pass and the smoke test fails, the failure becomes
+  `current` (cause `unknown`, no hints, the boot log tail as `log_text`, fingerprint from the boot detail)
+  and the loop continues instead of returning. At that stage a rebuild that fails is a regression
+  (reverted); a passing rebuild runs the smoke test again: pass -> `succeeded`, same fingerprint -> reverted,
+  new fingerprint -> progress. Stopping at this stage for any reason gives `partial`; the reason keeps the
+  original wording and adds `; stopped: <why>` unless no fixer was left.
+- **Stage order (R6.3).** `_stage(build)` is install (0), compile (1) or smoke (2); a rebuild at a lower stage
+  than the current failure is reverted.
+- **LLM retries (R5.5) and repeated patches (R5.6).** `llm_tries[fingerprint]` counts llm-patch uses; the
+  fixer keeps a per-fingerprint history of its patches and adds it to the next prompt. `applied` maps
+  (patch fingerprint, failure fingerprint) to the attempt that used it; a repeat is `patch.noop` (`no-change`).
+- **Boot logs.** `BootOutcome.log` carries the scrubbed log tail of a failed smoke test. Services run with an
+  attached `docker run --rm` client whose output is read as it arrives, because with `--rm` a crashed
+  container is removed before `docker logs` can read it (pyecharts-app reported only
+  "No such container").
 
 ## Failure fingerprint (progress.py)
 `fingerprint = sha256(primary_cause + "|" + normalize(first_evidence_line))`. As built (task 4), `normalize` applies, in

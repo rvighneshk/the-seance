@@ -629,3 +629,188 @@ def test_smoke_kind_is_null_when_no_fixer_is_left(make) -> None:  # type: ignore
     h = make(failures={1: failure(1, ["replace-vcs-dep"])}, fixers=[f], outputs=[], boot=boot_ok)
     result = h.run()
     assert result.outcome is Outcome.FAILED and result.smoke_kind is None
+
+
+# ---------------------------------------------------------------------------
+# Smoke-test failures go to the fixers (R7.4), LLM retries (R5.5), no repeated patch (R5.6),
+# no stage regression (R6.3)
+# ---------------------------------------------------------------------------
+
+from app.ritual.loop import LLM_TRIES_PER_FAILURE
+
+LLM_ON = RitualConfig(llm_enabled=True)
+
+
+def boots(*outcomes: BootOutcome) -> Callable[..., BootOutcome]:
+    queue = list(outcomes)
+    calls: list[int] = []
+
+    def boot(*args: Any) -> BootOutcome:
+        calls.append(1)
+        return queue.pop(0)
+
+    boot.calls = calls  # type: ignore[attr-defined]
+    return boot
+
+
+def counter_patch(fixer_id: str) -> Callable[[FailureContext], Patch]:
+    n = {"i": 0}
+
+    def make_one(f: FailureContext) -> Patch:
+        n["i"] += 1
+        return file_patch(fixer_id, f"{fixer_id}-{n['i']}.txt", f"try {n['i']}\n")
+
+    return make_one
+
+
+IMPORT_ERR = BootOutcome(False, "exit code 1; last log lines: ImportError: cannot import name 'get_cache'", "exec",
+                         log="Traceback\nImportError: cannot import name 'get_cache'")  # fmt: skip
+
+
+def test_smoke_failure_is_offered_to_the_llm_which_fixes_it(make) -> None:  # type: ignore[no-untyped-def]
+    det = FakeFixer("replace-vcs-dep", lambda f: file_patch("replace-vcs-dep", "a.txt", "a\n"))
+    seen: list[FailureContext] = []
+
+    def llm_plan(f: FailureContext) -> Patch:
+        seen.append(f)
+        return file_patch("llm-patch", "manager.py", "from django.core.cache import caches\n")
+
+    llm = FakeFixer("llm-patch", llm_plan)
+    boot = boots(IMPORT_ERR, BootOutcome(True, "", "exec"))
+    h = make(failures={1: failure(1, ["replace-vcs-dep"])}, fixers=[det, llm], outputs=["OK", "OK"],
+             boot=boot, config=LLM_ON)  # fmt: skip
+    result = h.run()
+    assert result.outcome is Outcome.SUCCEEDED and result.smoke_kind == "exec"
+    assert [a.fixer_id for a in result.attempts] == ["replace-vcs-dep", "llm-patch"]
+    assert all(a.progress for a in result.attempts)
+    assert len(seen) == 1 and seen[0].primary_cause == "unknown" and seen[0].fixer_hints == ()
+    assert "Smoke test failed" in seen[0].log_text and "get_cache" in seen[0].log_text
+    assert det.plan_calls == ["fp-1"]  # deterministic fixers get no hints for smoke failures
+
+
+def test_smoke_failure_without_llm_stays_partial_with_the_same_reason(make) -> None:  # type: ignore[no-untyped-def]
+    det = FakeFixer("replace-vcs-dep", lambda f: file_patch("replace-vcs-dep", "a.txt", "a\n"))
+    h = make(failures={1: failure(1, ["replace-vcs-dep"])}, fixers=[det], outputs=["OK"], boot=boots(IMPORT_ERR))
+    result = h.run()
+    assert result.outcome is Outcome.PARTIAL
+    assert result.reason == f"install and compile passed; exec smoke failed: {IMPORT_ERR.detail}"
+    assert result.final_failure is not None and result.final_failure.primary_cause == "unknown"
+
+
+def test_llm_patch_that_breaks_the_build_at_smoke_stage_is_reverted(make) -> None:  # type: ignore[no-untyped-def]
+    det = FakeFixer("replace-vcs-dep", lambda f: file_patch("replace-vcs-dep", "a.txt", "a\n"))
+    llm = FakeFixer("llm-patch", counter_patch("llm-patch"))
+    h = make(failures={1: failure(1, ["replace-vcs-dep"]), 2: failure(2, [])}, fixers=[det, llm],
+             outputs=["OK", "FAIL 2", "FAIL 2", "FAIL 2"], boot=boots(IMPORT_ERR), config=LLM_ON)  # fmt: skip
+    result = h.run()
+    assert result.outcome is Outcome.PARTIAL and result.reason.startswith("install and compile passed; exec smoke")
+    assert [a.progress for a in result.attempts] == [True, False, False, False]
+    assert h.workspace is not None and h.workspace.history == ((1, "replace-vcs-dep"),)
+    assert [e.reverted for e in h.of(ProgressChanged)][1:] == [True, True, True]
+
+
+def test_llm_gets_limited_retries_on_an_unchanged_smoke_failure(make) -> None:  # type: ignore[no-untyped-def]
+    det = FakeFixer("replace-vcs-dep", lambda f: file_patch("replace-vcs-dep", "a.txt", "a\n"))
+    llm = FakeFixer("llm-patch", counter_patch("llm-patch"))
+    same = [IMPORT_ERR] * (1 + LLM_TRIES_PER_FAILURE)
+    h = make(failures={1: failure(1, ["replace-vcs-dep"])}, fixers=[det, llm],
+             outputs=["OK"] * (1 + LLM_TRIES_PER_FAILURE), boot=boots(*same), config=LLM_ON)  # fmt: skip
+    result = h.run()
+    assert len(llm.plan_calls) == LLM_TRIES_PER_FAILURE
+    assert result.outcome is Outcome.PARTIAL
+    assert result.reason == f"install and compile passed; exec smoke failed: {IMPORT_ERR.detail}"
+    assert [a.progress for a in result.attempts] == [True] + [False] * LLM_TRIES_PER_FAILURE
+
+
+def test_a_new_smoke_failure_is_progress(make) -> None:  # type: ignore[no-untyped-def]
+    det = FakeFixer("replace-vcs-dep", lambda f: file_patch("replace-vcs-dep", "a.txt", "a\n"))
+    llm = FakeFixer("llm-patch", counter_patch("llm-patch"))
+    other = BootOutcome(False, "exit code 1; last log lines: KeyError: 'x'", "exec")
+    h = make(failures={1: failure(1, ["replace-vcs-dep"])}, fixers=[det, llm], outputs=["OK", "OK", "OK"],
+             boot=boots(IMPORT_ERR, other, BootOutcome(True, "", "exec")), config=LLM_ON)  # fmt: skip
+    result = h.run()
+    assert result.outcome is Outcome.SUCCEEDED
+    assert [a.progress for a in result.attempts] == [True, True, True]
+
+
+def test_stopping_at_smoke_stage_is_partial_and_says_why(make) -> None:  # type: ignore[no-untyped-def]
+    det = FakeFixer("replace-vcs-dep", lambda f: file_patch("replace-vcs-dep", "a.txt", "a\n"))
+    llm = FakeFixer("llm-patch", counter_patch("llm-patch"))
+    h = make(failures={1: failure(1, ["replace-vcs-dep"])}, fixers=[det, llm], outputs=["OK", "OK"],
+             boot=boots(IMPORT_ERR, IMPORT_ERR), config=RitualConfig(llm_enabled=True, max_attempts=2))  # fmt: skip
+    result = h.run()
+    assert result.outcome is Outcome.PARTIAL and result.smoke_kind == "exec"
+    assert result.reason.endswith("; stopped: max attempts reached")
+
+
+def test_boot_not_configured_is_not_offered_to_fixers(make) -> None:  # type: ignore[no-untyped-def]
+    det = FakeFixer("replace-vcs-dep", lambda f: file_patch("replace-vcs-dep", "a.txt", "a\n"))
+    llm = FakeFixer("llm-patch", counter_patch("llm-patch"))
+    h = make(failures={1: failure(1, ["replace-vcs-dep"])}, fixers=[det, llm], outputs=["OK"],
+             boot=boots(BootOutcome(False, "boot not configured")), config=LLM_ON)  # fmt: skip
+    result = h.run()
+    assert result.outcome is Outcome.PARTIAL and llm.plan_calls == []
+
+
+def test_llm_retries_an_unchanged_build_failure_but_deterministic_fixers_do_not(make) -> None:  # type: ignore[no-untyped-def]
+    det = FakeFixer("relax-pins", counter_patch("relax-pins"))
+    llm = FakeFixer("llm-patch", counter_patch("llm-patch"))
+    h = make(failures={1: failure(1, ["relax-pins"])}, fixers=[det, llm],
+             outputs=["FAIL 1"] * (1 + LLM_TRIES_PER_FAILURE), config=LLM_ON)  # fmt: skip
+    result = h.run()
+    assert det.plan_calls == ["fp-1"]
+    assert len(llm.plan_calls) == LLM_TRIES_PER_FAILURE
+    assert result.outcome is Outcome.FAILED
+    assert result.reason == "no fixer left (tried: relax-pins, llm-patch)"
+    assert [(t.fixer_id, t.failure_fingerprint) for t in result.tried] == [("relax-pins", "fp-1"), ("llm-patch", "fp-1")]
+
+
+def test_the_same_patch_is_never_applied_twice_for_one_failure(make) -> None:  # type: ignore[no-untyped-def]
+    llm = FakeFixer("llm-patch", lambda f: file_patch("llm-patch", "same.txt", "same\n"))
+    h = make(failures={1: failure(1, [])}, fixers=[llm], outputs=["FAIL 1"], config=LLM_ON)
+    result = h.run()
+    assert len(result.attempts) == 1
+    noops = h.of(PatchNoop)
+    assert noops and noops[0].reason == "no-change" and noops[0].detail == "same patch as attempt 1 for this failure"
+    assert len(llm.plan_calls) == LLM_TRIES_PER_FAILURE
+
+
+def test_a_patch_that_moves_back_to_an_earlier_stage_is_reverted(make) -> None:  # type: ignore[no-untyped-def]
+    """Compile failure -> a patch makes install fail: a new fingerprint, but a regression (R6.3)."""
+    compile_fail = failure(1, ["py2to3", "relax-pins"])
+    install_fail = failure(2, ["relax-pins"])
+    a = FakeFixer("py2to3", lambda f: file_patch("py2to3", "a.txt", "a\n"))
+    b = FakeFixer("relax-pins", lambda f: file_patch("relax-pins", "b.txt", "b\n"))
+    results = iter([
+        BuildResult(install_exit=0, compile_exit=1, syntax_errors=1, timed_out=False, tool_error=False, output="C1"),
+        BuildResult(install_exit=1, compile_exit=None, syntax_errors=0, timed_out=False, tool_error=False, output="I2"),
+    ])  # fmt: skip
+    classes = {"C1": failure(3, ["relax-pins"]), "I2": install_fail}
+    h = make(failures={1: compile_fail}, fixers=[a, b], outputs=[])
+    result = h.run(build=lambda *args: next(results), classify=lambda r: classes[r.output])
+    assert [a_.progress for a_ in result.attempts] == [True, False]
+    assert h.workspace is not None and h.workspace.history == ((1, "py2to3"),)
+    assert h.of(ProgressChanged)[1].reverted is True
+
+
+def test_a_build_that_died_is_reverted_and_stops_the_ritual_honestly(make) -> None:  # type: ignore[no-untyped-def]
+    """Seen on 2026-12-01: Docker stopped mid-build, the loop kept the patch as progress."""
+    from app.ritual.loop import SANDBOX_ERROR_PREFIX
+
+    f = FakeFixer("relax-pins", lambda fl: file_patch("relax-pins", "a.txt", "a\n"))
+    died = BuildResult(install_exit=None, compile_exit=None, syntax_errors=0, timed_out=False, tool_error=False,
+                       output="Building wheel for django-userena: still running...")  # fmt: skip
+    h = make(failures={1: failure(1, ["relax-pins"])}, fixers=[f], outputs=[])
+    result = h.run(build=lambda *a: died, classify=lambda r: failure(9, []))
+    assert result.outcome is Outcome.FAILED and result.reason.startswith(SANDBOX_ERROR_PREFIX)
+    assert [a.progress for a in result.attempts] == [False]
+    assert h.workspace is not None and h.workspace.history == ()
+
+
+def test_a_timeout_is_still_a_normal_failure(make) -> None:  # type: ignore[no-untyped-def]
+    f = FakeFixer("relax-pins", lambda fl: file_patch("relax-pins", "a.txt", "a\n"))
+    slow = BuildResult(install_exit=None, compile_exit=None, syntax_errors=0, timed_out=True, tool_error=False,
+                       output="##TIMEOUT")  # fmt: skip
+    h = make(failures={1: failure(1, ["relax-pins"])}, fixers=[f], outputs=[])
+    result = h.run(build=lambda *a: slow, classify=lambda r: failure(2, []))
+    assert not result.reason.startswith("sandbox error")

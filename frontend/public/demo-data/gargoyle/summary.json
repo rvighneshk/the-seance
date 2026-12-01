@@ -13,13 +13,18 @@
   "fixers": [
     "py2to3"
   ],
-  "duration_s": 56.4680309999967,
+  "duration_s": 26.479168600053526,
   "cause_of_death": "python2-syntax",
-  "score": null,
+  "score": 80,
   "final_failure": {
     "primary_cause": "unknown",
     "evidence": "exit code 1; last log lines:   File \"/work/gargoyle/manager.py\", line 2, in <module> |     from django.core.cache import get_cache | ImportError: cannot import name 'get_cache' from 'django.core.cache' (/venv/lib/python3.12/site-packages/django/core/cache/__init__.py)",
     "fingerprint": "76cb6d45040ddca26317e5e683d1d9de9c6701f2cdd5eff805149a3d349e34bf"
   },
-  "has_autopsy": false
+  "has_autopsy": true,
+  "mode": "deterministic",
+  "files_changed": 4,
+  "llm_calls": 0,
+  "llm_calls_ok": 0,
+  "has_llm": true
 }

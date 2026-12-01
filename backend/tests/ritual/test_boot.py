@@ -274,3 +274,14 @@ def test_real_http_server_boot(tmp_path: Path) -> None:
     assert result.ok, result.detail
     assert result.status == "ok"
     assert [getattr(e, "type", "") for e in events] == ["boot.started", "boot.result"]
+
+
+def test_make_boot_passes_the_log_tail_to_the_loop_on_failure() -> None:
+    svc = FakeService(url="http://127.0.0.1:5555", log_text="booting\nImportError: no get_cache\n", statuses=[False])
+    h = Harness(svc)
+    boot = make_boot(h.runner, SMOKE, h.clock, sleep=h.clock.sleep, fetch=lambda url: None)
+    outcome = boot(Path("."), RECIPE, CONFIG, h.events.append)
+    assert not outcome.ok and "ImportError: no get_cache" in outcome.log
+
+    ok = make_boot(Harness().runner, SMOKE, h.clock, sleep=h.clock.sleep, fetch=lambda url: 200)
+    assert ok(Path("."), RECIPE, CONFIG, h.events.append).log == ""

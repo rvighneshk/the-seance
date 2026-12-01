@@ -16,15 +16,20 @@
       "relax-pins",
       "rename-package"
     ],
-    "duration_s": 50.553442000004,
+    "duration_s": 47.490991099970415,
     "cause_of_death": "dead-vcs-dependency",
-    "score": null,
+    "score": 80,
     "final_failure": {
       "primary_cause": "unknown",
       "evidence": null,
       "fingerprint": "1229caafdd5dc07dcb4bf8aa7c01027611a98213b322265aa6c65bce8bb960be"
     },
-    "has_autopsy": false
+    "has_autopsy": true,
+    "mode": "deterministic",
+    "files_changed": 1,
+    "llm_calls": 0,
+    "llm_calls_ok": 0,
+    "has_llm": true
   },
   {
     "id": "pyecharts-app",
@@ -36,20 +41,25 @@
     "outcome": "partial",
     "kind": "http",
     "label": "Partially resurrected (installs and compiles)",
-    "reason": "install and compile passed; http boot failed: the app process exited before answering; last log lines: Error response from daemon: No such container: seance-svc-f7c0cd10309a",
+    "reason": "install and compile passed; http boot failed: the app process exited before answering; last log lines:   File \"/venv/lib/python3.12/site-packages/flask/__init__.py\", line 19, in <module> |     from jinja2 import Markup, escape | ImportError: cannot import name 'Markup' from 'jinja2' (/venv/lib/python3.12/site-packages/jinja2/__init__.py)",
     "attempts": 1,
     "fixers": [
       "preinstall-build-dep"
     ],
-    "duration_s": 45.87100719998125,
+    "duration_s": 26.1847173999995,
     "cause_of_death": "undeclared-build-dependency",
-    "score": null,
+    "score": 70,
     "final_failure": {
       "primary_cause": "unknown",
-      "evidence": "the app process exited before answering; last log lines: Error response from daemon: No such container: seance-svc-f7c0cd10309a",
-      "fingerprint": "5d9b82e9a9165af8655efc02fb00eae1a7b5a3cddc99fa4ceea2f70425fb6e33"
+      "evidence": "the app process exited before answering; last log lines:   File \"/venv/lib/python3.12/site-packages/flask/__init__.py\", line 19, in <module> |     from jinja2 import Markup, escape | ImportError: cannot import name 'Markup' from 'jinja2' (/venv/lib/python3.12/site-packages/jinja2/__init__.py)",
+      "fingerprint": "d257310f91a7598a6d64f9223bb1845685a3f08e00ab9b7fe27a9f3d4458ad08"
     },
-    "has_autopsy": false
+    "has_autopsy": true,
+    "mode": "deterministic",
+    "files_changed": 0,
+    "llm_calls": 0,
+    "llm_calls_ok": 0,
+    "has_llm": true
   },
   {
     "id": "django-userena",
@@ -67,11 +77,16 @@
       "relax-pins",
       "py2to3"
     ],
-    "duration_s": 258.8973820999963,
+    "duration_s": 104.23922620003577,
     "cause_of_death": "packaging-breakage",
-    "score": null,
+    "score": 55,
     "final_failure": null,
-    "has_autopsy": false
+    "has_autopsy": true,
+    "mode": "deterministic",
+    "files_changed": 2,
+    "llm_calls": 0,
+    "llm_calls_ok": 0,
+    "has_llm": true
   },
   {
     "id": "channels-example",
@@ -89,15 +104,20 @@
       "swap-binary-wheel",
       "relax-pins"
     ],
-    "duration_s": 81.19480250001652,
+    "duration_s": 82.83773550007027,
     "cause_of_death": "native-build-failure",
-    "score": null,
+    "score": 30,
     "final_failure": {
       "primary_cause": "native-build-failure",
       "evidence": "ERROR: Failed building wheel for Twisted",
       "fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"
     },
-    "has_autopsy": false
+    "has_autopsy": true,
+    "mode": "deterministic",
+    "files_changed": 1,
+    "llm_calls": 0,
+    "llm_calls_ok": 0,
+    "has_llm": true
   },
   {
     "id": "gargoyle",
@@ -114,14 +134,19 @@
     "fixers": [
       "py2to3"
     ],
-    "duration_s": 56.4680309999967,
+    "duration_s": 26.479168600053526,
     "cause_of_death": "python2-syntax",
-    "score": null,
+    "score": 80,
     "final_failure": {
       "primary_cause": "unknown",
       "evidence": "exit code 1; last log lines:   File \"/work/gargoyle/manager.py\", line 2, in <module> |     from django.core.cache import get_cache | ImportError: cannot import name 'get_cache' from 'django.core.cache' (/venv/lib/python3.12/site-packages/django/core/cache/__init__.py)",
       "fingerprint": "76cb6d45040ddca26317e5e683d1d9de9c6701f2cdd5eff805149a3d349e34bf"
     },
-    "has_autopsy": false
+    "has_autopsy": true,
+    "mode": "deterministic",
+    "files_changed": 4,
+    "llm_calls": 0,
+    "llm_calls_ok": 0,
+    "has_llm": true
   }
 ]

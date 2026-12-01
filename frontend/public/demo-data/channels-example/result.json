@@ -1,6 +1,7 @@
 {
   "outcome": "failed",
   "reason": "no fixer left (tried: swap-binary-wheel, relax-pins)",
+  "smoke_kind": null,
   "attempts": [
     {
       "number": 1,
@@ -10,7 +11,7 @@
         "install_exit": 1,
         "compile_exit": 0,
         "timed_out": false,
-        "duration_s": 16.65824410005007
+        "duration_s": 17.027217700029723
       },
       "progress": true
     },
@@ -22,7 +23,7 @@
         "install_exit": 1,
         "compile_exit": 0,
         "timed_out": false,
-        "duration_s": 63.382241699961014
+        "duration_s": 64.99432520009577
       },
       "progress": true
     }
@@ -55,5 +56,6 @@
     "evidence": "ERROR: Failed building wheel for Twisted",
     "fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"
   },
-  "duration_s": 81.19480250001652
+  "duration_s": 82.83773550007027,
+  "mode": "deterministic"
 }

@@ -1,0 +1,144 @@
+diff --git a/example_project/settings.py b/example_project/settings.py
+index b53943c..3ef6110 100644
+--- a/example_project/settings.py
++++ b/example_project/settings.py
+@@ -107,5 +107,5 @@ INSTALLED_APPS = (
+ 
+ try:
+     from local_settings import *
+-except ImportError, e:
+-    print e
+\ No newline at end of file
++except ImportError as e:
++    print(e)
+\ No newline at end of file
+diff --git a/gargoyle/__init__.py b/gargoyle/__init__.py
+index 0de559a..6d766d8 100644
+--- a/gargoyle/__init__.py
++++ b/gargoyle/__init__.py
+@@ -11,9 +11,15 @@ __all__ = ('gargoyle', 'ConditionSet', 'autodiscover', 'VERSION')
+ try:
+     VERSION = __import__('pkg_resources') \
+         .get_distribution('gargoyle').version
+-except Exception, e:
++except Exception as e:
+     VERSION = 'unknown'
+ 
++import django
++try:
++    django.setup()
++except RuntimeError:
++    pass
++
+ from gargoyle.manager import gargoyle
+ 
+ 
+diff --git a/gargoyle/conditions.py b/gargoyle/conditions.py
+index f3c4e1d..f6d6b57 100644
+--- a/gargoyle/conditions.py
++++ b/gargoyle/conditions.py
+@@ -152,8 +152,8 @@ class AbstractDate(Field):
+     def clean(self, value):
+         try:
+             date = self.str_to_date(value)
+-        except ValueError, e:
+-            raise ValidationError("Date must be a valid date in the format YYYY-MM-DD.\n(%s)" % e.message)
++        except ValueError as e:
++            raise ValidationError("Date must be a valid date in the format YYYY-MM-DD.\n(%s)" % getattr(e, 'message', e))
+ 
+         return date.strftime(self.DATE_FORMAT)
+ 
+diff --git a/gargoyle/manager.py b/gargoyle/manager.py
+index 6667a0e..203b77c 100644
+--- a/gargoyle/manager.py
++++ b/gargoyle/manager.py
+@@ -1,5 +1,5 @@
+ from django.conf import settings
+-from django.core.cache import get_cache
++from django.core.cache import caches
+ from django.http import HttpRequest
+ 
+ from gargoyle.models import Switch, DISABLED, SELECTIVE, GLOBAL, INHERIT, \
+@@ -149,7 +149,7 @@ class SwitchManager(ModelDict):
+ if hasattr(settings, 'GARGOYLE_CACHE_NAME'):
+     gargoyle = SwitchManager(Switch, key='key', value='value', instances=True,
+                          auto_create=getattr(settings, 'GARGOYLE_AUTO_CREATE', True),
+-                         cache=get_cache(settings.GARGOYLE_CACHE_NAME))
++                         cache=caches[settings.GARGOYLE_CACHE_NAME])
+ else:
+     gargoyle = SwitchManager(Switch, key='key', value='value', instances=True,
+                          auto_create=getattr(settings, 'GARGOYLE_AUTO_CREATE', True))
+diff --git a/gargoyle/models.py b/gargoyle/models.py
+index 99f1c96..acec3d6 100644
+--- a/gargoyle/models.py
++++ b/gargoyle/models.py
+@@ -8,14 +8,14 @@ gargoyle.models
+ 
+ from django.db import models
+ from django.conf import settings
+-from django.utils.translation import ugettext_lazy as _
++from django.utils.translation import gettext_lazy as _
+ try:
+     from django.utils.timezone import now
+ except ImportError:
+     import datetime
+     now = datetime.datetime.now
+ 
+-from jsonfield import JSONField
++from django.db.models import JSONField
+ 
+ DISABLED = 1
+ SELECTIVE = 2
+diff --git a/gargoyle/nexus_modules.py b/gargoyle/nexus_modules.py
+index dc92ef6..68e7d8b 100644
+--- a/gargoyle/nexus_modules.py
++++ b/gargoyle/nexus_modules.py
+@@ -46,7 +46,7 @@ def json(func):
+                 "success": True,
+                 "data": func(self, request, *args, **kwargs)
+             }
+-        except GargoyleException, exc:
++        except GargoyleException as exc:
+             response = {
+                 "success": False,
+                 "data": exc.message
+@@ -56,10 +56,10 @@ def json(func):
+                 "success": False,
+                 "data": "Switch cannot be found"
+             }
+-        except ValidationError, e:
++        except ValidationError as e:
+             response = {
+                 "success": False,
+-                "data": u','.join(map(unicode, e.messages)),
++                "data": u','.join(map(str, e.messages)),
+             }
+         except Exception:
+             if settings.DEBUG:
+diff --git a/gargoyle/templatetags/gargoyle_helpers.py b/gargoyle/templatetags/gargoyle_helpers.py
+index 266c5f3..587ee9b 100644
+--- a/gargoyle/templatetags/gargoyle_helpers.py
++++ b/gargoyle/templatetags/gargoyle_helpers.py
+@@ -46,7 +46,7 @@ render_field = register.filter(render_field)
+ 
+ 
+ def sort_by_key(field, currently):
+-    is_negative = currently.find('-') is 0
++    is_negative = currently.find('-') == 0
+     current_field = currently.lstrip('-')
+ 
+     if current_field == field and is_negative:
+diff --git a/setup.py b/setup.py
+index 6220f67..c23c439 100644
+--- a/setup.py
++++ b/setup.py
+@@ -17,7 +17,8 @@ tests_require = [
+ install_requires = [
+     'django-modeldict>=1.2.0',
+     'nexus>=0.2.3',
+-    'django-jsonfield>=0.9.2,<0.9.13',
++    'django-jsonfield>=1.4.1',
++    'psycopg2-binary>=2.8',
+ ]
+ 
+ 

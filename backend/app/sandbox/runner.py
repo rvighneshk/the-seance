@@ -23,8 +23,10 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+import threading
 import time
 import uuid
+from collections import deque
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from pathlib import Path
@@ -276,8 +278,13 @@ def build_service_cmd(
     _has_getuid: bool | None = None,
     _uid: int | None = None,
     _gid: int | None = None,
+    detach: bool = True,
 ) -> list[str]:
-    """Return the detached ``docker run`` argument list for one service.
+    """Return the ``docker run`` argument list for one service.
+
+    ``detach=False`` keeps the client attached so the caller can stream the output; the
+    runner uses that, because with ``--rm`` a crashed container is gone before
+    ``docker logs`` could read why it crashed.
 
     Same hardening as :func:`build_docker_cmd`. The port is published on loopback
     with an ephemeral host port, and the command runs under ``timeout`` so the
@@ -286,9 +293,10 @@ def build_service_cmd(
     validate_service_args(command, container_port, ttl_s)
     has_uid = hasattr(os, "getuid") if _has_getuid is None else _has_getuid
 
-    cmd: list[str] = [
-        "docker", "run",
-        "-d",
+    cmd: list[str] = ["docker", "run"]
+    if detach:
+        cmd.append("-d")
+    cmd += [
         "--rm",
         "--name", name,
         "--cpus", str(limits.cpu_count),
@@ -365,28 +373,54 @@ def parse_docker_port(output: str) -> str:
     raise ServiceError("no loopback port mapping found")
 
 
-class DockerService:
-    """Handle for a running container started by :meth:`DockerRunner.start_service`."""
+SERVICE_LOG_MAX_LINES = 5000
+PORT_WAIT_S = 60.0
 
-    def __init__(self, name: str, url: str) -> None:
+
+class DockerService:
+    """Handle for a container started by :meth:`DockerRunner.start_service`.
+
+    With a ``process`` (the attached ``docker run`` client) the output is read into memory
+    as it arrives, so it survives the container being removed by ``--rm`` when it exits.
+    Without one, ``docker logs`` and ``docker inspect`` are used.
+    """
+
+    def __init__(self, name: str, url: str, process: subprocess.Popen[bytes] | None = None) -> None:
         self.name = name
         self._url = url
+        self._proc = process
+        self._lines: deque[str] = deque(maxlen=SERVICE_LOG_MAX_LINES)
+        self._reader: threading.Thread | None = None
+        if process is not None and process.stdout is not None:
+            self._reader = threading.Thread(target=self._read, daemon=True)
+            self._reader.start()
+
+    def _read(self) -> None:
+        assert self._proc is not None and self._proc.stdout is not None
+        for raw in iter(self._proc.stdout.readline, b""):
+            self._lines.append(raw.decode("utf-8", errors="replace"))
 
     @property
     def url(self) -> str:
         return self._url
 
     def logs(self) -> str:
-        proc = subprocess.run(
-            ["docker", "logs", self.name],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            shell=False,
-            check=False,
-        )
-        return proc.stdout.decode("utf-8", errors="replace")
+        if self._proc is None:
+            proc = subprocess.run(
+                ["docker", "logs", self.name],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                shell=False,
+                check=False,
+            )
+            return proc.stdout.decode("utf-8", errors="replace")
+        if self._proc.poll() is not None and self._reader is not None:
+            self._reader.join(timeout=2)  # let the reader drain what the client printed last
+        return "".join(self._lines)
 
     def is_running(self) -> bool:
+        if self._proc is not None:
+            return self._proc.poll() is None
         proc = subprocess.run(
             ["docker", "inspect", "-f", "{{.State.Running}}", self.name],
             stdout=subprocess.PIPE,
@@ -405,12 +439,27 @@ class DockerService:
             shell=False,
             check=False,
         )
+        if self._proc is not None:
+            try:
+                self._proc.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                self._proc.kill()
+                try:
+                    self._proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    pass
+            if self._reader is not None:
+                self._reader.join(timeout=2)
 
     def __enter__(self) -> "DockerService":
         return self
 
     def __exit__(self, *exc: object) -> None:
         self.stop()
+
+
+def _tail(text: str, lines: int = 5) -> str:
+    return " | ".join(line.strip() for line in text.splitlines()[-lines:] if line.strip())
 
 
 # ---------------------------------------------------------------------------
@@ -517,35 +566,47 @@ class DockerRunner:
             name=name,
             image=self.image,
             mounts=mounts,
+            detach=False,
         )
         try:
-            started = subprocess.run(
-                cmd,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                shell=False,
-                check=False,
-                timeout=60,
+            process = subprocess.Popen(
+                cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, shell=False
             )
-            if started.returncode != 0:
-                detail = started.stderr.decode("utf-8", errors="replace").strip()
-                raise ServiceError(f"docker run failed: {detail[-500:]}")
+        except OSError as exc:
+            _docker_kill(name)
+            raise ServiceError(f"docker run failed: {exc}") from exc
+        service = DockerService(name, "", process)
+        try:
+            service._url = self._wait_for_port(service, container_port)
+        except BaseException:
+            # Never leave a half-started container behind.
+            service.stop()
+            raise
+        return service
+
+    def _wait_for_port(self, service: DockerService, container_port: int) -> str:
+        """Poll ``docker port`` until the loopback mapping exists or the container exits."""
+        deadline = time.monotonic() + PORT_WAIT_S
+        while True:
+            if not service.is_running():
+                tail = _tail(service.logs())
+                raise ServiceError(
+                    "the container exited during startup" + (f"; last output: {tail}" if tail else "")
+                )
             port = subprocess.run(
-                ["docker", "port", name, f"{container_port}/tcp"],
+                ["docker", "port", service.name, f"{container_port}/tcp"],
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 shell=False,
                 check=False,
                 timeout=30,
             )
-            if port.returncode != 0:
+            text = port.stdout.decode("utf-8", errors="replace")
+            if port.returncode == 0 and text.strip():
+                return parse_docker_port(text)  # anything but loopback raises
+            if time.monotonic() >= deadline:
                 raise ServiceError("docker port failed (container may have exited)")
-            url = parse_docker_port(port.stdout.decode("utf-8", errors="replace"))
-        except BaseException:
-            # Never leave a half-started container behind.
-            _docker_kill(name)
-            raise
-        return DockerService(name, url)
+            time.sleep(0.25)
 
     def create_volume(self, name: str) -> None:
         _validate_volume_name(name)

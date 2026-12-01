@@ -26,6 +26,10 @@ export interface AttemptBlock {
   /** null when no progress.changed event was recorded for the attempt. */
   progress: boolean | null;
   reverted: boolean;
+  /** No progress because the patch moved the build back to an earlier stage (new failure, still reverted). */
+  regressed: boolean;
+  /** The smoke test that ran after this attempt's build, when install and compile passed. */
+  smoke: { kind: BootKind; ok: boolean } | null;
 }
 
 /** A fixer that matched but produced no patch, so no attempt was made. */
@@ -60,6 +64,7 @@ export function groupAttempts(events: readonly RitualEvent[]): Timeline {
   let outcome: RitualResult | null = null;
   // fixer.selected arrives before attempt.started; remember the latest one per fixer.
   const selected = new Map<string, string | null>();
+  let lastBuilt: AttemptBlock | null = null; // the attempt whose build ran last (a smoke test follows it)
 
   const block = (number: number, fixerId: string): AttemptBlock => {
     let b = attempts.get(number);
@@ -72,6 +77,8 @@ export function groupAttempts(events: readonly RitualEvent[]): Timeline {
         build: null,
         progress: null,
         reverted: false,
+        regressed: false,
+        smoke: null,
       };
       attempts.set(number, b);
     }
@@ -106,6 +113,7 @@ export function groupAttempts(events: readonly RitualEvent[]): Timeline {
             primaryCause: e.primary_cause ?? null,
           };
         }
+        lastBuilt = b ?? null;
         break;
       }
       case "progress.changed": {
@@ -113,6 +121,7 @@ export function groupAttempts(events: readonly RitualEvent[]): Timeline {
         if (b) {
           b.progress = e.progress;
           b.reverted = e.reverted;
+          b.regressed = !e.progress && e.previous_fingerprint !== e.failure_fingerprint;
         }
         break;
       }
@@ -131,6 +140,7 @@ export function groupAttempts(events: readonly RitualEvent[]): Timeline {
         };
         break;
       case "boot.result":
+        if (lastBuilt && lastBuilt.smoke === null) lastBuilt.smoke = { kind: e.kind, ok: e.ok };
         boot = {
           kind: e.kind,
           command: boot?.command ?? null,

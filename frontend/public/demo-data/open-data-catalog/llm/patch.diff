@@ -1,0 +1,25 @@
+diff --git a/requirements.txt b/requirements.txt
+index 2d5e45d..5034905 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,15 +1,15 @@
+ Django==1.5.1
+-PIL==1.1.7
++Pillow>=9.0.0
+ South==0.8.1
+ argparse==1.2.1
+ django-pagination==1.0.7
+ django-ratings==0.3.6
+-hg+https://bitbucket.org/ubernostrum/django-registration#egg=django-registration
++django-registration==1.0
+ django-sorting==0.1
+-gunicorn==0.14.3
++gunicorn>=19.0.0
+ httplib2==0.7.4
+-oauth2==1.5.211
+-psycopg2==2.5
++oauth2>=1.9.0
++psycopg2-binary==2.9.9
+ pytz==2012c
+ recaptcha-client==1.0.6
+ simplejson==2.5.0

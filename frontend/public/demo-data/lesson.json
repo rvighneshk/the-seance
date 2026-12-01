@@ -46,5 +46,23 @@
     "what_happened": "The new static scan was compared with the first script on four real repositories: every count matched. The same check showed one new counter was inflated (69 hits on a charting app that were decimals and dates) and it was fixed.",
     "why_it_matters": "Checking AI-written code against real data before trusting it.",
     "kiro_feature": "Parity check + review"
+  },
+  {
+    "title": "The first LLM run exposed a gap in the loop, not in the model",
+    "what_happened": "On gargoyle the LLM never saw the get_cache ImportError: the loop stopped at the first failed smoke test, although the spec (R7.4) said a failed boot is partial only 'unless a fixer makes progress'. Its first reply also failed on Windows line endings, and the fixer accepted pip installs from the model, which the safety steering forbids.",
+    "why_it_matters": "Smoke-test failures now go to the fixers, the LLM may retry a failure 3 times with the history of undone patches, and model replies can only edit files. Afterwards the LLM fixed get_cache, ugettext_lazy and more on gargoyle before running out of attempts.",
+    "kiro_feature": "Specs + steering (safety rules)"
+  },
+  {
+    "title": "A dead container is not a verdict",
+    "what_happened": "In one recording session Docker stopped mid-build in 6 of 10 runs. The loop saw a build with no exit codes as a new failure, kept the patch as progress, and recorded django-userena (resurrected the day before) as dead.",
+    "why_it_matters": "A build that ends without exit codes is now reverted and stops the Ritual with 'sandbox error', and the exporter refuses to publish such a run. Run Rituals one at a time.",
+    "kiro_feature": "Spec amendment from real data"
+  },
+  {
+    "title": "Checking the published patch, not just the outcome",
+    "what_happened": "django-userena's patch.diff listed 124 files. Only 2 were fixer edits; the rest were build/lib and __pycache__ files the sandbox build wrote into the workspace, which every commit staged with 'git add -A'.",
+    "why_it_matters": "Commits now stage only the files a patch changed, and the exporter drops build output from older recordings. The patch a user downloads is exactly what the fixers did.",
+    "kiro_feature": "Review against real data"
   }
 ]

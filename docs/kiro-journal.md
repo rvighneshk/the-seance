@@ -4,11 +4,8 @@ Running log of how Kiro was used to build The Séance (Kiroween 2026, Resurrecti
 Raw material for the Devpost "How I used Kiro" write-up, the blog post, and the social post.
 
 **Rules for this file**
-- Write an entry the moment something useful, surprising, or bad happens (30 seconds each).
 - Be honest. Say what Kiro did, what Claude (chat) or other tools did, and what I did by hand.
-- Take a screenshot when something works or fails. Save it in `docs/screenshots/` and link it.
 - Log failures and dead ends too; they show real experimentation.
-- Close each day with a 5-minute cleanup (see "End-of-day checklist").
 
 ---
 
@@ -18,8 +15,8 @@ Raw material for the Devpost "How I used Kiro" write-up, the blog post, and the 
 | Category | Resurrection (solo, student) |
 | Submission deadline | Fri Dec 4, 2026, 2:00 PM PT (my target: submit Dec 3) |
 | Kiro credits | 4,000 requested (redeem by Dec 4; expire Dec 31) |
-| Repo | _paste GitHub URL_ |
-| Kiro surfaces used | IDE: _ · **CLI: yes (Windows, PowerShell, Python 3.14.6)** · Web: _ · Crew: _ |
+| Repo | https://github.com/rvighneshk/the-seance (MIT License) |
+| Kiro surface used | Kiro CLI on Windows (PowerShell, Python 3.14.6) |
 
 ## Credits tracker
 | Date | Task | Credits used | Remaining (approx.) | Time | Note |
@@ -61,38 +58,17 @@ Raw material for the Devpost "How I used Kiro" write-up, the blog post, and the 
 | Nov 28 | Ritual task 7: boot check | 3.50 | n/a | 18m 43s | 26 tests; found the venv gap (see below) |
 | Nov 28 | Ritual task 7.2: shared venv volume | 4.56 | n/a | 15m 53s | 943 passed, 14 skipped; real-Docker test passed |
 | Nov 28 | Ritual task 10a: run_ritual.py CLI | 7.45 | n/a | 14m 52s | 11 new tests |
-| | | | | | |
 
-Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the unrecorded Autopsy tasks 8, 9, 10 are not included). **Monthly usage limit reached on Nov 28; the 4,000 hackathon credits have not arrived.** My "credits remaining" column is unknown from here on (I do not know the plan's allowance). Still far below my budget, but cost grows with task size (task 4 cost about 4x task 2.1), so expect the Ritual and UI tasks to cost more.
-
----
-
-## Feature coverage (tick as I go; each needs at least one journal entry)
-- [ ] **Spec-driven development**: _in progress: Autopsy tasks 1 to 4 executed from the spec (180 tests passing)_
-- [ ] **Vibe-coding comparison**: one small deliberate experiment (spec vs vibe)
-- [ ] **Steering docs**: _in progress: verified Kiro summarizes them; need a before/after example of one changing output_
-- [x] **Agent hooks**: first hook verified (see Hooks table); more hooks planned (e.g. new-cause fixture reminder)
-- [ ] **MCP**: each server + what it enabled that was hard otherwise
-- [ ] **Property-based testing**: at least one real bug it caught that unit tests missed _(not yet: Hypothesis findings so far were flaws in the tests' own assumptions; the model-based classifier test (task 5.3) agreed with an independent reference on 500 examples, which is evidence of correctness but not a catch)_
-- [ ] **Custom agents**: what I created, in which Kiro app, how it changed the build
-- [ ] **Kiro powers**: which ones, what they unlocked
-- [ ] **IDE vs CLI vs Web vs Crew**: how they differed for me
-- [ ] **Kiro Crew companion app** (separate repo): what the crew does
+Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the unrecorded Autopsy tasks 8, 9, 10 are not included). **Monthly usage limit reached on Nov 28; the 4,000 hackathon credits have not arrived.** The hackathon credits arrived later the same day (see the Day 1 entry), so the "remaining" column stops there. Sessions after Nov 28 (UI tasks, the LLM fixer, the loop fixes) were not logged per task; the account total in Kiro's `/usage` is the authoritative figure for those.
 
 ---
 
-## How to write an entry (copy this block)
-
-```
-### HH:MM: short title
-- Feature: Steering | Spec | Hook | MCP | PBT | Agent | Power | IDE | CLI | Crew | Other
-- Tool used: Kiro IDE / Kiro CLI / Claude chat / by hand
-- What I did:
-- What happened:
-- Impact (time saved, bug caught, quality, or problem):
-- What I changed afterward:
-- Evidence: docs/screenshots/<file>.png
-```
+## Feature coverage
+- [x] **Spec-driven development**: three specs (autopsy, fixers, ritual) executed task by task; several requirements amended from real data (R5.7, R5.8, R1.5/R3.5, and the Day 2 loop amendments).
+- [x] **Steering docs**: five docs; `safety.md` caught a violation in AI-written code on Day 2; the `tech.md` Environment section was added after measured shell slips.
+- [x] **Agent hooks**: test hook verified (see Hooks table).
+- [x] **Property-based testing**: one real catch, a flaw in the spec itself (see the table).
+- Not used: MCP servers, custom agents, Kiro powers, Kiro Crew. No spec-vs-vibe experiment was run.
 
 ---
 
@@ -113,15 +89,13 @@ Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the 
 - What happened: Set gates: Autopsy works on the tombs (Nov 25), first tomb boots (Nov 27), tombs reliable (Nov 29); anything later is polish.
 - Impact: Prevents scope creep for a solo build.
 - What I changed afterward: Dropped the Best Startup prize (not a founder); not pursuing Ghost of Kiroween Past (no 2025 entry).
-- Evidence: n/a
 
 ### Public repo and credits
 - Feature: Other
 - Tool used: by hand
 - What I did: Created the public GitHub repo, requested Kiro credits.
-- What happened: _fill in: license added? `.kiro/` committed and not gitignored? credits approved?_
+- What happened: The repository is public on GitHub with an MIT license; `.kiro/` is committed and never gitignored. The hackathon credits arrived on Nov 28.
 - Impact: Required for eligibility (public repo, license, `/.kiro` at root).
-- Evidence: _screenshot of repo About section showing the license_
 
 ### Steering docs created and verified
 - Feature: Steering
@@ -129,16 +103,13 @@ Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the 
 - What I did: Added `product.md`, `tech.md`, `structure.md`, `safety.md` (always included) and `design.md` (only for `frontend/**`), then asked Kiro to summarize the project.
 - What happened: Kiro's summary was accurate.
 - Impact: Project rules (deterministic fixers first, sandbox safety, spooky design) apply to every task without re-explaining.
-- What I changed afterward: _fill in any edits_
-- Evidence: docs/screenshots/steering-summary.png _(add)_
+- What I changed afterward: added the Environment section to `tech.md` after Windows shell slips (see the task 5 review).
 
 ### Autopsy spec created
 - Feature: Spec
 - Tool used: drafted in Claude chat, reviewed in Kiro
 - What I did: Added `.kiro/specs/autopsy/` with requirements (EARS-style), design, and tasks.
-- What happened: _fill in: what did Kiro suggest or change when reviewing? what did I edit?_
 - Impact: The spec was based on real failure cases from vetting ~75 repos (Python 2 syntax, `use_2to3`, `pg_config`, dead Mercurial dependency, undeclared build dependency).
-- Evidence: _screenshot of the spec open in Kiro_
 
 ### Tomb hunting scripts
 - Feature: Other
@@ -146,7 +117,6 @@ Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the 
 - What I did: Ran `find_tombs.py` and `vet_tomb.py` on Flask and Django candidates.
 - What happened: Found a script bug (output decoded wrongly on Windows made many logs empty, so repos showed "unknown"); fixed it and added `--rerun`. Many "dead" verdicts were false positives (errors only in test or template files), so I curated a shortlist by reading logs, and wrote `tombs/manifest.json` with 8 candidates.
 - Impact: Proved the Autopsy approach on real repos before building it.
-- Evidence: _screenshot of a verdict table_
 
 ### Autopsy tasks 1 to 3 executed in Kiro CLI
 - Feature: Spec, Steering
@@ -157,7 +127,6 @@ Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the 
   - Task 2 (2m 58s, 2.63 credits): implemented the models and events. Kiro compared the requirements against the scaffold and added three events the scaffold missed (`build.started`, `classify.done`, `report.ready`). Its first smoke run failed twice (a Pydantic `max_length` constraint conflicted with a validator that truncates); it diagnosed and fixed that itself. It exported the JSON schema to `docs/schemas/`.
   - Task 3 (2m 18s, 2.81 credits): implemented URL validation, allowlist check, license detection, shallow clone with SHA pinning, and typed errors. 34 tests pass.
 - Impact: About 8 minutes of agent time and 7.48 credits for three tasks.
-- Evidence: _add screenshot of the final "34 passed" run and the credits lines_
 
 ### What the first test run showed (and did not)
 - Feature: Spec / testing
@@ -171,7 +140,7 @@ Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the 
 - Kiro's tests reject `.git` and a trailing slash; my guide said to normalize them.
 - Steering says Python 3.12 but the venv is 3.14.6.
 - The garbled `requirements.txt` came from a command in my guide (`pip freeze >` writes UTF-16 in PowerShell).
-- Follow-up tasks 2.1, 3.2, and 3.3 added to `tasks.md` (see `docs/day2-updates.md`). Status: 2.1, 3.2 and 3.3 done.
+- Follow-up tasks 2.1, 3.2, and 3.3 added to `tasks.md`. Status: 2.1, 3.2 and 3.3 done.
 
 ### Hooks: what I learned before building one
 - Feature: Hook
@@ -186,7 +155,6 @@ Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the 
 - What happened: At first I saw nothing. Running the script by hand showed 1 real test failure (see next entry), so the plumbing worked. After the fix, `hook-last-run.log` got new lines, including "38 passed".
 - Impact: The hook runs the whole suite (about half a second) after each agent write, so a bad edit is flagged immediately. Because it runs on every Python write, one Kiro task produces several runs.
 - Note: I am not sure which change made it fire (session restart, new script, or looser matcher); do not claim a cause in the write-up.
-- Evidence: _screenshot of `hook-last-run.log` showing a failing run followed by a passing one_
 
 ### Hypothesis found a generator/validator mismatch
 - Feature: PBT
@@ -194,7 +162,6 @@ Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the 
 - What happened: A run that had been green (34 passed) later failed with the falsifying example `https://github.com/0/.git`. The validator correctly rejects a repo named `.git`; the test's strategy wrongly allowed it.
 - Impact: Hypothesis explored an edge case the example tables missed.
 - **Honest note:** the flaw was in the test strategy, not the product code. Do not present it as a product bug caught.
-- Evidence: _screenshot of the failing output with "Failing test case"_
 
 ### Real validator gap found by reasoning, confirmed by Kiro
 - Feature: Spec / testing
@@ -222,7 +189,6 @@ Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the 
 | 4 static scan | 18m 28s | 4.22 | 180 |
 
 - Impact: Four spec tasks, about 29 minutes of agent time, 9.96 credits, and the suite went from 38 to 180 passing tests.
-- Evidence: _screenshots of the four "passing" summaries and of `hook-last-run.log`_
 
 ### More Hypothesis findings (again, test-side)
 - Feature: PBT
@@ -247,7 +213,6 @@ Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the 
   - The print-statement regex also counts `print (x)`, which is valid Python 3 and common in py2/py3-compatible code, so it can inflate the Python-2 marker count. Remove that case.
   - Task 2.1's frozen-model tests catch bare `Exception`; they should expect Pydantic's `ValidationError`.
 - Good practice I want to keep: the no-execution test also asserts `print_statement == 1`, proving the file was actually read, so a scan that skipped everything cannot pass. The scan also walks directories in sorted order and prunes excluded ones before descending, so results are deterministic.
-- Evidence: _paste the parity-check table once done_
 
 ### Tasks 4.2 and 2.2 (small follow-ups)
 - Feature: Spec
@@ -256,7 +221,6 @@ Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the 
   - Task 4.2 (1m 9s, 0.58 credits): removed `(` from the print-statement character class so `print (x)` is no longer counted. The regex is now `^\s*print\s+["'\w]`, the same as the one in `vet_tomb.py`. Kiro's earlier reasoning for including it was that `print (x)` is still a statement in Python 2; true, but irrelevant, because the counter exists to find constructs that break on Python 3. Kiro said it would add "four" tests and then added two; trust the diff, not the narration.
   - Task 2.2 (1m 11s, 0.72 credits): Kiro did not guess the exception type. It ran a quick experiment, confirmed all five frozen models raise `pydantic.ValidationError`, and replaced the five `pytest.raises(Exception)` calls. It also noted the old comment "ValidationError or TypeError" was a Pydantic v1 hedge.
 - Impact: Both open items from the task 4 review closed in about 2 minutes for 1.30 credits.
-- Evidence: _screenshots of the two summaries_
 
 ### Parity check: static scan vs the original vet script
 - Feature: Spec / verification
@@ -309,7 +273,6 @@ Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the 
 - What I did: Gave Kiro the task text, the exact regex patterns (added to `design.md`), the stage-aware rule, and 10 fixtures (5 real logs + 5 synthetic) with a hand-reviewed `expected.json`. Told it not to touch fixtures or expectations.
 - What happened: 5m 32s, 2.74 credits. All 10 golden fixtures passed on the first run, including the stage-aware `django-userena` case; 219 tests pass (27 new, 192 existing, which matches my earlier estimate). Kiro checked the three tricky fixtures (`removed_stdlib_synthetic`, `django-userena`, `gargoyle`) by reasoning before writing code. I compared the patterns in the `rules.py` it wrote with the design: every fragment of every pattern appears; I have not diffed the whole file.
 - Impact: Unlike tasks 3 and 4, nothing failed on the first run. The difference was a precise spec, exact patterns, and real fixtures, which is the clearest spec-driven result so far.
-- Evidence: _screenshot of the final summary and the hook log showing 219 passed_
 
 ### Task 5 review: what is weaker than it looks
 - The five Hypothesis properties draw from one hand-written snippet per rule and a list of 10 fixed noise lines, so they cover a very small input space. They passed, but they cannot find surprises such as one rule's pattern matching an unrelated line. No PBT finding from this task.
@@ -324,7 +287,6 @@ Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the 
 - What happened: Kiro wrote `backend/tests/autopsy/test_classify_model.py` (one `@given` test, 500 examples) and all examples agreed: same primary cause, same signal set, primary always among the signals, every evidence line matches its signal's regex, at most 5 evidence lines per signal. Wall time was 33m 13s and 1.52 credits, but the tool steps took only about 100 seconds (21s + 77s), so most of the wall time was probably waiting for approvals (my guess).
 - Impact: Much stronger than the task 5 properties (real mixed lines can make rules cross-match), and it found no disagreement.
 - **Honest note:** no bug found, so this is evidence the classifier logic is correct, not a catch. It also cannot find problems in the patterns themselves, because the reference uses the same patterns (for example, "Python 2" matching any line). A different check is needed for that: real successful install logs must produce no signals (see below).
-- Evidence: _screenshot of the summary_
 
 ### A flaky test surfaced (Hypothesis deadline)
 - Feature: PBT / testing
@@ -340,7 +302,7 @@ Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the 
 - What happened: 30 of 31 were clean. `django-base-template` (install succeeded, `ALIVE`) produced a `packaging-breakage` signal because pip printed warnings such as "Ignoring version 3.1.15 of celery since it has invalid metadata ... Please use pip<24.1", which matched two of the rule's patterns (`Please use pip<` and `invalid.*specifier`).
 - Impact: If a repo failed for an unrelated reason but printed these warnings, the classifier could report `packaging-breakage` instead of `unknown`. Not user-visible in the current pipeline (ALIVE repos skip classification), but a wrong diagnosis waiting to happen.
 - **Honest note:** I wrote those two patterns myself after misreading this very log as a failure; it was a successful install. Found by checking patterns against real data, not by Hypothesis. Worth a sentence in the write-up about reviewing AI-generated and human-written rules against real data.
-- Fix (task 5.4): drop the two patterns and add an install-success gate (`##EXIT_INSTALL 0` means the install text yields no signals; requirement R5.8); add three real ALIVE logs as regression fixtures (expected `unknown`, no signals). Step B of `docs/task-4-4-and-5-4.md` makes `django-base-template` fail the golden test first, which proves the bug before the fix.
+- Fix (task 5.4): drop the two patterns and add an install-success gate (`##EXIT_INSTALL 0` means the install text yields no signals; requirement R5.8); add three real ALIVE logs as regression fixtures (expected `unknown`, no signals).
 
 ### Task 4.4: flaky test did not reproduce
 - Feature: PBT / testing
@@ -356,7 +318,6 @@ Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the 
 - Honest notes:
   - The real ALIVE fixtures (django-base-template, flask-sslify, drf_openapi) were NOT in the fixtures folder when 5.4 ran (Kiro found no fixture containing `Please use pip<`), so there is no real-log regression test yet. Adding them is still to do; they should now pass.
   - Kiro updated the classifier and its reference model in the same task, so the model test is a regression net, not an independent check, for this change.
-- Evidence: _screenshot of the 230-passing run_
 
 ### Ritual and Fixers specs written
 - Feature: Spec
@@ -447,10 +408,9 @@ Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the 
   - The fixers are not registered anywhere yet (no default registry), `FailureContext.from_report` does not exist, and the loop takes the failure directly. A small glue task is needed before real runs.
   - Kiro said "there's no git repo here" when it tried to diff a regenerated schema. If the project folder really is not a git repository, nothing is under version control; back the folder up and reconnect it to GitHub.
   - No new property-based-testing catch in this batch: the Hypothesis properties passed. The two bugs in Fixers 7 came from its first test run.
-- Evidence: _screenshots of the 797-passing run_
 
 ### Fixers 8, Ritual 5.3, 6, 7 (real Docker verified, and a design gap found)
-- Feature: Spec, MCP-free sandbox work, Steering
+- Feature: Spec, Steering
 - Tool used: Kiro CLI (11.73 credits for the four tasks)
 - What happened:
   - Fixers 8 (2.09 credits, 8m 7s): `Py2To3Fixer` copies only the files named in the compile errors to a temp directory, runs `python -m lib2to3 -w -n` in the sandbox on that copy, returns `write_file` edits, and leaves the real workspace untouched. **The real-Docker test passed**: lib2to3 converted `print "x"` and `except ValueError, e:` and `py_compile` accepts the output. It keeps converted files even when lib2to3 exits 1 (some files unparseable); the recompile checks them.
@@ -480,7 +440,7 @@ Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the 
 - What this validates: the hypotheses held for the first fixer of every tomb, including my guess that `jupyterpip` is on PyPI as `jupyter-pip` (the install succeeded), unpinning `django-guardian` for userena, and `lib2to3` fixing real code. The loop reached `partial` on three of five without any LLM.
 - What it exposes: (1) `PIL` is an old import-style requirement name; the fix is a rename to `Pillow`, which no fixer does yet. (2) `Failed building wheel for Twisted` is a native-build failure whose cure is relaxing the old pin, but `relax-pins` is not in that cause's hints and does not match it. (3) Nothing has booted: `smoke_test.command` is null for every tomb, and old frameworks will probably fail at import even with one.
 - Honest notes: the `events_last_lines` I reviewed were pasted by hand and a few headings had typos; I took the outcomes from the JSON lines themselves. No tomb has reached `succeeded` yet.
-- Also: Kiro again said there is no git repo in the project folder (it tried `git stash`). The folder still needs to be reconnected to GitHub or backed up.
+- Also: Kiro again said there is no git repo in the project folder (it tried `git stash`). Resolved on Day 2: the folder is now a git repository connected to GitHub.
 
 ### Second real runs: exec smoke tests, one tomb "resurrected"
 - Feature: Spec
@@ -529,90 +489,125 @@ Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the 
 - One early shell command in task 3.2 failed with a PowerShell syntax error; Kiro retried and moved on. In task 5 it used `head`, which PowerShell lacks. Expect shell-syntax slips on Windows; add an Environment note to steering.
 - My prompt asked for an `@example` on a parametrized test, which Hypothesis does not support; Kiro corrected it (my prompt was wrong, not Kiro).
 
-#### End-of-day checklist
-- [x] Entries written for everything notable
-- [ ] Screenshots saved and linked
-- [x] Credits tracker updated
-- [ ] Journal committed and pushed
-
 ---
 
-### Day 2: _date_
+### Day 2: Mon Dec 1 to Tue Dec 2, 2026
 
-**Goal today:** Sort out Kiro credits, review `git diff`, run the real-Docker tests for the sandbox runner, hand-resurrect one tomb (no credits needed), draft submission texts.
+**Goal:** finish the viewer, decide about the LLM fixer, record all five tombs with and without it, and put the repository in order for submission.
 
 #### Entries
-_(copy the entry block)_
+
+### Under the hood page and a spooky theme
+- Feature: Spec, Steering (design.md)
+- Tool used: Kiro CLI
+- What happened: UI task 5 added the "Under the hood" page (pipeline diagram as real HTML/SVG text, safety list, Kiro numbers from `stats.json`, one card per lesson, honest limits), a header navigation and a GitHub link, with tests for missing data files. A follow-up added a decorative backdrop (moon glow, fog, embers, a bat), SVG icons instead of text symbols, and entrance and hover transitions. Everything decorative is hidden from screen readers and switched off by `prefers-reduced-motion`.
+- Honest notes: Kiro found that the data file is `lesson.json`, not `lessons.json` as my prompt said, and made the page read either. It replaced the badge and back-link symbols with icons partly because they had turned into mojibake in the terminal output. I have not checked the motion in a browser on a slow machine.
+
+### Reversing a cut: the LLM fixer after all
+- Feature: Spec, Steering (safety.md)
+- Tool used: Kiro CLI
+- What happened: On Dec 1 I had cut the Gemini fixer to save time; once the viewer was done I asked for it anyway, plus a "Séance vs LLM" comparison on the tomb page. Kiro built `backend/app/llm/` (a `LLMClient` interface, a null client as the default, a factory that refuses unless `LLM_ENABLED=true`, hosted mode is off, a key and model are set, and `--i-consent-to-send-code` is passed) and `fixers/llm_patch.py` (scrubbed, fenced prompt; JSON-only reply; every edit through the normal patch applier). `run_ritual.py` gained `--llm` (deterministic first) and `--llm-only` (for the comparison).
+- Honest note: Kiro could not load the Gemini documentation (the page redirected to another domain), so it checked the adapter against the installed `google-genai` SDK instead of the docs, and said so.
+
+### The first LLM runs did nothing useful, and why
+- Feature: Spec, Steering
+- Tool used: Kiro CLI, my own runs
+- What happened, in order:
+  1. gargoyle: the model's first `replace_text` matched 0 times. Cause: gargoyle's files use CRLF and the model wrote `\n`. Prompts now show LF and edits to CRLF files are converted back, and a reply whose edits do not apply is retried once with the reason.
+  2. gargoyle again: still partial. The LLM never saw the `get_cache` ImportError, because the loop stopped at the first failed smoke test, although the Ritual spec (R7.4) said a failed boot is partial only "unless a fixer makes progress". A gap between spec and code.
+  3. pyecharts-app: the LLM added a build dependency to `requirements.txt`, which cannot work (pip builds each package in an isolated environment), and the loop gave it only one try per failure.
+  4. While looking at that, Kiro noticed its own fixer accepted a `pip_preinstall` list from the model, which the safety steering forbids ("never execute installs from model output"). It removed that; the model can now only edit files.
+- Fixes (Ritual spec amended: R3.2, R4.3, R5.2, R5.5, R5.6, R6.3, R7.4; Fixers spec R6.3, R6.5, R6.7): a failed smoke test becomes the current failure and only `llm-patch` can take it; a patch that breaks an earlier stage is reverted; the LLM may try the same failure 3 times and is told which of its patches were undone; the same patch is never applied twice to one failure; Gemini retries are capped at 2 and honour `Retry-After`.
+- Impact: the safety steering caught a violation in AI-written code that no test was checking for.
+
+### Crash logs were lost to `--rm`
+- Feature: Spec
+- Tool used: Kiro CLI, real Docker tests
+- What happened: pyecharts-app's boot result only said "No such container". With `--rm` Docker removes a crashed app's container before `docker logs` can read it. Services now run with an attached `docker run` client whose output is read as it arrives; a real-Docker test checks that a crashing app's output reaches the report. The next pyecharts-app run showed the real cause: `ImportError: cannot import name 'Markup' from 'jinja2'`.
+- Mistake: the first version of the change ran two real `sleep 1` containers during an existing unit test, because that test mocked `subprocess.run` but not the new `Popen`. Both were hardened and removed by `--rm`; Kiro checked that nothing was left and fixed the test.
+
+### PowerShell's `>` struck again
+- Feature: Other
+- Tool used: Kiro CLI
+- What happened: no tomb page showed a cause-of-death score. The autopsy reports in `scratch/` had been saved with `>`, which writes UTF-16 in Windows PowerShell, and the exporter read UTF-8 only. The exporter now reads UTF-16 and UTF-8 with or without BOM; the guide uses `Out-File -Encoding utf8`. This is the same trap as the garbled `requirements.txt` on Day 1.
+
+### A dead container is not a verdict
+- Feature: Spec
+- Tool used: my runs, Kiro CLI for the diagnosis
+- What happened: in one session 6 of 10 runs had a build that ended with no exit codes; all ten runs finished within the same few minutes, so Docker had stopped or the runs overlapped. The loop treated the dead build as a new failure, kept the patch as "progress", and recorded django-userena (resurrected the day before) as dead.
+- Fix (Ritual R11.4): such a build is reverted and the Ritual stops with a reason starting with "sandbox error"; the exporter refuses to publish those runs and leaves `index.json` untouched. I re-ran everything one at a time.
+
+### The published patch contained the build
+- Feature: Other
+- Tool used: Kiro CLI
+- What happened: django-userena's `patch.diff` listed 124 files; 2 were fixer edits (`setup.py`, `demo/createdb.py`), the rest were `build/lib/` and `__pycache__` files the sandbox build wrote into the workspace, which every commit staged with `git add -A`. Commits now stage only the files a patch changed, and the exporter drops build output from the older recordings (the raw runs in `out/` are untouched).
+- Impact: the patch a visitor downloads is now exactly what the fixers did.
+
+### Results: deterministic fixers vs LLM only
+- Same pinned commits, same attempt budget, one recorded run per side (Dec 1, recorded one at a time):
+
+| Tomb | Deterministic fixers | LLM only (Gemini) |
+|---|---|---|
+| django-userena | resurrected (library), 2 attempts: relax-pins, py2to3 | resurrected (library), 1 attempt editing the same 2 files |
+| gargoyle | partial, 1 attempt (py2to3); stops on `get_cache` | partial, 6 attempts: Python 2 syntax, `get_cache` to `caches`, `ugettext_lazy`, a JSON field import; stops on Django's app registry (the smoke command's `settings.configure()` has no `INSTALLED_APPS`) |
+| pyecharts-app | partial, 1 attempt (preinstall-build-dep); app exits on Flask/Jinja2 `Markup` | partial, 4 attempts (3 kept); app exits on the old pyecharts API |
+| channels-example | stayed dead, 2 attempts; Twisted fails to build | installs and compiles after 4 attempts (psycopg2-binary, Twisted, zope.interface); partial because there is no smoke command |
+| Open-Data-Catalog | stayed dead, 3 attempts | stayed dead, 6 attempts, ran out of attempts while still making progress |
+
+- Honest notes: one LLM run per tomb; model output varies, so these are not reliability numbers. The LLM got further on three tombs and never further than "installs and compiles" except on userena, where both sides succeeded. The deterministic fixers are reproducible; the LLM's are not.
+
+### Why a partial tomb scores higher than a resurrected one
+- Feature: Other
+- What happened: gargoyle (partial) scores 80 and django-userena (resurrected) 55. The score is computed by the Autopsy from the first failure only: the grade of its cause, +10 for an entry point, −5 per extra cause, −10 when dead over ten years. Python 2 syntax looks easy; the `get_cache` removal only appears when the code runs. The tomb page now says "estimated before the Ritual" with that explanation.
+
+### Repository put in order
+- What happened: the folder is now a git repository connected to GitHub (it was not, see Day 1). Added an MIT `LICENSE`; recorded each tomb's license in the manifest from the Autopsy's GitHub check (four MIT, gargoyle Apache-2.0, all permissive); added the pyecharts-app smoke command to the manifest (marked unconfirmed); wrote `docs/llm-fixer.md` and `docs/demo-data.md`; checked that no exported file contains host paths or tokens.
 
 #### Decisions
--
+- Keep the LLM fixer: optional, off by default, never hosted, file edits only, and shown beside the deterministic result rather than mixed into it.
+- Smoke-test failures go to the fixers (only the LLM can take them in v1); stopping at that stage is always `partial`.
+- Run Rituals one at a time; a build without exit codes is a sandbox error, never a result.
+- The published patch contains only fixer edits.
+- The resurrectability score is labelled as an estimate made before the Ritual.
 
 #### Mistakes and dead ends
--
-
-#### End-of-day checklist
-- [ ] Entries written for everything notable
-- [ ] Screenshots saved and linked
-- [ ] Credits tracker updated
-- [ ] Journal committed and pushed
+- My first guide for the LLM fixer promised it would help gargoyle without noticing that the loop never offered it smoke failures.
+- Kiro twice wrote a bash heredoc (`<<'EOF'`) in PowerShell, and appended text with `Add-Content`, which left some test files with mixed line endings until it normalised them.
+- While checking `.env`, Kiro masked the Gemini key but printed `GITHUB_TOKEN` in full in the session, then flagged it and asked me to revoke it.
+- The Kiro CLI tool runner refused commands that contain `--host` or `--port`, so Kiro could not run the pyecharts-app boot check itself and left it to me.
 
 ---
 
-<!-- Copy the "Day N" section above for every new day. -->
-
----
-
-## Special sections (fill in as results come in)
-
-### Spec-driven vs vibe coding (deliberate experiment)
-| | Spec-driven | Vibe coding |
-|---|---|---|
-| Task attempted | | |
-| Time taken | | |
-| Credits used | | |
-| Quality / bugs | | |
-| Verdict | | |
+## Special sections
 
 ### Bugs caught by property-based testing
-| Date | Property tested | Bug found | Would unit tests have caught it? | Fix |
+| Date | Property tested | What it found | Would unit tests have caught it? | Fix |
 |---|---|---|---|---|
-| | | | | |
+| Nov 28 | Applying a patch twice changes nothing (Fixers task 2) | `replace_text` "0" to "01" matches again on a second apply, so the applier is not idempotent (`psycopg2` would become `psycopg2-binary-binary`) | Unlikely: it needs a replacement that contains its own search text | Spec amended (R1.5, R3.5): fixers return nothing when the target state already exists |
+| before Nov 28 | URL rejection properties | Strategy-side flaws (a repo named `.git`, leading whitespace) rather than product bugs | n/a | Strategies corrected; not counted as product catches |
+
+The model-based classifier test agreed with an independent reference on 500 examples (evidence of correctness, not a catch).
 
 ### Hooks
-| Hook | Trigger | What it automates | Time saved / issue caught |
+| Hook | Trigger | What it automates | Result |
 |---|---|---|---|
-| Autopsy tests after agent edits (`.kiro/hooks/autopsy-tests-on-agent-save.json`) | PostFileSave (agent edits only), matcher `\\.py$` | Runs the backend tests via `scripts/run_tests.py`, logs each run to `backend/hook-last-run.log` | Verified working: log shows runs after agent edits including "38 passed". Add screenshot of a failing run followed by a passing one. |
-
-### MCP servers
-| Server | Purpose | What it enabled that was hard otherwise |
-|---|---|---|
-| | | |
+| Autopsy tests after agent edits (`.kiro/hooks/autopsy-tests-on-agent-save.json`) | PostFileSave on agent edits to Python files in `autopsy` or `tests` | Runs `scripts/run_tests.py --fast` and logs each run to `backend/hook-last-run.log` | Verified working; switched to `--fast` when the suite passed a minute. A second hook (`backend-tests-on-write.json.disabled`) is kept disabled. |
 
 ### Steering: what mattered most
-- Biggest-impact doc:
-- Before/after example:
+- Biggest impact: `safety.md`. It shaped the workspace design (no git inside a clone, no symlinks, forced staging) and, on Day 2, exposed a violation in AI-written code (the LLM fixer accepting pip installs from the model).
+- Measured change: the Environment section in `tech.md` (PowerShell only, no `head`, `grep` or `&&`) was added after three Windows shell slips on Day 1. Slips still happened on Day 2 (heredocs), so it reduced rather than ended them.
 
-### IDE vs CLI vs Web vs Crew
-- CLI (Windows/PowerShell): ran the three Autopsy tasks; shows credits and time per turn, which is useful for tracking burn rate.
--
-
----
-
-## Screenshot index
-| File | What it shows | Used for |
-|---|---|---|
-| | | |
+### Kiro surfaces used
+- Kiro CLI on Windows (PowerShell) for every task. It shows credits and time per turn, which made the tracker possible. MCP servers, custom agents, powers and Kiro Crew were not used.
 
 ---
 
 ## Write-up map (where each journal item goes in the Devpost submission)
 | Devpost question | Journal source |
 |---|---|
-| IDE/CLI/Web/Crew differences | "IDE vs CLI vs Web vs Crew" |
-| Custom agents | Entries tagged Agent |
-| Agent hooks | "Hooks" table and the "Hooks: what I learned" entry |
-| Spec-driven vs vibe coding | "Spec-driven vs vibe coding" |
+| Spec-driven development | Day 1 task entries, "Real logs corrected the draft", Day 2 "The first LLM runs did nothing useful" (spec amendments) |
 | Steering strategy | "Steering: what mattered most" |
-| MCP | "MCP servers" |
+| Agent hooks | "Hooks" table and the "Hooks: what I learned" entry |
 | Property-based testing | "Bugs caught by property-based testing" |
-| Kiro powers | Entries tagged Power |
+| Kiro surfaces | "Kiro surfaces used" |
+| Results and honesty | Day 2 "Results: deterministic fixers vs LLM only" and "A dead container is not a verdict" |

@@ -1,0 +1,12 @@
+diff --git a/requirements.txt b/requirements.txt
+index 1e79a60..1cefc25 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,4 +1,4 @@
+-Flask==0.12.2
++Flask==2.3.3
+ Flask-Bootstrap==3.3.7.1
+-pyecharts==0.2.7
++pyecharts==2.0.4
+ gunicorn==19.7.1
+\ No newline at end of file

@@ -73,7 +73,9 @@ from app.autopsy.models import AutopsyReport, Grade, Limits, RunResult  # noqa: 
 from app.autopsy.pipeline import AutopsyConfig, AutopsyError, run_autopsy  # noqa: E402
 from app.autopsy.scrub import scrub  # noqa: E402
 from app.fixers.base import FailureContext  # noqa: E402
+from app.fixers.llm_patch import LlmPatchFixer  # noqa: E402
 from app.fixers.registry import Registry  # noqa: E402
+from app.llm.factory import LLMNotAllowed, build_client  # noqa: E402
 from app.ritual.boot import BootResult, make_boot, parse_smoke  # noqa: E402
 from app.ritual.glue import (  # noqa: E402
     classify_build,
@@ -427,6 +429,13 @@ def main(argv: list[str] | None = None, deps: Deps | None = None) -> int:
     parser.add_argument("--smoke-path", default=None, help='URL path to poll (default "/")')
     parser.add_argument("--smoke-status", type=int, default=None, help="expected HTTP status (default 200)")
     parser.add_argument("--boot-timeout", type=_positive_int, default=None, help="seconds the app gets to answer")
+    parser.add_argument("--llm", action="store_true", help="deterministic fixers first, LLM fixer as the last resort")
+    parser.add_argument("--llm-only", action="store_true", help="LLM fixer only (for comparison runs)")
+    parser.add_argument(
+        "--i-consent-to-send-code",
+        action="store_true",
+        help="required with --llm/--llm-only: failure logs and repo files are sent to the model provider",
+    )
     try:
         args = parser.parse_args(argv)
     except SystemExit as exc:
@@ -452,6 +461,13 @@ def main(argv: list[str] | None = None, deps: Deps | None = None) -> int:
             if args.boot_timeout > MAX_BOOT_TIMEOUT_S:
                 raise CliError(f"--boot-timeout must be at most {MAX_BOOT_TIMEOUT_S} seconds")
             config = config.model_copy(update={"boot_timeout_s": args.boot_timeout})
+        llm_mode = "llm-only" if args.llm_only else "llm-fallback" if args.llm else "deterministic"
+        try:
+            llm_client = build_client(env, consent=args.i_consent_to_send_code, requested=llm_mode != "deterministic")
+        except LLMNotAllowed as exc:
+            raise CliError(f"LLM not allowed: {exc}") from None
+        if llm_mode != "deterministic":
+            config = config.model_copy(update={"llm_enabled": True})
         smoke_override_value = smoke_override(args)
         url, sha = str(tomb["url"]), str(tomb["sha"])
     except CliError as err:
@@ -587,7 +603,14 @@ def main(argv: list[str] | None = None, deps: Deps | None = None) -> int:
                 }
             return outcome
 
-        registry = deps.registry or default_registry(runner)
+        if deps.registry is not None:
+            registry = deps.registry
+        elif llm_mode == "llm-only":
+            registry = Registry([LlmPatchFixer(llm_client, emit)])
+        else:
+            registry = default_registry(runner)
+            if llm_mode == "llm-fallback":
+                registry.register(LlmPatchFixer(llm_client, emit))
 
         # ---- the Ritual -------------------------------------------------
         result = run_ritual(
@@ -605,7 +628,9 @@ def main(argv: list[str] | None = None, deps: Deps | None = None) -> int:
         )
 
         # ---- outputs ----------------------------------------------------
-        extra = {"boot": boot_record} if boot_record is not None else None
+        extra: dict[str, Any] = {"mode": llm_mode}
+        if boot_record is not None:
+            extra["boot"] = boot_record
         _write(out / "result.json", scrubbed_json(result, env, extra, indent=2) + "\n")
         _write(out / "patch.diff", workspace.diff())
         _write(out / "changelog.md", render_changelog(args.tomb_id, result, applied, env))
@@ -661,5 +686,22 @@ def main(argv: list[str] | None = None, deps: Deps | None = None) -> int:
                 say("warning: could not sweep seance-* containers")
 
 
+def _load_dotenv(path: Path) -> None:
+    """Fill os.environ from a KEY=value file without overriding values already set. No quoting rules beyond quotes."""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key, value = key.strip(), value.strip().strip("\"'")
+        if key and value and key not in os.environ:
+            os.environ[key] = value
+
+
 if __name__ == "__main__":
+    _load_dotenv(_BACKEND.parent / ".env")
     sys.exit(main())

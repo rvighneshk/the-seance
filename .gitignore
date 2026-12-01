@@ -52,3 +52,6 @@ scratch/
 
 # Raw Ritual outputs (the viewer uses the exported copy in frontend/public/demo-data)
 out/
+out-llm/
+out-llm-*/
+out-fallback/

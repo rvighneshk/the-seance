@@ -28,6 +28,12 @@ export interface TombSummary {
   score: number | null;
   final_failure: FinalFailure | null;
   has_autopsy: boolean;
+  /** Set by the exporter. Absent in older recordings. */
+  has_llm?: boolean;
+  mode?: string;
+  files_changed?: number;
+  llm_calls?: number;
+  llm_calls_ok?: number;
 }
 
 export interface BuildSummary {

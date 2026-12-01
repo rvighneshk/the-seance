@@ -8,18 +8,23 @@
   "outcome": "partial",
   "kind": "http",
   "label": "Partially resurrected (installs and compiles)",
-  "reason": "install and compile passed; http boot failed: the app process exited before answering; last log lines: Error response from daemon: No such container: seance-svc-f7c0cd10309a",
+  "reason": "install and compile passed; http boot failed: the app process exited before answering; last log lines:   File \"/venv/lib/python3.12/site-packages/flask/__init__.py\", line 19, in <module> |     from jinja2 import Markup, escape | ImportError: cannot import name 'Markup' from 'jinja2' (/venv/lib/python3.12/site-packages/jinja2/__init__.py)",
   "attempts": 1,
   "fixers": [
     "preinstall-build-dep"
   ],
-  "duration_s": 45.87100719998125,
+  "duration_s": 26.1847173999995,
   "cause_of_death": "undeclared-build-dependency",
-  "score": null,
+  "score": 70,
   "final_failure": {
     "primary_cause": "unknown",
-    "evidence": "the app process exited before answering; last log lines: Error response from daemon: No such container: seance-svc-f7c0cd10309a",
-    "fingerprint": "5d9b82e9a9165af8655efc02fb00eae1a7b5a3cddc99fa4ceea2f70425fb6e33"
+    "evidence": "the app process exited before answering; last log lines:   File \"/venv/lib/python3.12/site-packages/flask/__init__.py\", line 19, in <module> |     from jinja2 import Markup, escape | ImportError: cannot import name 'Markup' from 'jinja2' (/venv/lib/python3.12/site-packages/jinja2/__init__.py)",
+    "fingerprint": "d257310f91a7598a6d64f9223bb1845685a3f08e00ab9b7fe27a9f3d4458ad08"
   },
-  "has_autopsy": false
+  "has_autopsy": true,
+  "mode": "deterministic",
+  "files_changed": 0,
+  "llm_calls": 0,
+  "llm_calls_ok": 0,
+  "has_llm": true
 }

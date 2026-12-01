@@ -1,0 +1,47 @@
+{
+  "repo_url": "https://github.com/opendataphilly/Open-Data-Catalog",
+  "sha": "2c9e5337dcebf144466028dce25618df52cf36d2",
+  "last_commit": "2014-01-13T14:18:45Z",
+  "days_dead": 4702,
+  "license_file": true,
+  "license_spdx": "MIT",
+  "manifests": [
+    "requirements.txt"
+  ],
+  "install_manifest": "requirements.txt",
+  "frameworks": [
+    "django"
+  ],
+  "entrypoints": [
+    "manage.py"
+  ],
+  "runnable": true,
+  "py2_markers": {
+    "print_statement": 0,
+    "except_comma": 0,
+    "raise_comma": 0,
+    "octal_literal": 4,
+    "py2_imports": 0,
+    "py_files": 42
+  },
+  "install_exit": 1,
+  "compile_exit": 0,
+  "syntax_errors": 0,
+  "primary_cause": "dead-vcs-dependency",
+  "signals": [
+    {
+      "cause": "dead-vcs-dependency",
+      "evidence": [
+        "ERROR: Cannot find command 'hg' - do you have 'hg' installed and in your PATH?"
+      ]
+    }
+  ],
+  "grade": "GOOD",
+  "fixer_hints": [
+    "replace-vcs-dep"
+  ],
+  "alive": false,
+  "score": 80,
+  "score_explanation": "base=80 (GOOD) +10 (runnable) -10 (stale: 4702 days)",
+  "log_tail": "##STAGE install\nCollecting django-registration (from -r requirements.txt (line 7))\n  Cloning hg https://bitbucket.org/ubernostrum/django-registration to <workspace>\n  Running command hg clone --noupdate --quiet https://bitbucket.org/ubernostrum/django-registration <workspace>\n  ERROR: Error [Errno 2] No such file or directory: 'hg' while executing command hg clone --noupdate --quiet https://bitbucket.org/ubernostrum/django-registration <workspace>\nERROR: Cannot find command 'hg' - do you have 'hg' installed and in your PATH?\n##EXIT_INSTALL 1\n##STAGE compile\n##EXIT_COMPILE 0\n"
+}

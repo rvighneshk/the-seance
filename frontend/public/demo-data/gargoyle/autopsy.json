@@ -1,0 +1,51 @@
+{
+  "repo_url": "https://github.com/disqus/gargoyle",
+  "sha": "47a79e34b093d56e11c344296d6b78854ed35f12",
+  "last_commit": "2016-02-23T21:56:10Z",
+  "days_dead": 3930,
+  "license_file": true,
+  "license_spdx": "Apache-2.0",
+  "manifests": [
+    "setup.py"
+  ],
+  "install_manifest": "setup.py",
+  "frameworks": [
+    "django"
+  ],
+  "entrypoints": [
+    "manage.py"
+  ],
+  "runnable": true,
+  "py2_markers": {
+    "print_statement": 1,
+    "except_comma": 5,
+    "raise_comma": 0,
+    "octal_literal": 8,
+    "py2_imports": 0,
+    "py_files": 35
+  },
+  "install_exit": 0,
+  "compile_exit": 1,
+  "syntax_errors": 4,
+  "primary_cause": "python2-syntax",
+  "signals": [
+    {
+      "cause": "python2-syntax",
+      "evidence": [
+        "SyntaxError: multiple exception types must be parenthesized",
+        "SyntaxError: multiple exception types must be parenthesized",
+        "SyntaxError: multiple exception types must be parenthesized",
+        "SyntaxError: multiple exception types must be parenthesized"
+      ]
+    }
+  ],
+  "grade": "GOOD",
+  "fixer_hints": [
+    "py2to3",
+    "fix-octal"
+  ],
+  "alive": false,
+  "score": 80,
+  "score_explanation": "base=80 (GOOD) +10 (runnable) -10 (stale: 3930 days)",
+  "log_tail": "##STAGE install\nProcessing /work\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting django-modeldict>=1.2.0 (from gargoyle==0.11.0)\n  Downloading django-modeldict-1.4.1.tar.gz (10 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting nexus>=0.2.3 (from gargoyle==0.11.0)\n  Downloading nexus-0.3.1-py2.py3-none-any.whl.metadata (448 bytes)\nCollecting django-jsonfield<0.9.13,>=0.9.2 (from gargoyle==0.11.0)\n  Downloading django-jsonfield-0.9.12.tar.gz (11 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nDownloading nexus-0.3.1-py2.py3-none-any.whl (101 kB)\nBuilding wheels for collected packages: gargoyle, django-jsonfield, django-modeldict\n  Building wheel for gargoyle (pyproject.toml): started\n  Building wheel for gargoyle (pyproject.toml): finished with status 'done'\n  Created wheel for gargoyle: filename=gargoyle-0.11.0-py2.py3-none-any.whl size=36647 sha256=18cd727d5228aa97780ae3e2085d0971b8828f650ca0e793fb7520d9f7da98a6\n  Stored in directory: <workspace>\n  Building wheel for django-jsonfield (pyproject.toml): started\n  Building wheel for django-jsonfield (pyproject.toml): finished with status 'done'\n  Created wheel for django-jsonfield: filename=django_jsonfield-0.9.12-py3-none-any.whl size=11927 sha256=e272660518801a36fb5a765918242231f67a9923fcf9ce1a320fe21ea703d042\n  Stored in directory: <workspace>\n  Building wheel for django-modeldict (pyproject.toml): started\n  Building wheel for django-modeldict (pyproject.toml): finished with status 'done'\n  Created wheel for django-modeldict: filename=django_modeldict-1.4.1-py3-none-any.whl size=12960 sha256=350fe49fd40e0e205aebdab17f712a75d2c34192a872fe2b9077753ee117d38c\n  Stored in directory: <workspace>\nSuccessfully built gargoyle django-jsonfield django-modeldict\nInstalling collected packages: nexus, django-modeldict, django-jsonfield, gargoyle\nSuccessfully installed django-jsonfield-0.9.12 django-modeldict-1.4.1 gargoyle-0.11.0 nexus-0.3.1\n##EXIT_INSTALL 0\n##STAGE compile\n./gargoyle/templatetags/gargoyle_helpers.py:49: SyntaxWarning: \"is\" with 'int' literal. Did you mean \"==\"?\n  is_negative = currently.find('-') is 0\n*** Error compiling './example_project/settings.py'...\n  File \"./example_project/settings.py\", line 110\n    except ImportError, e:\n           ^^^^^^^^^^^^^^\nSyntaxError: multiple exception types must be parenthesized\n\n*** Error compiling './gargoyle/__init__.py'...\n  File \"./gargoyle/__init__.py\", line 14\n    except Exception, e:\n           ^^^^^^^^^^^^\nSyntaxError: multiple exception types must be parenthesized\n\n*** Error compiling './gargoyle/conditions.py'...\n  File \"./gargoyle/conditions.py\", line 155\n    except ValueError, e:\n           ^^^^^^^^^^^^^\nSyntaxError: multiple exception types must be parenthesized\n\n*** Error compiling './gargoyle/nexus_modules.py'...\n  File \"./gargoyle/nexus_modules.py\", line 49\n    except GargoyleException, exc:\n           ^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: multiple exception types must be parenthesized\n\n##EXIT_COMPILE 1\n"
+}

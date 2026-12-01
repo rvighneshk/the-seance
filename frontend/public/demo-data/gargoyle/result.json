@@ -11,7 +11,7 @@
         "install_exit": 0,
         "compile_exit": 0,
         "timed_out": false,
-        "duration_s": 39.171521299984306
+        "duration_s": 17.107843900099397
       },
       "progress": true
     }
@@ -32,7 +32,8 @@
     "evidence": "exit code 1; last log lines:   File \"/work/gargoyle/manager.py\", line 2, in <module> |     from django.core.cache import get_cache | ImportError: cannot import name 'get_cache' from 'django.core.cache' (/venv/lib/python3.12/site-packages/django/core/cache/__init__.py)",
     "fingerprint": "76cb6d45040ddca26317e5e683d1d9de9c6701f2cdd5eff805149a3d349e34bf"
   },
-  "duration_s": 56.4680309999967,
+  "duration_s": 26.479168600053526,
+  "mode": "deterministic",
   "boot": {
     "kind": "exec",
     "ok": false,
@@ -47,7 +48,7 @@
       "Collecting sqlparse>=0.3.1 (from Django<5,>=4.2)",
       "  Downloading sqlparse-0.6.1-py3-none-any.whl.metadata (6.9 kB)",
       "Downloading django-4.2.30-py3-none-any.whl (8.0 MB)",
-      "   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 3.7 MB/s eta 0:00:00",
+      "   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 3.0 MB/s eta 0:00:00",
       "Downloading asgiref-3.13.0-py3-none-any.whl (27 kB)",
       "Downloading sqlparse-0.6.1-py3-none-any.whl (51 kB)",
       "Installing collected packages: sqlparse, asgiref, Django",

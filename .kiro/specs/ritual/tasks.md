@@ -81,3 +81,8 @@ Run one task per Kiro session.
   - Hook: when a file in `backend/app/fixers/` changes, run the fixer tests only.
   - Hook: when `tombs/manifest.json` changes, validate it against its schema.
   - Journal notes for the write-up.
+
+- [x] 13. Loop gaps found in the first LLM runs (2026-12-01)
+  - Smoke-test failures go to the fixers (R7.4), stage regressions are reverted (R6.3), llm-patch may retry a failure up to 3 times with the history of undone patches (R5.5), the same patch is never re-applied to a failure (R5.6), and service output survives `--rm` so crash logs reach the report and the fixers.
+  - [x] 13.1 Tests: smoke failure fixed by the LLM; partial without it; build-breaking smoke patch reverted; bounded LLM retries; new smoke failure is progress; stopping at smoke stage is partial; unconfigured boot not offered; deterministic one-try rule kept; repeated patch is a no-op; stage regression reverted; crash output kept (fake and real Docker).
+    - _Requirements: R3.2, R5.2, R5.5, R5.6, R6.3, R7.4_

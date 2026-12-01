@@ -51,19 +51,19 @@ task 8 needs the sandbox runner (Autopsy task 7).
   - [x] 8.1 Tests with `FakeRunner`; one integration test on gargoyle's files (skipped without Docker).
     - _Requirements: R5.5_
 
-- [ ] 9. LLM interface and null client
+- [x] 9. LLM interface and null client
   - Implement `backend/app/llm/base.py`, `null.py`, and `LimitedLLMClient` (call and size limits, bounded retries).
-  - [ ] 9.1 Tests with a fake client: limit enforcement, retry bounds, error mapping.
+  - [x] 9.1 Tests with a fake client: limit enforcement, retry bounds, error mapping.
     - _Requirements: R6.2, R6.7_
 
-- [ ] 10. LLM fixer
+- [x] 10. LLM fixer
   - Implement `llm_fixer.py`: prompt assembly (scrubbed tail, up to 3 truncated files), schema validation, reuse of the patch applier checks, consent flag handling.
-  - [ ] 10.1 Tests with fake responses: valid edit, invalid JSON, `../` path, oversized edit, instruction-injection text inside a file (must not change behavior).
+  - [x] 10.1 Tests with fake responses: valid edit, invalid JSON, `../` path, oversized edit, instruction-injection text inside a file (must not change behavior).
     - _Requirements: R6.1, R6.3 to R6.6, R6.8_
 
-- [ ] 11. Gemini adapter
+- [x] 11. Gemini adapter
   - Read the current Gemini API docs first. Implement `gemini.py` with `GEMINI_API_KEY` and `GEMINI_MODEL` from the environment, 429 and 5xx mapping, `Retry-After` handling, and structured JSON output. Add `.env.example` entries.
-  - [ ] 11.1 Tests with an HTTP fake only; a manual smoke test script that is not part of CI.
+  - [ ] 11.1 Tests with an HTTP fake only; a manual smoke test script that is not part of CI. (SDK-fake tests done; the manual smoke script is not written yet.)
     - _Requirements: R6.2, R6.7, R6.9_
 
 - [ ] 12. Changelog entries

@@ -1,4 +1,4 @@
-﻿"""The Ritual loop: pick a fixer, apply one patch, rebuild, compare failures, repeat.
+"""The Ritual loop: pick a fixer, apply one patch, rebuild, compare failures, repeat.
 
 Follows the design pseudo-code. Everything with a side effect is injected so the loop
 runs against fakes in tests: the fixer registry, the build and classify callables, the
@@ -15,10 +15,23 @@ Rules enforced here
 * After a patch and rebuild: an unchanged failure fingerprint means the patch is
   reverted, the recipe goes back to what it was, and the pair stays in ``tried`` (R5.2);
   a changed fingerprint is progress (R5.3).
-* A (fixer id, failure fingerprint) pair is never applied twice (R5.2, R5.4).
+* A deterministic (fixer id, failure fingerprint) pair is never applied twice (R5.2, R5.4).
+  ``llm-patch`` may try the same failure up to ``LLM_TRIES_PER_FAILURE`` times (R5.5); the
+  fixer is told that its earlier patches for that failure were undone.
+* The same patch is never applied twice for the same failure (R5.6).
+* Stages are ordered: install < compile < smoke test (R6.1). A patch that moves the build
+  back to an earlier stage is reverted even though the fingerprint changed (R6.3).
+* When install and compile pass the smoke test runs (R6.2). A failed smoke test becomes the
+  current failure and is offered to the fixers (R7.4); in v1 its cause is ``unknown`` with no
+  hints, so only ``llm-patch`` can take it. A patch at the smoke stage is kept only if the
+  build still passes and the smoke failure changed. If nothing fixes it the outcome is
+  ``partial``, never ``failed``.
+* A rebuild that ended without exit codes (the container died: Docker stopped, out of
+  memory, killed) says nothing about the repo. Its patch is reverted and the Ritual stops
+  with a reason starting with ``SANDBOX_ERROR_PREFIX`` (R11.4), so it is never recorded as
+  progress or as the repo's verdict.
 * The loop stops at ``max_attempts``, at ``total_budget_s``, on cancellation, or when no
-  fixer is left (R3.2, R3.3). When install and compile both pass the boot check decides
-  ``succeeded`` or ``partial`` (R6.2).
+  fixer is left (R3.2, R3.3).
 * Every ``attempt.started`` is followed by ``build.result``: cancellation is only
   checked before an attempt starts (R10.2).
 """
@@ -35,9 +48,10 @@ from pydantic import BaseModel, ValidationError
 
 from app.autopsy.build import BuildRecipe, BuildResult
 from app.autopsy.events import BuildLog
+from app.autopsy.models import Signal
 from app.fixers.apply import ApplyResult, PatchRejected
 from app.fixers.base import EnvChanges, FailureContext, Fixer, Patch
-from app.fixers.registry import Registry
+from app.fixers.registry import LLM_FIXER_ID, Registry
 from app.ritual.models import (
     Attempt,
     AttemptBuildResult,
@@ -82,11 +96,20 @@ class BootOutcome:
     ok: bool
     detail: str = ""
     kind: Literal["http", "exec"] | None = None  # None: no smoke test ran
+    log: str = ""  # scrubbed log tail of a failed smoke test, for the fixers
 
 
 BootFn = Callable[[Path, BuildRecipe, RitualConfig, Emit], BootOutcome]
 
 EXEC_PASSED_REASON = "library smoke test (exec) passed"
+LLM_TRIES_PER_FAILURE = 3  # R5.5: llm-patch attempts (including no-ops) per failure fingerprint
+STAGE_INSTALL, STAGE_COMPILE, STAGE_SMOKE = 0, 1, 2
+SANDBOX_ERROR_PREFIX = "sandbox error"
+
+
+def sandbox_broke(result: BuildResult) -> bool:
+    """The build ended without reaching its exit markers and did not time out."""
+    return result.tool_error or (result.install_exit is None and not result.timed_out)
 _BOOT_FAILED_LABEL: dict[str | None, str] = {
     "http": "http boot failed",
     "exec": "exec smoke failed",
@@ -139,6 +162,35 @@ def _first_evidence(failure: FailureContext) -> str | None:
     return None
 
 
+def _stage(result: BuildResult) -> int:
+    """Which stage a build reached: install failed, compile failed, or both passed."""
+    if result.install_exit != 0 or result.timed_out or result.tool_error:
+        return STAGE_INSTALL
+    if result.compile_exit not in (0, None):
+        return STAGE_COMPILE
+    return STAGE_SMOKE
+
+
+def _boot_reason(outcome: BootOutcome) -> str:
+    detail = outcome.detail or "app did not answer"
+    return f"install and compile passed; {_BOOT_FAILED_LABEL[outcome.kind]}: {detail}"
+
+
+def _boot_failure(outcome: BootOutcome, install_manifest: str | None) -> FailureContext:
+    """A failed smoke test as a FailureContext. Cause ``unknown`` and no hints in v1 (R7.4)."""
+    detail = outcome.detail or "app did not answer"
+    label = _BOOT_FAILED_LABEL[outcome.kind]
+    log = f"Smoke test failed after install and compile passed ({label}): {detail}\n{outcome.log}"
+    return FailureContext(
+        primary_cause="unknown",
+        signals=(Signal(cause="unknown", evidence=[detail[:500]]),),
+        log_text=log,
+        install_manifest=install_manifest,
+        failure_fingerprint=fingerprint("unknown", detail),
+        fixer_hints=(),
+    )
+
+
 def _summary(failure: FailureContext) -> FailureSummary:
     return FailureSummary(
         primary_cause=failure.primary_cause,
@@ -177,15 +229,23 @@ def run_ritual(
     start = clock()
     deadline = start + config.total_budget_s
     recipe = BuildRecipe()
-    tried: set[tuple[str, str]] = set()
-    tried_order: list[tuple[str, str]] = []
+    tried: set[tuple[str, str]] = set()  # pairs the registry must not offer again
+    tried_order: list[tuple[str, str]] = []  # every pair used, for the result and the reason
+    llm_tries: dict[str, int] = {}  # failure fingerprint -> llm-patch tries
+    applied: dict[tuple[str, str], int] = {}  # (patch fingerprint, failure fingerprint) -> attempt
     attempts: list[Attempt] = []
     current = failure
+    stage: int | None = None  # stage of ``current``; None until the first rebuild
+    last_boot: BootOutcome | None = None  # set while the current failure is a failed smoke test
 
     def mark_tried(pair: tuple[str, str]) -> None:
-        if pair not in tried:
-            tried.add(pair)
+        if pair not in tried_order:
             tried_order.append(pair)
+        if pair[0] == LLM_FIXER_ID:
+            llm_tries[pair[1]] = llm_tries.get(pair[1], 0) + 1
+            if llm_tries[pair[1]] < LLM_TRIES_PER_FAILURE:
+                return
+        tried.add(pair)
 
     def finish(
         outcome: Outcome,
@@ -207,7 +267,29 @@ def run_ritual(
         return result
 
     def stuck(outcome_reason: str) -> RitualResult:
+        if last_boot is not None:  # install and compile pass; only the smoke test fails
+            reason = _boot_reason(last_boot)
+            if not outcome_reason.startswith("no fixer left"):
+                reason += f"; stopped: {outcome_reason}"
+            return finish(Outcome.PARTIAL, reason, _summary(current), last_boot.kind)
         return finish(Outcome.FAILED, outcome_reason, _summary(current))
+
+    def revert(number: int, fixer_id: str, patch: Patch, summary: BuildSummary,
+               previous: FailureContext, new_fp: str) -> None:
+        workspace.revert_last()
+        attempts.append(
+            Attempt(number=number, fixer_id=fixer_id, patch_fingerprint=patch.fingerprint,
+                    build=summary, progress=False)
+        )
+        emit(
+            ProgressChanged(
+                attempt=number,
+                progress=False,
+                previous_fingerprint=previous.failure_fingerprint,
+                failure_fingerprint=new_fp,
+                reverted=True,
+            )
+        )
 
     emit(RitualStarted(sha=sha, primary_cause=failure.primary_cause, config=config))
 
@@ -242,7 +324,11 @@ def run_ritual(
                 try:
                     changes_files = workspace.would_change(planned)
                     new_recipe = merge_recipe(recipe, planned.env)
-                    if not changes_files and new_recipe == recipe:
+                    earlier = applied.get((planned.fingerprint, current.failure_fingerprint))
+                    if earlier is not None:
+                        noop_reason = "no-change"
+                        detail = f"same patch as attempt {earlier} for this failure"
+                    elif not changes_files and new_recipe == recipe:
                         noop_reason = "no-change"
                 except PatchRejected as exc:
                     noop_reason, detail = "rejected", exc.reason
@@ -273,6 +359,7 @@ def run_ritual(
         recipe_before = recipe
         recipe = new_recipe
         mark_tried((fixer.id, previous.failure_fingerprint))
+        applied[(patch.fingerprint, previous.failure_fingerprint)] = number
 
         # ---- the attempt: started -> applied -> rebuilt -> build.result ----
         emit(AttemptStarted(attempt=number, fixer_id=fixer.id))
@@ -315,43 +402,65 @@ def run_ritual(
             duration_s=build_duration,
         )
 
-        if new_failure is None:  # install and compile pass: boot stage
+        if sandbox_broke(result):  # R11.4: infrastructure failure, not a verdict
+            recipe = recipe_before
+            revert(number, fixer.id, patch, summary, previous, previous.failure_fingerprint)
+            return stuck(
+                f"{SANDBOX_ERROR_PREFIX} in attempt {number}: the build ended without exit codes "
+                "(the container stopped: Docker restarted, ran out of memory, or was killed). "
+                "This is not a result for the repository; re-run when Docker is healthy"
+            )
+
+        if new_failure is None:  # install and compile pass: smoke-test stage
+            outcome = boot(workspace.path, recipe, config, emit)
+            if outcome.ok:
+                attempts.append(
+                    Attempt(number=number, fixer_id=fixer.id, patch_fingerprint=patch.fingerprint,
+                            build=summary, progress=True)
+                )  # fmt: skip
+                reason = EXEC_PASSED_REASON if outcome.kind == "exec" else "booted"
+                return finish(Outcome.SUCCEEDED, reason, smoke_kind=outcome.kind)
+            if outcome.kind is None:  # no smoke test ran (not configured): nothing to fix
+                attempts.append(
+                    Attempt(number=number, fixer_id=fixer.id, patch_fingerprint=patch.fingerprint,
+                            build=summary, progress=True)
+                )  # fmt: skip
+                detail_text = outcome.detail or "app did not answer"
+                return finish(
+                    Outcome.PARTIAL,
+                    _boot_reason(outcome),
+                    FailureSummary(primary_cause="unknown", evidence=detail_text,
+                                   fingerprint=fingerprint("unknown", detail_text)),
+                )  # fmt: skip
+            boot_failure = _boot_failure(outcome, previous.install_manifest)
+            if last_boot is not None and boot_failure.failure_fingerprint == previous.failure_fingerprint:
+                recipe = recipe_before  # smoke test fails the same way: not progress
+                revert(number, fixer.id, patch, summary, previous, boot_failure.failure_fingerprint)
+                continue
             attempts.append(
                 Attempt(number=number, fixer_id=fixer.id, patch_fingerprint=patch.fingerprint,
                         build=summary, progress=True)
             )  # fmt: skip
-            outcome = boot(workspace.path, recipe, config, emit)
-            if outcome.ok:
-                reason = EXEC_PASSED_REASON if outcome.kind == "exec" else "booted"
-                return finish(Outcome.SUCCEEDED, reason, smoke_kind=outcome.kind)
-            detail_text = outcome.detail or "app did not answer"
-            return finish(
-                Outcome.PARTIAL,
-                f"install and compile passed; {_BOOT_FAILED_LABEL[outcome.kind]}: {detail_text}",
-                FailureSummary(
-                    primary_cause="unknown",
-                    evidence=detail_text,
-                    fingerprint=fingerprint("unknown", detail_text),
-                ),
-                outcome.kind,
-            )
-
-        if new_failure.failure_fingerprint == previous.failure_fingerprint:
-            workspace.revert_last()
-            recipe = recipe_before
-            attempts.append(
-                Attempt(number=number, fixer_id=fixer.id, patch_fingerprint=patch.fingerprint,
-                        build=summary, progress=False)
-            )  # fmt: skip
             emit(
                 ProgressChanged(
                     attempt=number,
-                    progress=False,
+                    progress=True,
                     previous_fingerprint=previous.failure_fingerprint,
-                    failure_fingerprint=new_failure.failure_fingerprint,
-                    reverted=True,
+                    failure_fingerprint=boot_failure.failure_fingerprint,
                 )
             )
+            current, stage, last_boot = boot_failure, STAGE_SMOKE, outcome
+            continue
+
+        new_stage = _stage(result)
+        if stage is not None and new_stage < stage:  # R6.3: back to an earlier stage
+            recipe = recipe_before
+            revert(number, fixer.id, patch, summary, previous, new_failure.failure_fingerprint)
+            continue
+
+        if new_failure.failure_fingerprint == previous.failure_fingerprint:
+            recipe = recipe_before
+            revert(number, fixer.id, patch, summary, previous, new_failure.failure_fingerprint)
         else:
             attempts.append(
                 Attempt(number=number, fixer_id=fixer.id, patch_fingerprint=patch.fingerprint,
@@ -365,7 +474,7 @@ def run_ritual(
                     failure_fingerprint=new_failure.failure_fingerprint,
                 )
             )
-            current = new_failure
+            current, stage = new_failure, new_stage
 
     if len(attempts) >= config.max_attempts:
         return stuck("max attempts reached")

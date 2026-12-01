@@ -360,3 +360,24 @@ def test_property_apply_all_then_revert_all_returns_baseline(
         assert git(w, "status", "--porcelain").strip() == ""
     finally:
         w.cleanup()
+
+
+def test_build_output_in_the_workspace_never_enters_the_patch(ws: Workspace) -> None:
+    """Seen on django-userena: the sandbox build wrote build/lib/ into /work and the patch had 124 files."""
+    (ws.path / "build" / "lib").mkdir(parents=True)
+    (ws.path / "build" / "lib" / "generated.py").write_text("x = 1\n", encoding="utf-8")
+    (ws.path / "pkg.egg-info").mkdir()
+    (ws.path / "pkg.egg-info" / "PKG-INFO").write_text("Name: pkg\n", encoding="utf-8")
+    ws.apply(Patch(fixer_id="relax-pins", description="d", evidence="e",
+                   file_edits=(FileEdit(kind="write_file", path="new.txt", content="hello\n"),)), 1)  # fmt: skip
+    diff = ws.diff()
+    assert "new.txt" in diff
+    assert "build/lib" not in diff and "egg-info" not in diff
+
+
+def test_a_deleted_file_is_still_committed(ws: Workspace) -> None:
+    ws.apply(Patch(fixer_id="relax-pins", description="d", evidence="e",
+                   file_edits=(FileEdit(kind="write_file", path="gone.txt", content="x\n"),)), 1)  # fmt: skip
+    ws.apply(Patch(fixer_id="py2to3", description="d", evidence="e",
+                   file_edits=(FileEdit(kind="delete_file", path="gone.txt"),)), 2)  # fmt: skip
+    assert "gone.txt" not in ws.diff()

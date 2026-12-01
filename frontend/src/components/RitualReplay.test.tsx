@@ -212,3 +212,25 @@ describe("RitualReplay without reduced motion preference", () => {
     expect(screen.getByRole("button", { name: "Play" })).toBeInTheDocument();
   });
 });
+
+describe("smoke-stage wording", () => {
+  it("explains a reverted smoke-stage patch and a regression", () => {
+    const base = { failureFingerprint: null, patch: null, progress: false, reverted: true } as const;
+    const ok = { installExit: 0, compileExit: 0, timedOut: false, durationS: 1, primaryCause: null };
+    const bad = { installExit: 1, compileExit: 0, timedOut: false, durationS: 1, primaryCause: "package-not-found" };
+    const timeline = {
+      attempts: [
+        { ...base, number: 1, fixerId: "llm-patch", build: ok, regressed: false, smoke: { kind: "exec" as const, ok: false } },
+        { ...base, number: 2, fixerId: "llm-patch", build: bad, regressed: true, smoke: null },
+      ],
+      noops: [],
+      boot: null,
+      outcome: null,
+    };
+    render(<RitualReplay timeline={timeline} patch={null} />);
+    click("Show all");
+    expect(screen.getByText(/the build passes, but the smoke test fails the same way/)).toBeInTheDocument();
+    expect(screen.getByText(/this patch broke an earlier stage/)).toBeInTheDocument();
+    expect(screen.getByText(/Smoke test \(exec\): failed/)).toBeInTheDocument();
+  });
+});

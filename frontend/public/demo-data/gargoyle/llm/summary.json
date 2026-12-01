@@ -1,0 +1,34 @@
+{
+  "id": "gargoyle",
+  "name": "gargoyle",
+  "repo": "disqus/gargoyle",
+  "url": "https://github.com/disqus/gargoyle",
+  "sha": "47a79e34b093d56e11c344296d6b78854ed35f12",
+  "last_commit": "2016-02-23T13:56:10-08:00",
+  "outcome": "partial",
+  "kind": "exec",
+  "label": "Partially resurrected (installs and compiles)",
+  "reason": "install and compile passed; exec smoke failed: exit code 1; last log lines:   File \"/venv/lib/python3.12/site-packages/django/db/models/base.py\", line 134, in __new__ |     raise RuntimeError( | RuntimeError: Model class gargoyle.models.Switch doesn't declare an explicit app_label and isn't in an application in INSTALLED_APPS.; stopped: max attempts reached",
+  "attempts": 6,
+  "fixers": [
+    "llm-patch",
+    "llm-patch",
+    "llm-patch",
+    "llm-patch",
+    "llm-patch",
+    "llm-patch"
+  ],
+  "duration_s": 145.66903300001286,
+  "cause_of_death": "python2-syntax",
+  "score": 80,
+  "final_failure": {
+    "primary_cause": "unknown",
+    "evidence": "exit code 1; last log lines:   File \"/venv/lib/python3.12/site-packages/django/db/models/base.py\", line 134, in __new__ |     raise RuntimeError( | RuntimeError: Model class gargoyle.models.Switch doesn't declare an explicit app_label and isn't in an application in INSTALLED_APPS.",
+    "fingerprint": "6b1e5a78e4e6fd3552505176a1a2e62504d613e19d44e0826780b16b3479d7e9"
+  },
+  "has_autopsy": true,
+  "mode": "llm-only",
+  "files_changed": 8,
+  "llm_calls": 6,
+  "llm_calls_ok": 6
+}

@@ -27,6 +27,7 @@ import shutil
 import stat
 import subprocess
 import uuid
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from types import TracebackType
@@ -173,8 +174,18 @@ class Workspace:
             raise WorkspaceError(f"git {args[0]} exited with {proc.returncode}: {detail}")
         return proc.stdout
 
-    def _commit(self, message: str) -> None:
-        self._git("add", "-A", "--force")
+    def _commit(self, message: str, paths: Iterable[str] | None = None) -> None:
+        """Commit. ``paths=None`` stages everything (baseline only); otherwise only *paths*.
+
+        Patches stage only the files they changed: builds run in this directory, so it also
+        holds build output (``build/``, ``*.egg-info``) that must never enter the patch.
+        """
+        if paths is None:
+            self._git("add", "-A", "--force")
+        else:
+            staged = sorted(paths)
+            if staged:
+                self._git("add", "-A", "--force", "--", *staged)
         self._git("commit", "--quiet", "--allow-empty", "--no-verify", "--no-gpg-sign", "-m", message)
 
     # -- operations ---------------------------------------------------------
@@ -195,7 +206,7 @@ class Workspace:
         """
         result = apply_patch(self._path, patch)
         try:
-            self._commit(f"ritual: attempt {attempt} {patch.fixer_id}")
+            self._commit(f"ritual: attempt {attempt} {patch.fixer_id}", result.receipt.originals.keys())
         except WorkspaceError:
             revert(self._path, result.receipt)
             raise

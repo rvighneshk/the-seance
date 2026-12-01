@@ -1,0 +1,34 @@
+{
+  "id": "open-data-catalog",
+  "name": "Open-Data-Catalog",
+  "repo": "opendataphilly/Open-Data-Catalog",
+  "url": "https://github.com/opendataphilly/Open-Data-Catalog",
+  "sha": "2c9e5337dcebf144466028dce25618df52cf36d2",
+  "last_commit": "2014-01-13T06:18:45-08:00",
+  "outcome": "failed",
+  "kind": null,
+  "label": "Stayed dead",
+  "reason": "max attempts reached",
+  "attempts": 6,
+  "fixers": [
+    "llm-patch",
+    "llm-patch",
+    "llm-patch",
+    "llm-patch",
+    "llm-patch",
+    "llm-patch"
+  ],
+  "duration_s": 136.7508603000315,
+  "cause_of_death": "dead-vcs-dependency",
+  "score": 80,
+  "final_failure": {
+    "primary_cause": "undeclared-build-dependency",
+    "evidence": "ModuleNotFoundError: No module named 'UserDict'",
+    "fingerprint": "79e15cad3885ff9afe5002ac81d49a8ceac744bf93be7c744774ceaeca47d27d"
+  },
+  "has_autopsy": true,
+  "mode": "llm-only",
+  "files_changed": 1,
+  "llm_calls": 6,
+  "llm_calls_ok": 6
+}

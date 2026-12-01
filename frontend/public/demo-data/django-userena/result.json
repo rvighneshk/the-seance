@@ -11,7 +11,7 @@
         "install_exit": 0,
         "compile_exit": 1,
         "timed_out": false,
-        "duration_s": 123.4309744000202
+        "duration_s": 49.37558230001014
       },
       "progress": true
     },
@@ -23,7 +23,7 @@
         "install_exit": 0,
         "compile_exit": 0,
         "timed_out": false,
-        "duration_s": 126.0539213999873
+        "duration_s": 51.67575080005918
       },
       "progress": true
     }
@@ -44,7 +44,8 @@
     "base_image": "python:3.12-slim"
   },
   "final_failure": null,
-  "duration_s": 258.8973820999963,
+  "duration_s": 104.23922620003577,
+  "mode": "deterministic",
   "boot": {
     "kind": "exec",
     "ok": true,

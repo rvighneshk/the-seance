@@ -1,5 +1,5 @@
 {"type": "autopsy.started", "repo_url": "https://github.com/opendataphilly/Open-Data-Catalog"}
-{"type": "clone.done", "sha": "2c9e5337dcebf144466028dce25618df52cf36d2", "last_commit_iso": "2014-01-13T14:18:45+00:00", "days_dead": 4703, "license_file": true, "license_spdx": "MIT"}
+{"type": "clone.done", "sha": "2c9e5337dcebf144466028dce25618df52cf36d2", "last_commit_iso": "2014-01-13T14:18:45+00:00", "days_dead": 4705, "license_file": true, "license_spdx": "MIT"}
 {"type": "scan.done", "py_files": 42, "frameworks": ["django"], "entrypoints": ["manage.py"], "manifests": ["requirements.txt"], "py2_total_hits": 4}
 {"type": "build.started", "install_manifest": "requirements.txt"}
 {"type": "build.log", "line": "##STAGE install"}
@@ -11,9 +11,9 @@
 {"type": "build.log", "line": "##EXIT_INSTALL 1"}
 {"type": "build.log", "line": "##STAGE compile"}
 {"type": "build.log", "line": "##EXIT_COMPILE 0"}
-{"type": "build.done", "install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 5.32109969999874}
+{"type": "build.done", "install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 5.616585400071926}
 {"type": "classify.done", "primary_cause": "dead-vcs-dependency", "grade": "GOOD", "signals": [{"cause": "dead-vcs-dependency", "evidence": ["ERROR: Cannot find command 'hg' - do you have 'hg' installed and in your PATH?"]}], "fixer_hints": ["replace-vcs-dep"]}
-{"type": "report.ready", "report": {"repo_url": "https://github.com/opendataphilly/Open-Data-Catalog", "sha": "2c9e5337dcebf144466028dce25618df52cf36d2", "last_commit": "2014-01-13T14:18:45Z", "days_dead": 4703, "license_file": true, "license_spdx": "MIT", "manifests": ["requirements.txt"], "install_manifest": "requirements.txt", "frameworks": ["django"], "entrypoints": ["manage.py"], "runnable": true, "py2_markers": {"print_statement": 0, "except_comma": 0, "raise_comma": 0, "octal_literal": 4, "py2_imports": 0, "py_files": 42}, "install_exit": 1, "compile_exit": 0, "syntax_errors": 0, "primary_cause": "dead-vcs-dependency", "signals": [{"cause": "dead-vcs-dependency", "evidence": ["ERROR: Cannot find command 'hg' - do you have 'hg' installed and in your PATH?"]}], "grade": "GOOD", "fixer_hints": ["replace-vcs-dep"], "alive": false, "score": 80, "score_explanation": "base=80 (GOOD) +10 (runnable) -10 (stale: 4703 days)", "log_tail": "##STAGE install\nCollecting django-registration (from -r requirements.txt (line 7))\n  Cloning hg https://bitbucket.org/ubernostrum/django-registration to <workspace>\n  Running command hg clone --noupdate --quiet https://bitbucket.org/ubernostrum/django-registration <workspace>\n  ERROR: Error [Errno 2] No such file or directory: 'hg' while executing command hg clone --noupdate --quiet https://bitbucket.org/ubernostrum/django-registration <workspace>\nERROR: Cannot find command 'hg' - do you have 'hg' installed and in your PATH?\n##EXIT_INSTALL 1\n##STAGE compile\n##EXIT_COMPILE 0\n"}}
+{"type": "report.ready", "report": {"repo_url": "https://github.com/opendataphilly/Open-Data-Catalog", "sha": "2c9e5337dcebf144466028dce25618df52cf36d2", "last_commit": "2014-01-13T14:18:45Z", "days_dead": 4705, "license_file": true, "license_spdx": "MIT", "manifests": ["requirements.txt"], "install_manifest": "requirements.txt", "frameworks": ["django"], "entrypoints": ["manage.py"], "runnable": true, "py2_markers": {"print_statement": 0, "except_comma": 0, "raise_comma": 0, "octal_literal": 4, "py2_imports": 0, "py_files": 42}, "install_exit": 1, "compile_exit": 0, "syntax_errors": 0, "primary_cause": "dead-vcs-dependency", "signals": [{"cause": "dead-vcs-dependency", "evidence": ["ERROR: Cannot find command 'hg' - do you have 'hg' installed and in your PATH?"]}], "grade": "GOOD", "fixer_hints": ["replace-vcs-dep"], "alive": false, "score": 80, "score_explanation": "base=80 (GOOD) +10 (runnable) -10 (stale: 4705 days)", "log_tail": "##STAGE install\nCollecting django-registration (from -r requirements.txt (line 7))\n  Cloning hg https://bitbucket.org/ubernostrum/django-registration to <workspace>\n  Running command hg clone --noupdate --quiet https://bitbucket.org/ubernostrum/django-registration <workspace>\n  ERROR: Error [Errno 2] No such file or directory: 'hg' while executing command hg clone --noupdate --quiet https://bitbucket.org/ubernostrum/django-registration <workspace>\nERROR: Cannot find command 'hg' - do you have 'hg' installed and in your PATH?\n##EXIT_INSTALL 1\n##STAGE compile\n##EXIT_COMPILE 0\n"}}
 {"type": "ritual.started", "sha": "2c9e5337dcebf144466028dce25618df52cf36d2", "primary_cause": "dead-vcs-dependency", "config": {"max_attempts": 6, "build_timeout_s": 240, "total_budget_s": 600, "boot_timeout_s": 60, "llm_enabled": false}}
 {"type": "fixer.selected", "fixer_id": "replace-vcs-dep", "failure_fingerprint": "010729cbcb9a264648968903a392ca3c4887d2f9eaa9b9ab430e25b282157a07"}
 {"type": "attempt.started", "attempt": 1, "fixer_id": "replace-vcs-dep"}
@@ -21,7 +21,7 @@
 {"type": "build.log", "line": "##STAGE install"}
 {"type": "build.log", "line": "Collecting Django==1.5.1 (from -r requirements.txt (line 1))"}
 {"type": "build.log", "line": "  Downloading Django-1.5.1.tar.gz (8.0 MB)"}
-{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 4.6 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 3.7 MB/s eta 0:00:00"}
 {"type": "build.log", "line": "  Installing build dependencies: started"}
 {"type": "build.log", "line": "  Installing build dependencies: finished with status 'done'"}
 {"type": "build.log", "line": "  Getting requirements to build wheel: started"}
@@ -33,7 +33,7 @@
 {"type": "build.log", "line": "##EXIT_INSTALL 1"}
 {"type": "build.log", "line": "##STAGE compile"}
 {"type": "build.log", "line": "##EXIT_COMPILE 0"}
-{"type": "build.result", "attempt": 1, "install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 14.483695800008718, "primary_cause": "package-not-found", "failure_fingerprint": "ea4bc3ceeb640d641cb0e3112a4605be8e3639d3e17196d1650be6499e6aa835"}
+{"type": "build.result", "attempt": 1, "install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 12.75057489995379, "primary_cause": "package-not-found", "failure_fingerprint": "ea4bc3ceeb640d641cb0e3112a4605be8e3639d3e17196d1650be6499e6aa835"}
 {"type": "progress.changed", "attempt": 1, "progress": true, "previous_fingerprint": "010729cbcb9a264648968903a392ca3c4887d2f9eaa9b9ab430e25b282157a07", "failure_fingerprint": "ea4bc3ceeb640d641cb0e3112a4605be8e3639d3e17196d1650be6499e6aa835", "reverted": false}
 {"type": "fixer.selected", "fixer_id": "relax-pins", "failure_fingerprint": "ea4bc3ceeb640d641cb0e3112a4605be8e3639d3e17196d1650be6499e6aa835"}
 {"type": "attempt.started", "attempt": 2, "fixer_id": "relax-pins"}
@@ -41,7 +41,7 @@
 {"type": "build.log", "line": "##STAGE install"}
 {"type": "build.log", "line": "Collecting Django==1.5.1 (from -r requirements.txt (line 1))"}
 {"type": "build.log", "line": "  Downloading Django-1.5.1.tar.gz (8.0 MB)"}
-{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 5.2 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 1.7 MB/s eta 0:00:00"}
 {"type": "build.log", "line": "  Installing build dependencies: started"}
 {"type": "build.log", "line": "  Installing build dependencies: finished with status 'done'"}
 {"type": "build.log", "line": "  Getting requirements to build wheel: started"}
@@ -53,7 +53,7 @@
 {"type": "build.log", "line": "##EXIT_INSTALL 1"}
 {"type": "build.log", "line": "##STAGE compile"}
 {"type": "build.log", "line": "##EXIT_COMPILE 0"}
-{"type": "build.result", "attempt": 2, "install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 12.588959100015927, "primary_cause": "package-not-found", "failure_fingerprint": "3e99ca15b03eb05db830b3722e2f82841d54bc15f142467d397a692f57263753"}
+{"type": "build.result", "attempt": 2, "install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 13.571638299967162, "primary_cause": "package-not-found", "failure_fingerprint": "3e99ca15b03eb05db830b3722e2f82841d54bc15f142467d397a692f57263753"}
 {"type": "progress.changed", "attempt": 2, "progress": true, "previous_fingerprint": "ea4bc3ceeb640d641cb0e3112a4605be8e3639d3e17196d1650be6499e6aa835", "failure_fingerprint": "3e99ca15b03eb05db830b3722e2f82841d54bc15f142467d397a692f57263753", "reverted": false}
 {"type": "fixer.selected", "fixer_id": "relax-pins", "failure_fingerprint": "3e99ca15b03eb05db830b3722e2f82841d54bc15f142467d397a692f57263753"}
 {"type": "patch.noop", "fixer_id": "relax-pins", "failure_fingerprint": "3e99ca15b03eb05db830b3722e2f82841d54bc15f142467d397a692f57263753", "reason": "no-patch", "detail": null}
@@ -63,7 +63,7 @@
 {"type": "build.log", "line": "##STAGE install"}
 {"type": "build.log", "line": "Collecting Django==1.5.1 (from -r requirements.txt (line 1))"}
 {"type": "build.log", "line": "  Downloading Django-1.5.1.tar.gz (8.0 MB)"}
-{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 5.0 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 4.4 MB/s eta 0:00:00"}
 {"type": "build.log", "line": "  Installing build dependencies: started"}
 {"type": "build.log", "line": "  Installing build dependencies: finished with status 'done'"}
 {"type": "build.log", "line": "  Getting requirements to build wheel: started"}
@@ -155,6 +155,6 @@
 {"type": "build.log", "line": "##EXIT_INSTALL 1"}
 {"type": "build.log", "line": "##STAGE compile"}
 {"type": "build.log", "line": "##EXIT_COMPILE 0"}
-{"type": "build.result", "attempt": 3, "install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 22.684331199969165, "primary_cause": "unknown", "failure_fingerprint": "1229caafdd5dc07dcb4bf8aa7c01027611a98213b322265aa6c65bce8bb960be"}
+{"type": "build.result", "attempt": 3, "install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 20.6656669001095, "primary_cause": "unknown", "failure_fingerprint": "1229caafdd5dc07dcb4bf8aa7c01027611a98213b322265aa6c65bce8bb960be"}
 {"type": "progress.changed", "attempt": 3, "progress": true, "previous_fingerprint": "3e99ca15b03eb05db830b3722e2f82841d54bc15f142467d397a692f57263753", "failure_fingerprint": "1229caafdd5dc07dcb4bf8aa7c01027611a98213b322265aa6c65bce8bb960be", "reverted": false}
-{"type": "ritual.finished", "result": {"outcome": "failed", "reason": "no fixer left (tried: replace-vcs-dep, relax-pins, rename-package)", "attempts": [{"number": 1, "fixer_id": "replace-vcs-dep", "patch_fingerprint": "5e84fd214d6276094884832cc5fa3fa5a9e418819f6ce58725cc08fd615c7774", "build": {"install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 14.483695800008718}, "progress": true}, {"number": 2, "fixer_id": "relax-pins", "patch_fingerprint": "0384f14e2003f0fbcf57e905ffeb793e25725c8d76225e9b69386a0ed584a4df", "build": {"install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 12.588959100015927}, "progress": true}, {"number": 3, "fixer_id": "rename-package", "patch_fingerprint": "1ed5dd742763851683fd98b39e90047fa2cb62afa06d3cbe88f77b3ce7b0ef0c", "build": {"install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 22.684331199969165}, "progress": true}], "tried": [{"fixer_id": "replace-vcs-dep", "failure_fingerprint": "010729cbcb9a264648968903a392ca3c4887d2f9eaa9b9ab430e25b282157a07"}, {"fixer_id": "relax-pins", "failure_fingerprint": "ea4bc3ceeb640d641cb0e3112a4605be8e3639d3e17196d1650be6499e6aa835"}, {"fixer_id": "relax-pins", "failure_fingerprint": "3e99ca15b03eb05db830b3722e2f82841d54bc15f142467d397a692f57263753"}, {"fixer_id": "rename-package", "failure_fingerprint": "3e99ca15b03eb05db830b3722e2f82841d54bc15f142467d397a692f57263753"}], "recipe": {"pip_preinstall": [], "pip_flags": [], "base_image": "python:3.12-slim"}, "final_failure": {"primary_cause": "unknown", "evidence": null, "fingerprint": "1229caafdd5dc07dcb4bf8aa7c01027611a98213b322265aa6c65bce8bb960be"}, "duration_s": 50.553442000004}}
+{"type": "ritual.finished", "result": {"outcome": "failed", "reason": "no fixer left (tried: replace-vcs-dep, relax-pins, rename-package)", "smoke_kind": null, "attempts": [{"number": 1, "fixer_id": "replace-vcs-dep", "patch_fingerprint": "5e84fd214d6276094884832cc5fa3fa5a9e418819f6ce58725cc08fd615c7774", "build": {"install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 12.75057489995379}, "progress": true}, {"number": 2, "fixer_id": "relax-pins", "patch_fingerprint": "0384f14e2003f0fbcf57e905ffeb793e25725c8d76225e9b69386a0ed584a4df", "build": {"install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 13.571638299967162}, "progress": true}, {"number": 3, "fixer_id": "rename-package", "patch_fingerprint": "1ed5dd742763851683fd98b39e90047fa2cb62afa06d3cbe88f77b3ce7b0ef0c", "build": {"install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 20.6656669001095}, "progress": true}], "tried": [{"fixer_id": "replace-vcs-dep", "failure_fingerprint": "010729cbcb9a264648968903a392ca3c4887d2f9eaa9b9ab430e25b282157a07"}, {"fixer_id": "relax-pins", "failure_fingerprint": "ea4bc3ceeb640d641cb0e3112a4605be8e3639d3e17196d1650be6499e6aa835"}, {"fixer_id": "relax-pins", "failure_fingerprint": "3e99ca15b03eb05db830b3722e2f82841d54bc15f142467d397a692f57263753"}, {"fixer_id": "rename-package", "failure_fingerprint": "3e99ca15b03eb05db830b3722e2f82841d54bc15f142467d397a692f57263753"}], "recipe": {"pip_preinstall": [], "pip_flags": [], "base_image": "python:3.12-slim"}, "final_failure": {"primary_cause": "unknown", "evidence": null, "fingerprint": "1229caafdd5dc07dcb4bf8aa7c01027611a98213b322265aa6c65bce8bb960be"}, "duration_s": 47.490991099970415}}

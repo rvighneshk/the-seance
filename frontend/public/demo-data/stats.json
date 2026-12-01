@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-02",
   "note": "Counted from files. Test functions are counted before parametrization, so the real number of pytest cases is higher.",
   "backend": {
-    "source_files": 33,
-    "source_lines": 5752,
-    "test_files": 40,
-    "test_lines": 9162,
-    "test_functions": 745,
+    "source_files": 38,
+    "source_lines": 6319,
+    "test_files": 42,
+    "test_lines": 9770,
+    "test_functions": 803,
     "property_tests": 75,
     "modules": {
       "autopsy": {
@@ -14,16 +14,20 @@
         "lines": 1971
       },
       "fixers": {
-        "files": 13,
-        "lines": 1846
+        "files": 14,
+        "lines": 2118
+      },
+      "llm": {
+        "files": 4,
+        "lines": 129
       },
       "ritual": {
         "files": 7,
-        "lines": 1222
+        "lines": 1335
       },
       "sandbox": {
         "files": 2,
-        "lines": 713
+        "lines": 766
       }
     },
     "golden_log_fixtures": 13
@@ -35,19 +39,19 @@
         "total": 33
       },
       "fixers": {
-        "done": 18,
+        "done": 23,
         "total": 26
       },
       "ritual": {
-        "done": 21,
-        "total": 29
+        "done": 23,
+        "total": 31
       }
     },
-    "spec_tasks_done": 67,
-    "spec_tasks_total": 88,
+    "spec_tasks_done": 74,
+    "spec_tasks_total": 90,
     "steering_docs": 5,
     "hooks": 1,
-    "journal_entries": 51,
+    "journal_entries": 58,
     "credits_recorded": 113.95
   },
   "tombs_curated": 8

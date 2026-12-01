@@ -238,6 +238,11 @@ def _restore(root: Path, receipt: Receipt) -> None:
             pass  # not empty or already gone; leave it
 
 
+def check_patch(workspace: Path, patch: Patch) -> None:
+    """Dry run: raise PatchRejected exactly as ``apply_patch`` would, writing nothing."""
+    _plan(Path(workspace).resolve(), patch)
+
+
 def apply_patch(workspace: Path, patch: Patch) -> ApplyResult:
     """Apply *patch* atomically. Raises PatchRejected, writing nothing, if invalid."""
     root = Path(workspace).resolve()

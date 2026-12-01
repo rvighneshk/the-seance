@@ -1,0 +1,55 @@
+{
+  "repo_url": "https://github.com/bread-and-pepper/django-userena",
+  "sha": "7dfb3d5d148127e32f217a62096d507266a3a83c",
+  "last_commit": "2016-08-24T12:09:20Z",
+  "days_dead": 3748,
+  "license_file": true,
+  "license_spdx": "MIT",
+  "manifests": [
+    "setup.py"
+  ],
+  "install_manifest": "setup.py",
+  "frameworks": [
+    "django"
+  ],
+  "entrypoints": [
+    "manage.py",
+    "wsgi.py"
+  ],
+  "runnable": true,
+  "py2_markers": {
+    "print_statement": 4,
+    "except_comma": 0,
+    "raise_comma": 0,
+    "octal_literal": 0,
+    "py2_imports": 0,
+    "py_files": 79
+  },
+  "install_exit": 1,
+  "compile_exit": 1,
+  "syntax_errors": 1,
+  "primary_cause": "packaging-breakage",
+  "signals": [
+    {
+      "cause": "packaging-breakage",
+      "evidence": [
+        "error in django-guardian setup command: use_2to3 is invalid."
+      ]
+    },
+    {
+      "cause": "python2-syntax",
+      "evidence": [
+        "SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?"
+      ]
+    }
+  ],
+  "grade": "OK",
+  "fixer_hints": [
+    "modernize-packaging",
+    "drop-invalid-spec"
+  ],
+  "alive": false,
+  "score": 55,
+  "score_explanation": "base=60 (OK) +10 (runnable) -5 (1 extra signal) -10 (stale: 3748 days)",
+  "log_tail": "##STAGE install\nProcessing /work\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting easy_thumbnails (from django-userena==2.0.1)\n  Downloading easy_thumbnails-2.10.1-py3-none-any.whl.metadata (15 kB)\nCollecting django-guardian<=1.4.1 (from django-userena==2.0.1)\n  Downloading django-guardian-1.4.1.tar.gz (295 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'error'\n  error: subprocess-exited-with-error\n  \n  \u251c\u00f9 Getting requirements to build wheel did not run successfully.\n  \u00d4\u00f6\u00e9 exit code: 1\n  \u00d4\u00f2\u2591\u00d4\u00f6\u00c7> [5 lines of output]\n      <workspace> UserWarning: Unknown distribution option: 'tests_require'\n        warnings.warn(msg)\n      <workspace> UserWarning: Unknown distribution option: 'test_suite'\n        warnings.warn(msg)\n      error in django-guardian setup command: use_2to3 is invalid.\n      [end of output]\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\nerror: subprocess-exited-with-error\n\n\u251c\u00f9 Getting requirements to build wheel did not run successfully.\n\u00d4\u00f6\u00e9 exit code: 1\n\u00d4\u00f2\u2591\u00d4\u00f6\u00c7> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n##EXIT_INSTALL 1\n##STAGE compile\n*** Error compiling './demo/createdb.py'...\n  File \"./demo/createdb.py\", line 20\n    print 'creating database %s on %s' % (db_name, host)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?\n\n##EXIT_COMPILE 1\n"
+}

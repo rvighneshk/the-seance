@@ -1,0 +1,32 @@
+{
+  "id": "channels-example",
+  "name": "channels-example",
+  "repo": "jacobian/channels-example",
+  "url": "https://github.com/jacobian/channels-example",
+  "sha": "4c3d7f3bf3f6dd35fcca76666204da9a166462a1",
+  "last_commit": "2016-05-24T12:04:57-07:00",
+  "outcome": "partial",
+  "kind": null,
+  "label": "Partially resurrected (installs and compiles)",
+  "reason": "install and compile passed; boot failed: boot not configured for this tomb (smoke_test.command is null)",
+  "attempts": 4,
+  "fixers": [
+    "llm-patch",
+    "llm-patch",
+    "llm-patch",
+    "llm-patch"
+  ],
+  "duration_s": 79.22365279996302,
+  "cause_of_death": "native-build-failure",
+  "score": 30,
+  "final_failure": {
+    "primary_cause": "unknown",
+    "evidence": "boot not configured for this tomb (smoke_test.command is null)",
+    "fingerprint": "0b784f8dc99f898a7fdec52a2ae1aeafb3f4e227104568613f958fb7e878d4e1"
+  },
+  "has_autopsy": true,
+  "mode": "llm-only",
+  "files_changed": 1,
+  "llm_calls": 4,
+  "llm_calls_ok": 4
+}

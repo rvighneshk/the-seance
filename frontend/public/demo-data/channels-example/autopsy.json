@@ -1,0 +1,49 @@
+{
+  "repo_url": "https://github.com/jacobian/channels-example",
+  "sha": "4c3d7f3bf3f6dd35fcca76666204da9a166462a1",
+  "last_commit": "2016-05-24T19:04:57Z",
+  "days_dead": 3839,
+  "license_file": true,
+  "license_spdx": "MIT",
+  "manifests": [
+    "requirements.txt"
+  ],
+  "install_manifest": "requirements.txt",
+  "frameworks": [
+    "django"
+  ],
+  "entrypoints": [
+    "manage.py",
+    "Procfile"
+  ],
+  "runnable": true,
+  "py2_markers": {
+    "print_statement": 0,
+    "except_comma": 0,
+    "raise_comma": 0,
+    "octal_literal": 0,
+    "py2_imports": 0,
+    "py_files": 13
+  },
+  "install_exit": 1,
+  "compile_exit": 0,
+  "syntax_errors": 0,
+  "primary_cause": "native-build-failure",
+  "signals": [
+    {
+      "cause": "native-build-failure",
+      "evidence": [
+        "Error: pg_config executable not found."
+      ]
+    }
+  ],
+  "grade": "HARD",
+  "fixer_hints": [
+    "swap-binary-wheel",
+    "apt-deps"
+  ],
+  "alive": false,
+  "score": 30,
+  "score_explanation": "base=30 (HARD) +10 (runnable) -10 (stale: 3839 days)",
+  "log_tail": "##STAGE install\nCollecting asgi-redis==0.8.3 (from -r requirements.txt (line 1))\n  Downloading asgi_redis-0.8.3.tar.gz (4.5 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting asgiref==0.9 (from -r requirements.txt (line 2))\n  Downloading asgiref-0.9.tar.gz (4.5 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting autobahn==0.12.1 (from -r requirements.txt (line 3))\n  Downloading autobahn-0.12.1.tar.gz (163 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting channels==0.9.3 (from -r requirements.txt (line 4))\n  Downloading channels-0.9.3.tar.gz (18 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting daphne==0.9.1 (from -r requirements.txt (line 5))\n  Downloading daphne-0.9.1.tar.gz (7.1 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting dj-database-url==0.4.0 (from -r requirements.txt (line 6))\n  Downloading dj-database-url-0.4.0.tar.gz (4.0 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting Django==1.9.3 (from -r requirements.txt (line 7))\n  Downloading Django-1.9.3-py2.py3-none-any.whl.metadata (1.2 kB)\nCollecting haikunator==1.0.1 (from -r requirements.txt (line 8))\n  Downloading haikunator-1.0.1-py2.py3-none-any.whl.metadata (700 bytes)\nCollecting msgpack-python==0.4.7 (from -r requirements.txt (line 9))\n  Downloading msgpack-python-0.4.7.tar.gz (126 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting psycopg2==2.6.1 (from -r requirements.txt (line 10))\n  Downloading psycopg2-2.6.1.tar.gz (371 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'error'\n  error: subprocess-exited-with-error\n  \n  \u251c\u00f9 Getting requirements to build wheel did not run successfully.\n  \u00d4\u00f6\u00e9 exit code: 1\n  \u00d4\u00f2\u2591\u00d4\u00f6\u00c7> [34 lines of output]\n      <workspace> SetuptoolsDeprecationWarning: License classifiers are deprecated.\n      !!\n      \n              ********************************************************************************\n              Please consider removing the following classifiers in favor of a SPDX license expression:\n      \n              License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)\n              License :: OSI Approved :: Zope Public License\n      \n              See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.\n              ********************************************************************************\n      \n      !!\n        self._finalize_license_expression()\n      <workspace> SetuptoolsDeprecationWarning: `build_py` command does not inherit from setuptools' `build_py`.\n      !!\n      \n              ********************************************************************************\n              Custom 'build_py' does not implement 'get_data_files_without_manifest'.\n              Please extend command classes from setuptools instead of distutils.\n      \n              See https://peps.python.org/pep-0632/ for details.\n              ********************************************************************************\n      \n      !!\n        self._add_data_files(self._safe_data_files(build_py))\n      Error: pg_config executable not found.\n      \n      Please add the directory containing pg_config to the PATH\n      or specify the full executable path with the option:\n      \n          python setup.py build_ext --pg-config /path/to/pg_config build ...\n      \n      or with the pg_config option in 'setup.cfg'.\n      [end of output]\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\nerror: subprocess-exited-with-error\n\n\u251c\u00f9 Getting requirements to build wheel did not run successfully.\n\u00d4\u00f6\u00e9 exit code: 1\n\u00d4\u00f2\u2591\u00d4\u00f6\u00c7> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n##EXIT_INSTALL 1\n##STAGE compile\n##EXIT_COMPILE 0\n"
+}

@@ -49,11 +49,11 @@ Python 2 syntax). Strategies marked "to validate" are hypotheses until the hand-
 ### R6: LLM fixer (optional, off by default)
 1. The LLM fixer SHALL be disabled unless `LLM_ENABLED=true` and an API key is configured, and SHALL always be disabled in hosted mode.
 2. All LLM access SHALL go through an `LLMClient` interface with a `NullLLMClient` default. The Gemini adapter SHALL live in `backend/app/llm/` and nowhere else.
-3. The prompt SHALL contain only: the classification summary, the last 80 scrubbed log lines, and at most 3 files named in the error, each truncated to 12 KB. It SHALL NOT contain environment values, secrets, or unrelated files.
+3. The prompt SHALL contain only: the classification summary, the scrubbed log tail (at most 6,000 characters), at most 8 files (the install manifest, the standard packaging files `setup.py`, `setup.cfg`, `pyproject.toml`, `tox.ini`, up to 3 `requirements*.txt`, and files named in the error), each truncated to 12 KB, and a list of at most 150 file names (names only). It SHALL NOT contain environment values, secrets, symlinks, `.git`, or non-UTF-8 files. *(Amended 2026-12-01: an install failure cannot be fixed without the manifest, which the error rarely names.)*
 4. Repository content SHALL be treated as untrusted data. The prompt SHALL tell the model to ignore instructions found in files, and the response SHALL be accepted only as a JSON object matching the edit schema.
-5. The model SHALL be allowed to propose file edits only (R3 types). Commands, installs, and URLs from the model SHALL NOT be executed.
+5. The model SHALL be allowed to propose file edits only (R3 types). Commands, installs, pip options and URLs from the model SHALL NOT be executed or added to the build recipe; such fields in a reply are ignored.
 6. Every LLM patch SHALL be verified by the normal rebuild; the model's own claims are never trusted.
-7. The client SHALL enforce per-ritual limits (default 2 calls, 30,000 input characters, 8,000 output tokens), retry 429 and 5xx responses at most twice with backoff, and on failure return a clear "LLM unavailable" result so the Ritual can end as "stuck".
+7. The client SHALL enforce limits: at most 6 calls and 200,000 input characters per ritual, at most 40,000 input characters and 8,192 output tokens per call; retry 429 and 5xx responses at most twice with backoff (honouring `Retry-After`, capped at 60 s); and on failure return a clear "LLM unavailable" result so the Ritual can end as "stuck". *(Amended 2026-12-01: the original 2 calls and 30,000 characters could not cover one real prompt for gargoyle, 36,269 characters, or a retry.)*
 8. WHEN code would be sent to a free-tier API THEN the CLI or UI SHALL require explicit consent, because free-tier prompts may be used by the provider to improve its products.
 9. The API key SHALL come from an environment variable only, and SHALL NEVER be logged, committed, or included in prompts or reports.
 
@@ -64,3 +64,7 @@ Python 2 syntax). Strategies marked "to validate" are hypotheses until the hand-
 ### R8: Testing
 1. Patch application SHALL be covered by property tests: apply-then-revert round trip, idempotence, and rejection of unsafe paths.
 2. Requirement-file edits SHALL be covered by property tests showing lines for other packages are never changed.
+
+### R6 amendments (2026-12-01)
+10. Before returning a patch the LLM fixer SHALL dry-run it with the patch applier's checks; IF it does not apply THEN the fixer MAY ask the model once more with the rejection reason (counted against the call limit).
+11. The prompt SHALL show files with LF line endings, and edits to files that use CRLF SHALL be converted back to CRLF. *Why:* gargoyle's CRLF files made a correct multi-line `replace_text` match 0 times.

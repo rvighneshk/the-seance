@@ -1,6 +1,10 @@
 import { causePlain, commitDate, isGithubRepoUrl, type AutopsyView } from "../plain";
 import type { TombSummary } from "../types";
 
+/** The score is a prediction from the first failure only; the outcome is what actually happened. */
+export const SCORE_NOTE =
+  "Predicted from the first failure only: how fixable its cause usually is, whether the project can run, extra causes, and age. Later problems, such as an API removed from a dependency, only show up during the Ritual, so the outcome can differ.";
+
 export function AutopsySection({
   summary,
   autopsy,
@@ -51,10 +55,13 @@ export function AutopsySection({
         <>
           <h3>Resurrectability</h3>
           {autopsy.score !== null ? (
-            <p>
-              <strong className="score">{autopsy.score}</strong>
-              {autopsy.grade ? ` (${autopsy.grade})` : ""} <em>an estimate</em>
-            </p>
+            <>
+              <p>
+                <strong className="score">{autopsy.score}</strong>
+                {autopsy.grade ? ` (${autopsy.grade})` : ""} <em>estimated before the Ritual</em>
+              </p>
+              <p className="muted small">{SCORE_NOTE}</p>
+            </>
           ) : (
             <p className="muted">The autopsy has no score.</p>
           )}

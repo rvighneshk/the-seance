@@ -1,5 +1,5 @@
 {"type": "autopsy.started", "repo_url": "https://github.com/jacobian/channels-example"}
-{"type": "clone.done", "sha": "4c3d7f3bf3f6dd35fcca76666204da9a166462a1", "last_commit_iso": "2016-05-24T19:04:57+00:00", "days_dead": 3841, "license_file": true, "license_spdx": "MIT"}
+{"type": "clone.done", "sha": "4c3d7f3bf3f6dd35fcca76666204da9a166462a1", "last_commit_iso": "2016-05-24T19:04:57+00:00", "days_dead": 3842, "license_file": true, "license_spdx": "MIT"}
 {"type": "scan.done", "py_files": 13, "frameworks": ["django"], "entrypoints": ["manage.py", "Procfile"], "manifests": ["requirements.txt"], "py2_total_hits": 0}
 {"type": "build.started", "install_manifest": "requirements.txt"}
 {"type": "build.log", "line": "##STAGE install"}
@@ -107,9 +107,9 @@
 {"type": "build.log", "line": "##EXIT_INSTALL 1"}
 {"type": "build.log", "line": "##STAGE compile"}
 {"type": "build.log", "line": "##EXIT_COMPILE 0"}
-{"type": "build.done", "install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 14.81974090001313}
+{"type": "build.done", "install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 13.98878270003479}
 {"type": "classify.done", "primary_cause": "native-build-failure", "grade": "HARD", "signals": [{"cause": "native-build-failure", "evidence": ["Error: pg_config executable not found."]}], "fixer_hints": ["swap-binary-wheel", "relax-pins", "apt-deps"]}
-{"type": "report.ready", "report": {"repo_url": "https://github.com/jacobian/channels-example", "sha": "4c3d7f3bf3f6dd35fcca76666204da9a166462a1", "last_commit": "2016-05-24T19:04:57Z", "days_dead": 3841, "license_file": true, "license_spdx": "MIT", "manifests": ["requirements.txt"], "install_manifest": "requirements.txt", "frameworks": ["django"], "entrypoints": ["manage.py", "Procfile"], "runnable": true, "py2_markers": {"print_statement": 0, "except_comma": 0, "raise_comma": 0, "octal_literal": 0, "py2_imports": 0, "py_files": 13}, "install_exit": 1, "compile_exit": 0, "syntax_errors": 0, "primary_cause": "native-build-failure", "signals": [{"cause": "native-build-failure", "evidence": ["Error: pg_config executable not found."]}], "grade": "HARD", "fixer_hints": ["swap-binary-wheel", "relax-pins", "apt-deps"], "alive": false, "score": 30, "score_explanation": "base=30 (HARD) +10 (runnable) -10 (stale: 3841 days)", "log_tail": "##STAGE install\nCollecting asgi-redis==0.8.3 (from -r requirements.txt (line 1))\n  Downloading asgi_redis-0.8.3.tar.gz (4.5 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting asgiref==0.9 (from -r requirements.txt (line 2))\n  Downloading asgiref-0.9.tar.gz (4.5 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting autobahn==0.12.1 (from -r requirements.txt (line 3))\n  Downloading autobahn-0.12.1.tar.gz (163 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting channels==0.9.3 (from -r requirements.txt (line 4))\n  Downloading channels-0.9.3.tar.gz (18 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting daphne==0.9.1 (from -r requirements.txt (line 5))\n  Downloading daphne-0.9.1.tar.gz (7.1 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting dj-database-url==0.4.0 (from -r requirements.txt (line 6))\n  Downloading dj-database-url-0.4.0.tar.gz (4.0 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting Django==1.9.3 (from -r requirements.txt (line 7))\n  Downloading Django-1.9.3-py2.py3-none-any.whl.metadata (1.2 kB)\nCollecting haikunator==1.0.1 (from -r requirements.txt (line 8))\n  Downloading haikunator-1.0.1-py2.py3-none-any.whl.metadata (700 bytes)\nCollecting msgpack-python==0.4.7 (from -r requirements.txt (line 9))\n  Downloading msgpack-python-0.4.7.tar.gz (126 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting psycopg2==2.6.1 (from -r requirements.txt (line 10))\n  Downloading psycopg2-2.6.1.tar.gz (371 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'error'\n  error: subprocess-exited-with-error\n  \n  × Getting requirements to build wheel did not run successfully.\n  │ exit code: 1\n  ╰─> [34 lines of output]\n      <workspace> SetuptoolsDeprecationWarning: License classifiers are deprecated.\n      !!\n      \n              ********************************************************************************\n              Please consider removing the following classifiers in favor of a SPDX license expression:\n      \n              License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)\n              License :: OSI Approved :: Zope Public License\n      \n              See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.\n              ********************************************************************************\n      \n      !!\n        self._finalize_license_expression()\n      <workspace> SetuptoolsDeprecationWarning: `build_py` command does not inherit from setuptools' `build_py`.\n      !!\n      \n              ********************************************************************************\n              Custom 'build_py' does not implement 'get_data_files_without_manifest'.\n              Please extend command classes from setuptools instead of distutils.\n      \n              See https://peps.python.org/pep-0632/ for details.\n              ********************************************************************************\n      \n      !!\n        self._add_data_files(self._safe_data_files(build_py))\n      Error: pg_config executable not found.\n      \n      Please add the directory containing pg_config to the PATH\n      or specify the full executable path with the option:\n      \n          python setup.py build_ext --pg-config /path/to/pg_config build ...\n      \n      or with the pg_config option in 'setup.cfg'.\n      [end of output]\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\nerror: subprocess-exited-with-error\n\n× Getting requirements to build wheel did not run successfully.\n│ exit code: 1\n╰─> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n##EXIT_INSTALL 1\n##STAGE compile\n##EXIT_COMPILE 0\n"}}
+{"type": "report.ready", "report": {"repo_url": "https://github.com/jacobian/channels-example", "sha": "4c3d7f3bf3f6dd35fcca76666204da9a166462a1", "last_commit": "2016-05-24T19:04:57Z", "days_dead": 3842, "license_file": true, "license_spdx": "MIT", "manifests": ["requirements.txt"], "install_manifest": "requirements.txt", "frameworks": ["django"], "entrypoints": ["manage.py", "Procfile"], "runnable": true, "py2_markers": {"print_statement": 0, "except_comma": 0, "raise_comma": 0, "octal_literal": 0, "py2_imports": 0, "py_files": 13}, "install_exit": 1, "compile_exit": 0, "syntax_errors": 0, "primary_cause": "native-build-failure", "signals": [{"cause": "native-build-failure", "evidence": ["Error: pg_config executable not found."]}], "grade": "HARD", "fixer_hints": ["swap-binary-wheel", "relax-pins", "apt-deps"], "alive": false, "score": 30, "score_explanation": "base=30 (HARD) +10 (runnable) -10 (stale: 3842 days)", "log_tail": "##STAGE install\nCollecting asgi-redis==0.8.3 (from -r requirements.txt (line 1))\n  Downloading asgi_redis-0.8.3.tar.gz (4.5 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting asgiref==0.9 (from -r requirements.txt (line 2))\n  Downloading asgiref-0.9.tar.gz (4.5 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting autobahn==0.12.1 (from -r requirements.txt (line 3))\n  Downloading autobahn-0.12.1.tar.gz (163 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting channels==0.9.3 (from -r requirements.txt (line 4))\n  Downloading channels-0.9.3.tar.gz (18 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting daphne==0.9.1 (from -r requirements.txt (line 5))\n  Downloading daphne-0.9.1.tar.gz (7.1 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting dj-database-url==0.4.0 (from -r requirements.txt (line 6))\n  Downloading dj-database-url-0.4.0.tar.gz (4.0 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting Django==1.9.3 (from -r requirements.txt (line 7))\n  Downloading Django-1.9.3-py2.py3-none-any.whl.metadata (1.2 kB)\nCollecting haikunator==1.0.1 (from -r requirements.txt (line 8))\n  Downloading haikunator-1.0.1-py2.py3-none-any.whl.metadata (700 bytes)\nCollecting msgpack-python==0.4.7 (from -r requirements.txt (line 9))\n  Downloading msgpack-python-0.4.7.tar.gz (126 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting psycopg2==2.6.1 (from -r requirements.txt (line 10))\n  Downloading psycopg2-2.6.1.tar.gz (371 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'error'\n  error: subprocess-exited-with-error\n  \n  × Getting requirements to build wheel did not run successfully.\n  │ exit code: 1\n  ╰─> [34 lines of output]\n      <workspace> SetuptoolsDeprecationWarning: License classifiers are deprecated.\n      !!\n      \n              ********************************************************************************\n              Please consider removing the following classifiers in favor of a SPDX license expression:\n      \n              License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)\n              License :: OSI Approved :: Zope Public License\n      \n              See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.\n              ********************************************************************************\n      \n      !!\n        self._finalize_license_expression()\n      <workspace> SetuptoolsDeprecationWarning: `build_py` command does not inherit from setuptools' `build_py`.\n      !!\n      \n              ********************************************************************************\n              Custom 'build_py' does not implement 'get_data_files_without_manifest'.\n              Please extend command classes from setuptools instead of distutils.\n      \n              See https://peps.python.org/pep-0632/ for details.\n              ********************************************************************************\n      \n      !!\n        self._add_data_files(self._safe_data_files(build_py))\n      Error: pg_config executable not found.\n      \n      Please add the directory containing pg_config to the PATH\n      or specify the full executable path with the option:\n      \n          python setup.py build_ext --pg-config /path/to/pg_config build ...\n      \n      or with the pg_config option in 'setup.cfg'.\n      [end of output]\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\nerror: subprocess-exited-with-error\n\n× Getting requirements to build wheel did not run successfully.\n│ exit code: 1\n╰─> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n##EXIT_INSTALL 1\n##STAGE compile\n##EXIT_COMPILE 0\n"}}
 {"type": "ritual.started", "sha": "4c3d7f3bf3f6dd35fcca76666204da9a166462a1", "primary_cause": "native-build-failure", "config": {"max_attempts": 6, "build_timeout_s": 240, "total_budget_s": 600, "boot_timeout_s": 60, "llm_enabled": false}}
 {"type": "fixer.selected", "fixer_id": "swap-binary-wheel", "failure_fingerprint": "699e1f91f699ab443f47fd0243786f4d57a30326658e41db4a540fc642d6c310"}
 {"type": "attempt.started", "attempt": 1, "fixer_id": "swap-binary-wheel"}
@@ -183,7 +183,7 @@
 {"type": "build.log", "line": "  Downloading six-1.10.0-py2.py3-none-any.whl.metadata (1.3 kB)"}
 {"type": "build.log", "line": "Collecting Twisted==15.5.0 (from -r requirements.txt (line 13))"}
 {"type": "build.log", "line": "  Downloading Twisted-15.5.0.tar.bz2 (3.1 MB)"}
-{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 3.9 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 3.8 MB/s eta 0:00:00"}
 {"type": "build.log", "line": "  Installing build dependencies: started"}
 {"type": "build.log", "line": "  Installing build dependencies: finished with status 'done'"}
 {"type": "build.log", "line": "  Getting requirements to build wheel: started"}
@@ -223,7 +223,7 @@
 {"type": "build.log", "line": "##EXIT_INSTALL 1"}
 {"type": "build.log", "line": "##STAGE compile"}
 {"type": "build.log", "line": "##EXIT_COMPILE 0"}
-{"type": "build.result", "attempt": 1, "install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 16.65824410005007, "primary_cause": "packaging-breakage", "failure_fingerprint": "86ef54e5dee5f2b5a4e83e393cd4c385089d43d52092957ac60d4f6a3b599ae2"}
+{"type": "build.result", "attempt": 1, "install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 17.027217700029723, "primary_cause": "packaging-breakage", "failure_fingerprint": "86ef54e5dee5f2b5a4e83e393cd4c385089d43d52092957ac60d4f6a3b599ae2"}
 {"type": "progress.changed", "attempt": 1, "progress": true, "previous_fingerprint": "699e1f91f699ab443f47fd0243786f4d57a30326658e41db4a540fc642d6c310", "failure_fingerprint": "86ef54e5dee5f2b5a4e83e393cd4c385089d43d52092957ac60d4f6a3b599ae2", "reverted": false}
 {"type": "fixer.selected", "fixer_id": "relax-pins", "failure_fingerprint": "86ef54e5dee5f2b5a4e83e393cd4c385089d43d52092957ac60d4f6a3b599ae2"}
 {"type": "attempt.started", "attempt": 2, "fixer_id": "relax-pins"}
@@ -347,7 +347,7 @@
 {"type": "build.log", "line": "  Downloading Twisted-21.7.0-py3-none-any.whl.metadata (13 kB)"}
 {"type": "build.log", "line": "  Downloading Twisted-21.2.0-py3-none-any.whl.metadata (12 kB)"}
 {"type": "build.log", "line": "  Downloading Twisted-20.3.0.tar.bz2 (3.1 MB)"}
-{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 3.9 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 2.6 MB/s eta 0:00:00"}
 {"type": "build.log", "line": "  Installing build dependencies: started"}
 {"type": "build.log", "line": "  Installing build dependencies: finished with status 'done'"}
 {"type": "build.log", "line": "  Getting requirements to build wheel: started"}
@@ -357,7 +357,7 @@
 {"type": "build.log", "line": "  Preparing metadata (pyproject.toml): started"}
 {"type": "build.log", "line": "  Preparing metadata (pyproject.toml): finished with status 'done'"}
 {"type": "build.log", "line": "  Downloading Twisted-19.10.0.tar.bz2 (3.1 MB)"}
-{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 5.0 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 2.8 MB/s eta 0:00:00"}
 {"type": "build.log", "line": "  Installing build dependencies: started"}
 {"type": "build.log", "line": "  Installing build dependencies: finished with status 'done'"}
 {"type": "build.log", "line": "  Getting requirements to build wheel: started"}
@@ -367,7 +367,7 @@
 {"type": "build.log", "line": "  Preparing metadata (pyproject.toml): started"}
 {"type": "build.log", "line": "  Preparing metadata (pyproject.toml): finished with status 'done'"}
 {"type": "build.log", "line": "  Downloading Twisted-19.7.0.tar.bz2 (3.1 MB)"}
-{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 5.3 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 3.4 MB/s eta 0:00:00"}
 {"type": "build.log", "line": "  Installing build dependencies: started"}
 {"type": "build.log", "line": "  Installing build dependencies: finished with status 'done'"}
 {"type": "build.log", "line": "  Getting requirements to build wheel: started"}
@@ -377,7 +377,7 @@
 {"type": "build.log", "line": "  Preparing metadata (pyproject.toml): started"}
 {"type": "build.log", "line": "  Preparing metadata (pyproject.toml): finished with status 'done'"}
 {"type": "build.log", "line": "  Downloading Twisted-19.2.1.tar.bz2 (3.1 MB)"}
-{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 5.3 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 3.1 MB/s eta 0:00:00"}
 {"type": "build.log", "line": "  Installing build dependencies: started"}
 {"type": "build.log", "line": "  Installing build dependencies: finished with status 'done'"}
 {"type": "build.log", "line": "  Getting requirements to build wheel: started"}
@@ -387,7 +387,7 @@
 {"type": "build.log", "line": "  Preparing metadata (pyproject.toml): started"}
 {"type": "build.log", "line": "  Preparing metadata (pyproject.toml): finished with status 'done'"}
 {"type": "build.log", "line": "  Downloading Twisted-19.2.0.tar.bz2 (3.1 MB)"}
-{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 4.1 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 2.3 MB/s eta 0:00:00"}
 {"type": "build.log", "line": "  Installing build dependencies: started"}
 {"type": "build.log", "line": "  Installing build dependencies: finished with status 'done'"}
 {"type": "build.log", "line": "  Getting requirements to build wheel: started"}
@@ -397,7 +397,7 @@
 {"type": "build.log", "line": "  Preparing metadata (pyproject.toml): started"}
 {"type": "build.log", "line": "  Preparing metadata (pyproject.toml): finished with status 'done'"}
 {"type": "build.log", "line": "  Downloading Twisted-18.9.0.tar.bz2 (3.1 MB)"}
-{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 5.5 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 3.6 MB/s eta 0:00:00"}
 {"type": "build.log", "line": "  Installing build dependencies: started"}
 {"type": "build.log", "line": "  Installing build dependencies: finished with status 'done'"}
 {"type": "build.log", "line": "  Getting requirements to build wheel: started"}
@@ -407,7 +407,7 @@
 {"type": "build.log", "line": "  Preparing metadata (pyproject.toml): started"}
 {"type": "build.log", "line": "  Preparing metadata (pyproject.toml): finished with status 'done'"}
 {"type": "build.log", "line": "  Downloading Twisted-18.7.0.tar.bz2 (3.1 MB)"}
-{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 4.8 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 2.3 MB/s eta 0:00:00"}
 {"type": "build.log", "line": "  Installing build dependencies: started"}
 {"type": "build.log", "line": "  Installing build dependencies: finished with status 'done'"}
 {"type": "build.log", "line": "  Getting requirements to build wheel: started"}
@@ -417,7 +417,7 @@
 {"type": "build.log", "line": "  Preparing metadata (pyproject.toml): started"}
 {"type": "build.log", "line": "  Preparing metadata (pyproject.toml): finished with status 'done'"}
 {"type": "build.log", "line": "  Downloading Twisted-18.4.0.tar.bz2 (3.0 MB)"}
-{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 5.5 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 2.0 MB/s eta 0:00:00"}
 {"type": "build.log", "line": "  Installing build dependencies: started"}
 {"type": "build.log", "line": "  Installing build dependencies: finished with status 'done'"}
 {"type": "build.log", "line": "  Getting requirements to build wheel: started"}
@@ -427,7 +427,7 @@
 {"type": "build.log", "line": "  Preparing metadata (pyproject.toml): started"}
 {"type": "build.log", "line": "  Preparing metadata (pyproject.toml): finished with status 'done'"}
 {"type": "build.log", "line": "  Downloading Twisted-17.9.0.tar.bz2 (3.0 MB)"}
-{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 5.7 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 2.4 MB/s eta 0:00:00"}
 {"type": "build.log", "line": "  Installing build dependencies: started"}
 {"type": "build.log", "line": "  Installing build dependencies: finished with status 'done'"}
 {"type": "build.log", "line": "  Getting requirements to build wheel: started"}
@@ -441,13 +441,13 @@
 {"type": "build.log", "line": "Collecting packaging>=17.0 (from incremental>=24.7.0->Twisted->-r requirements.txt (line 13))"}
 {"type": "build.log", "line": "  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)"}
 {"type": "build.log", "line": "Downloading Django-1.9.3-py2.py3-none-any.whl (6.6 MB)"}
-{"type": "build.log", "line": "   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 5.5 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 2.1 MB/s eta 0:00:00"}
 {"type": "build.log", "line": "Downloading haikunator-1.0.1-py2.py3-none-any.whl (4.4 kB)"}
 {"type": "build.log", "line": "Downloading redis-2.10.5-py2.py3-none-any.whl (60 kB)"}
 {"type": "build.log", "line": "Downloading six-1.10.0-py2.py3-none-any.whl (10 kB)"}
 {"type": "build.log", "line": "Downloading wheel-0.24.0-py2.py3-none-any.whl (63 kB)"}
 {"type": "build.log", "line": "Downloading psycopg2_binary-2.9.13-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)"}
-{"type": "build.log", "line": "   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 5.6 MB/s eta 0:00:00"}
+{"type": "build.log", "line": "   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 2.7 MB/s eta 0:00:00"}
 {"type": "build.log", "line": "Downloading automat-25.4.16-py3-none-any.whl (42 kB)"}
 {"type": "build.log", "line": "Downloading constantly-23.10.4-py3-none-any.whl (13 kB)"}
 {"type": "build.log", "line": "Downloading hyperlink-21.0.0-py2.py3-none-any.whl (74 kB)"}
@@ -457,39 +457,39 @@
 {"type": "build.log", "line": "Building wheels for collected packages: asgi-redis, asgiref, autobahn, channels, daphne, dj-database-url, msgpack-python, txaio, zope.interface, Twisted"}
 {"type": "build.log", "line": "  Building wheel for asgi-redis (pyproject.toml): started"}
 {"type": "build.log", "line": "  Building wheel for asgi-redis (pyproject.toml): finished with status 'done'"}
-{"type": "build.log", "line": "  Created wheel for asgi-redis: filename=asgi_redis-0.8.3-py3-none-any.whl size=4666 sha256=586fc738016ca3415c1f23d1869a366e243f3451179bbc7e7f0e7c27ae7b98fe"}
+{"type": "build.log", "line": "  Created wheel for asgi-redis: filename=asgi_redis-0.8.3-py3-none-any.whl size=4666 sha256=4abdb47cdd72ef688d0f94db25759729e33ed74bb646327d013961ecdc2f716a"}
 {"type": "build.log", "line": "  Stored in directory: <workspace>"}
 {"type": "build.log", "line": "  Building wheel for asgiref (pyproject.toml): started"}
 {"type": "build.log", "line": "  Building wheel for asgiref (pyproject.toml): finished with status 'done'"}
-{"type": "build.log", "line": "  Created wheel for asgiref: filename=asgiref-0.9-py3-none-any.whl size=5441 sha256=bf1bef34bc809c03441f92db5c5ca9c4ba5c80e1f6b13196409dfd9050f8ba8c"}
+{"type": "build.log", "line": "  Created wheel for asgiref: filename=asgiref-0.9-py3-none-any.whl size=5441 sha256=cdb92f55a64e9ec63c4d83f98742b2d02b58005a220383c9390b0662442b33c4"}
 {"type": "build.log", "line": "  Stored in directory: <workspace>"}
 {"type": "build.log", "line": "  Building wheel for autobahn (pyproject.toml): started"}
 {"type": "build.log", "line": "  Building wheel for autobahn (pyproject.toml): finished with status 'done'"}
-{"type": "build.log", "line": "  Created wheel for autobahn: filename=autobahn-0.12.1-py3-none-any.whl size=217658 sha256=f77cda52215ecd3529ef52b9563216975fe22aa67485f8cfae2abc1c44016f0e"}
+{"type": "build.log", "line": "  Created wheel for autobahn: filename=autobahn-0.12.1-py3-none-any.whl size=217658 sha256=765a0bf9575357a451a14b87e283f90b193379123f752e5dc27d3b2f394bc097"}
 {"type": "build.log", "line": "  Stored in directory: <workspace>"}
 {"type": "build.log", "line": "  Building wheel for channels (pyproject.toml): started"}
 {"type": "build.log", "line": "  Building wheel for channels (pyproject.toml): finished with status 'done'"}
-{"type": "build.log", "line": "  Created wheel for channels: filename=channels-0.9.3-py3-none-any.whl size=25751 sha256=c69bb2d08f5328610ec068ea12715e097321f5d564fdb524ec5210fe37ef45e2"}
+{"type": "build.log", "line": "  Created wheel for channels: filename=channels-0.9.3-py3-none-any.whl size=25751 sha256=3cd691708fe0c5ca703287a860219c5bfbef7e406443e5976edf19ac54901ff6"}
 {"type": "build.log", "line": "  Stored in directory: <workspace>"}
 {"type": "build.log", "line": "  Building wheel for daphne (pyproject.toml): started"}
 {"type": "build.log", "line": "  Building wheel for daphne (pyproject.toml): finished with status 'done'"}
-{"type": "build.log", "line": "  Created wheel for daphne: filename=daphne-0.9.1-py3-none-any.whl size=9207 sha256=ed87e99ae8e3aa9881327da1cdc8f1e6c93623bf8954f38115904b009d15300a"}
+{"type": "build.log", "line": "  Created wheel for daphne: filename=daphne-0.9.1-py3-none-any.whl size=9207 sha256=ddc09bff7ddcbf2bafaf35d5bf24c76c76a55584631f8402d0055a04c0c436d0"}
 {"type": "build.log", "line": "  Stored in directory: <workspace>"}
 {"type": "build.log", "line": "  Building wheel for dj-database-url (pyproject.toml): started"}
 {"type": "build.log", "line": "  Building wheel for dj-database-url (pyproject.toml): finished with status 'done'"}
-{"type": "build.log", "line": "  Created wheel for dj-database-url: filename=dj_database_url-0.4.0-py2.py3-none-any.whl size=3273 sha256=2480c1a5d58af75d4c8743bd1452c54ea45a2dc5ebc6c1a076a7c00396c0a4d3"}
+{"type": "build.log", "line": "  Created wheel for dj-database-url: filename=dj_database_url-0.4.0-py2.py3-none-any.whl size=3273 sha256=d837501c1e4e987cb0d143607d382b731325f6c5a05b8b7d2f7ab32570e9580a"}
 {"type": "build.log", "line": "  Stored in directory: <workspace>"}
 {"type": "build.log", "line": "  Building wheel for msgpack-python (pyproject.toml): started"}
 {"type": "build.log", "line": "  Building wheel for msgpack-python (pyproject.toml): finished with status 'done'"}
-{"type": "build.log", "line": "  Created wheel for msgpack-python: filename=msgpack_python-0.4.7-cp312-cp312-linux_x86_64.whl size=12247 sha256=64c4190bc1d59cff9505e5a62c5e7d1aae5275ac692f847360930670a3768c60"}
+{"type": "build.log", "line": "  Created wheel for msgpack-python: filename=msgpack_python-0.4.7-cp312-cp312-linux_x86_64.whl size=12247 sha256=a2f37ca4861f454c89c290e354ac7e1d1a0c1486693c24e91b5b32b64956854c"}
 {"type": "build.log", "line": "  Stored in directory: <workspace>"}
 {"type": "build.log", "line": "  Building wheel for txaio (pyproject.toml): started"}
 {"type": "build.log", "line": "  Building wheel for txaio (pyproject.toml): finished with status 'done'"}
-{"type": "build.log", "line": "  Created wheel for txaio: filename=txaio-2.2.1-py3-none-any.whl size=20981 sha256=2b0dec8f08346437122e0b752f538de86f764cd6f0737c26bce7a1a762687989"}
+{"type": "build.log", "line": "  Created wheel for txaio: filename=txaio-2.2.1-py3-none-any.whl size=20981 sha256=d963932e48941b43e337851ae2f6b458a1021eedc99b786af066d73203278d1a"}
 {"type": "build.log", "line": "  Stored in directory: <workspace>"}
 {"type": "build.log", "line": "  Building wheel for zope.interface (pyproject.toml): started"}
 {"type": "build.log", "line": "  Building wheel for zope.interface (pyproject.toml): finished with status 'done'"}
-{"type": "build.log", "line": "  Created wheel for zope.interface: filename=zope_interface-4.1.3-py3-none-any.whl size=95475 sha256=7c9bd30f1ec5eec9e952cce3133867584a7bad77470b89b70589670b362fb0a9"}
+{"type": "build.log", "line": "  Created wheel for zope.interface: filename=zope_interface-4.1.3-py3-none-any.whl size=95475 sha256=920c1059ea4ca0861db752199fd37c83cddfab30684e02773475ccb6a32e6313"}
 {"type": "build.log", "line": "  Stored in directory: <workspace>"}
 {"type": "build.log", "line": "  Building wheel for Twisted (pyproject.toml): started"}
 {"type": "build.log", "line": "  Building wheel for Twisted (pyproject.toml): finished with status 'error'"}
@@ -1534,10 +1534,10 @@
 {"type": "build.log", "line": "##EXIT_INSTALL 1"}
 {"type": "build.log", "line": "##STAGE compile"}
 {"type": "build.log", "line": "##EXIT_COMPILE 0"}
-{"type": "build.result", "attempt": 2, "install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 63.382241699961014, "primary_cause": "native-build-failure", "failure_fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"}
+{"type": "build.result", "attempt": 2, "install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 64.99432520009577, "primary_cause": "native-build-failure", "failure_fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"}
 {"type": "progress.changed", "attempt": 2, "progress": true, "previous_fingerprint": "86ef54e5dee5f2b5a4e83e393cd4c385089d43d52092957ac60d4f6a3b599ae2", "failure_fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262", "reverted": false}
 {"type": "fixer.selected", "fixer_id": "swap-binary-wheel", "failure_fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"}
 {"type": "patch.noop", "fixer_id": "swap-binary-wheel", "failure_fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262", "reason": "no-patch", "detail": null}
 {"type": "fixer.selected", "fixer_id": "relax-pins", "failure_fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"}
 {"type": "patch.noop", "fixer_id": "relax-pins", "failure_fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262", "reason": "no-patch", "detail": null}
-{"type": "ritual.finished", "result": {"outcome": "failed", "reason": "no fixer left (tried: swap-binary-wheel, relax-pins)", "attempts": [{"number": 1, "fixer_id": "swap-binary-wheel", "patch_fingerprint": "6f801316945519ac8ec32f491c310b68352e1ce9081bcfa5bb05a2f5bc1c9c5c", "build": {"install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 16.65824410005007}, "progress": true}, {"number": 2, "fixer_id": "relax-pins", "patch_fingerprint": "46aeaf64601125d2d59f59e50c3f8a387d7b3b1383aa626685053ea1f35275aa", "build": {"install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 63.382241699961014}, "progress": true}], "tried": [{"fixer_id": "swap-binary-wheel", "failure_fingerprint": "699e1f91f699ab443f47fd0243786f4d57a30326658e41db4a540fc642d6c310"}, {"fixer_id": "relax-pins", "failure_fingerprint": "86ef54e5dee5f2b5a4e83e393cd4c385089d43d52092957ac60d4f6a3b599ae2"}, {"fixer_id": "swap-binary-wheel", "failure_fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"}, {"fixer_id": "relax-pins", "failure_fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"}], "recipe": {"pip_preinstall": [], "pip_flags": [], "base_image": "python:3.12-slim"}, "final_failure": {"primary_cause": "native-build-failure", "evidence": "ERROR: Failed building wheel for Twisted", "fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"}, "duration_s": 81.19480250001652}}
+{"type": "ritual.finished", "result": {"outcome": "failed", "reason": "no fixer left (tried: swap-binary-wheel, relax-pins)", "smoke_kind": null, "attempts": [{"number": 1, "fixer_id": "swap-binary-wheel", "patch_fingerprint": "6f801316945519ac8ec32f491c310b68352e1ce9081bcfa5bb05a2f5bc1c9c5c", "build": {"install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 17.027217700029723}, "progress": true}, {"number": 2, "fixer_id": "relax-pins", "patch_fingerprint": "46aeaf64601125d2d59f59e50c3f8a387d7b3b1383aa626685053ea1f35275aa", "build": {"install_exit": 1, "compile_exit": 0, "timed_out": false, "duration_s": 64.99432520009577}, "progress": true}], "tried": [{"fixer_id": "swap-binary-wheel", "failure_fingerprint": "699e1f91f699ab443f47fd0243786f4d57a30326658e41db4a540fc642d6c310"}, {"fixer_id": "relax-pins", "failure_fingerprint": "86ef54e5dee5f2b5a4e83e393cd4c385089d43d52092957ac60d4f6a3b599ae2"}, {"fixer_id": "swap-binary-wheel", "failure_fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"}, {"fixer_id": "relax-pins", "failure_fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"}], "recipe": {"pip_preinstall": [], "pip_flags": [], "base_image": "python:3.12-slim"}, "final_failure": {"primary_cause": "native-build-failure", "evidence": "ERROR: Failed building wheel for Twisted", "fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"}, "duration_s": 82.83773550007027}}

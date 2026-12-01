@@ -7,6 +7,7 @@ import openDataRaw from "../__fixtures__/open-data-catalog.events.jsonl?raw";
 import pyechartsRaw from "../__fixtures__/pyecharts-app.events.jsonl?raw";
 import { DataError, parseEventsJsonl, type TombData } from "../data";
 import type { TombSummary } from "../types";
+import { SCORE_NOTE } from "../components/AutopsySection";
 import { TombPage } from "./TombPage";
 
 const tombs = indexFixture as unknown as TombSummary[];
@@ -78,11 +79,11 @@ describe("Autopsy section", () => {
     expect(s.getByRole("link", { name: sha })).toHaveAttribute("href", `https://github.com/disqus/gargoyle/tree/${sha}`);
   });
 
-  it("handles a missing autopsy.json: no score, no signals, no 'estimate'", async () => {
+  it("handles a missing autopsy.json: no score, no signals, no estimate caption", async () => {
     renderTomb("gargoyle", { autopsy: null });
     const section = (await screen.findByRole("heading", { name: /autopsy/i })).closest("section")!;
     expect(within(section).getByText(/No autopsy report was recorded/)).toBeInTheDocument();
-    expect(within(section).queryByText(/an estimate/)).toBeNull();
+    expect(within(section).queryByText(/estimated before the Ritual/)).toBeNull();
     expect(within(section).queryByRole("heading", { name: "Signals" })).toBeNull();
   });
 
@@ -98,7 +99,8 @@ describe("Autopsy section", () => {
     const section = (await screen.findByRole("heading", { name: /autopsy/i })).closest("section")!;
     const s = within(section);
     expect(s.getByText("80")).toBeInTheDocument();
-    expect(s.getByText("an estimate")).toBeInTheDocument();
+    expect(s.getByText("estimated before the Ritual")).toBeInTheDocument();
+    expect(s.getByText(SCORE_NOTE)).toBeInTheDocument();
     expect(s.getByText(/base=80 \(GOOD\)/)).toBeInTheDocument();
     expect(s.getByRole("heading", { name: "Signals" })).toBeInTheDocument();
     expect(s.getAllByText("SyntaxError: boom").length).toBeGreaterThan(0);
@@ -107,7 +109,7 @@ describe("Autopsy section", () => {
   it("accepts an autopsy wrapped as {report: ...}", async () => {
     renderTomb("gargoyle", { autopsy: { report: { score: 55, signals: [] } } });
     expect(await screen.findByText("55")).toBeInTheDocument();
-    expect(screen.getByText("an estimate")).toBeInTheDocument();
+    expect(screen.getByText("estimated before the Ritual")).toBeInTheDocument();
   });
 });
 

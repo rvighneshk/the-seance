@@ -25,29 +25,32 @@ fail at boot; that is reported honestly as **partial**, not hidden.
 
 ### R3: The loop
 1. EACH attempt SHALL: select a fixer for the current failure, apply its patch, rebuild with the accumulated recipe, classify the new output, and compare it with the previous failure.
-2. The loop SHALL stop with an outcome when: the app boots (`succeeded`), install and compile pass but boot fails (`partial`), or the budget is exhausted or no fixer can proceed (`failed`).
+2. The loop SHALL stop with an outcome when: the app boots (`succeeded`); install and compile pass but the smoke test still fails when no fixer can make progress or the budget runs out (`partial`, see R7.4); or the budget is exhausted or no fixer can proceed before install and compile pass (`failed`).
 3. The loop SHALL never exceed `max_attempts` or `total_budget_s`, and SHALL honor a cancellation request between steps.
 
 ### R4: Selection and escalation
 1. The loop SHALL ask the fixer registry for the next fixer using the classification's `fixer_hints`.
 2. IF a fixer returns no patch, or the patch is a no-op, THEN the loop SHALL record it as tried and select again WITHOUT consuming an attempt.
-3. IF no deterministic fixer remains AND the LLM is enabled AND budget remains THEN the loop SHALL try the LLM fixer; OTHERWISE it SHALL stop as `failed` with the list of fixers tried.
+3. IF no deterministic fixer remains AND the LLM is enabled AND budget remains THEN the loop SHALL try the LLM fixer; OTHERWISE it SHALL stop (as `failed`, or `partial` at the smoke-test stage) with the list of fixers tried.
 
 ### R5: Progress and loop protection
 1. After each rebuild the loop SHALL compute a failure fingerprint from the primary cause and the first evidence line, normalized (numbers, hex strings, and temporary paths replaced by placeholders).
-2. IF the fingerprint is unchanged after a patch THEN the patch SHALL be recorded as ineffective, SHALL be reverted, and the same (fixer, fingerprint) pair SHALL NOT be tried again.
+2. IF the fingerprint is unchanged after a patch THEN the patch SHALL be recorded as ineffective and SHALL be reverted. A deterministic (fixer, fingerprint) pair SHALL NOT be tried again; `llm-patch` follows R5.5.
 3. IF the fingerprint changed THEN the loop SHALL record "progress" even when the cause label is the same, because a new failure means the previous one was fixed.
 4. The loop SHALL terminate for any sequence of fixers and failures (no infinite loops).
+5. *(Amended 2026-12-01.)* The LLM fixer MAY be offered the same failure fingerprint up to 3 times (attempts and no-ops together), because unlike a deterministic fixer it can propose something different. Each repeat SHALL tell the model which earlier patches for that failure were undone. *Why:* on pyecharts-app the LLM's first idea for a failure was wrong and the single try ended the Ritual.
+6. *(Amended 2026-12-01.)* The same patch (by patch fingerprint) SHALL NOT be applied twice for the same failure; a repeat is a `patch.noop` with reason `no-change`.
 
 ### R6: Stage progression
 1. The loop SHALL treat install, compile, and boot as ordered stages. A failure in an earlier stage SHALL be fixed before a later stage is considered (consistent with Autopsy R5.7).
 2. WHEN install and compile both succeed THEN the loop SHALL run the boot check.
+3. *(Amended 2026-12-01.)* A patch that moves the build back to an earlier stage (for example compile failing becomes install failing) SHALL be reverted as ineffective even though the fingerprint changed. At the smoke-test stage a patch SHALL be kept only if install and compile still pass and the smoke failure changed or the smoke test passes.
 
 ### R7: Boot check
 1. The boot check SHALL start the app inside the sandbox using the tomb's `smoke_test.command` (required for curated tombs) or, for other repos, a best-effort detected command (`manage.py runserver`, `python app.py`, `flask run`).
 2. The app SHALL listen on a sandbox port mapped to an ephemeral host port; the boot check SHALL poll the smoke URL until it answers or `boot_timeout_s` elapses.
 3. Success SHALL require the expected HTTP status (default 200).
-4. IF the boot fails THEN the output SHALL be classified (boot-stage failures are `unknown` in v1) and the Ritual outcome SHALL be `partial` unless a fixer makes progress.
+4. IF the boot fails THEN the output SHALL be classified (boot-stage failures are `unknown` in v1) and the Ritual outcome SHALL be `partial` unless a fixer makes progress. The failed smoke test SHALL become the current failure (cause `unknown`, no hints, the boot log tail as its log) and the loop SHALL continue; in v1 only `llm-patch` can take it. A boot that did not run (no smoke test configured) is not offered to fixers. *(Clarified 2026-12-01: the loop had stopped at the first failed boot, so no fixer was ever offered it, as seen on gargoyle's `get_cache` ImportError.)*
 5. A booted app SHALL remain available for a live preview for a limited time (default 10 minutes), then be stopped and cleaned up.
 6. A tomb's `smoke_test` SHALL have a `kind`: `http` (default; the app is started as a service and must answer on its smoke URL) or `exec` (for libraries and command-line tools: a one-shot command run in the sandbox with the shared virtualenv, which must exit 0 and may require a substring in its output). The result and every report SHALL name the kind, so "resurrected" is never overstated: an `exec` success means the project installs, compiles and passes its import smoke test, not that an app serves pages.
 
@@ -70,3 +73,4 @@ fail at boot; that is reported honestly as **partial**, not hidden.
 1. Repository code SHALL run only inside the sandbox (builds, tests, boot); fixers on the host only edit text files in the workspace.
 2. Containers, services, temporary workspaces, and ports SHALL be released on success, failure, timeout, and cancellation.
 3. The hosted site SHALL cap concurrent Rituals (default 2) and queue the rest.
+4. *(Amended 2026-12-01.)* IF a rebuild ends without exit codes and did not time out (the container died) THEN the loop SHALL revert that attempt's patch and stop with a reason starting with "sandbox error", and the exporter SHALL NOT publish that run. *Why:* during one recording session Docker stopped mid-build in 6 of 10 runs, and the loop kept the patches as "progress", so django-userena was recorded as dead.

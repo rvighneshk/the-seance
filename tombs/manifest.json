@@ -4,10 +4,9 @@
   "description": "Curated tombs for The Seance. SHAs are the commits seen during vetting; they pin each result for reproducibility.",
   "success_definition": "A tomb counts as resurrected when it boots in the sandbox and answers an HTTP request on its smoke URL with the expected status. Full feature parity is not required.",
   "todo_before_public_use": [
-    "Confirm each repo's license (license_spdx is null: a license file exists but the SPDX id was not checked) and credit the original authors.",
-    "Fill in smoke_test.command and url_path for each tomb once it boots.",
-    "Set status to verified only after the Ritual boots the tomb 10 of 10 consecutive runs.",
-    "autopsy_run entries record only the primary cause reported by the builder; re-run scripts/run_autopsy.py to capture signals, score and full report before citing them."
+    "Set status to verified only after the Ritual reaches the same outcome 10 of 10 consecutive runs.",
+    "pyecharts-app: smoke_test.command was taken from a CLI run and is not confirmed (command_confirmed: false); the app still exits before answering.",
+    "channels-example and open-data-catalog have no smoke command; a run whose build passes ends partial with 'boot not configured'."
   ],
   "tombs": [
     {
@@ -20,7 +19,7 @@
       "status": "autopsy-verified",
       "last_commit": "2014-01-13T06:18:45-08:00",
       "license_file_present": true,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "frameworks": [
         "django"
       ],
@@ -54,17 +53,34 @@
         "source": "reported by the builder after running backend/scripts/run_autopsy.py; full report not recorded here"
       },
       "ritual_run": {
-        "date": "2026-11-28",
+        "date": "2026-12-01",
+        "mode": "deterministic",
         "outcome": "failed",
-        "attempts": 2,
-        "fixers_applied": [
+        "attempts": 3,
+        "fixers_kept": [
           "replace-vcs-dep",
-          "relax-pins"
+          "relax-pins",
+          "rename-package"
         ],
-        "duration_s": 35.9,
-        "final": "package-not-found: Could not find a version that satisfies the requirement PIL (from versions: none)",
-        "next_step": "rename PIL to Pillow (needs a rename-package fixer)",
-        "source": "events.jsonl last lines reported by the builder; full outputs not recorded here"
+        "duration_s": 47.5,
+        "reason": "no fixer left (tried: replace-vcs-dep, relax-pins, rename-package)",
+        "source": "out/open-data-catalog/result.json (one run at a time; exported to frontend/public/demo-data)"
+      },
+      "llm_only_run": {
+        "date": "2026-12-01",
+        "mode": "llm-only",
+        "outcome": "failed",
+        "attempts": 6,
+        "fixers_kept": [
+          "llm-patch",
+          "llm-patch",
+          "llm-patch",
+          "llm-patch",
+          "llm-patch"
+        ],
+        "duration_s": 136.8,
+        "reason": "max attempts reached",
+        "source": "out-llm/open-data-catalog/result.json (one run at a time; exported to frontend/public/demo-data)"
       }
     },
     {
@@ -77,7 +93,7 @@
       "status": "installs-and-compiles",
       "last_commit": "2017-12-27T12:07:19+08:00",
       "license_file_present": true,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "frameworks": [
         "flask"
       ],
@@ -101,9 +117,12 @@
         "bump-dependency"
       ],
       "smoke_test": {
-        "command": null,
+        "kind": "http",
+        "command": "python manage.py runserver --host 0.0.0.0 --port 5000",
+        "container_port": 5000,
         "url_path": "/",
-        "expect_http_status": 200
+        "expect_http_status": 200,
+        "command_confirmed": false
       },
       "notes": "Build of an old dependency fails with ModuleNotFoundError: No module named 'jupyterpip' (setup.py imports a package it never declares). Shows charts, so good visual payoff. pyecharts API changed a lot since 2017: expect app-code breakage after install is fixed.",
       "autopsy_run": {
@@ -113,16 +132,33 @@
         "source": "reported by the builder after running backend/scripts/run_autopsy.py; full report not recorded here"
       },
       "ritual_run": {
-        "date": "2026-11-28",
+        "date": "2026-12-01",
+        "mode": "deterministic",
         "outcome": "partial",
         "attempts": 1,
-        "fixers_applied": [
+        "fixers_kept": [
           "preinstall-build-dep"
         ],
-        "duration_s": 29.7,
-        "final": "install and compile pass; boot not configured (smoke_test.command is null)",
-        "next_step": "find a boot command; expect old Flask 0.12 API problems at import",
-        "source": "events.jsonl last lines reported by the builder; full outputs not recorded here"
+        "duration_s": 26.2,
+        "reason": "install and compile passed; http boot failed: the app process exited before answering; last log lines:   File \"/venv/lib/python3.12/site-packages/flask/__init__.py\", line 19, in <module> |     from jinja2 import Markup, escape | ImportError: cannot import name 'Markup' from 'jinja2' (/venv/lib/pytho",
+        "source": "out/pyecharts-app/result.json (one run at a time; exported to frontend/public/demo-data)"
+      },
+      "llm_only_run": {
+        "date": "2026-12-01",
+        "mode": "llm-only",
+        "outcome": "partial",
+        "attempts": 4,
+        "fixers_kept": [
+          "llm-patch",
+          "llm-patch",
+          "llm-patch"
+        ],
+        "duration_s": 82.0,
+        "reason": "install and compile passed; http boot failed: the app process exited before answering; last log lines:   File \"/work/app/charts/bar.py\", line 3, in <module> |     from pyecharts import Bar, Page, Style | ImportError: cannot import name 'Bar' from 'pyecharts' (/venv/lib/python3.12/site-packages/pyech",
+        "source": "out-llm/pyecharts-app/result.json (one run at a time; exported to frontend/public/demo-data)"
+      },
+      "ritual": {
+        "boot_timeout_s": 180
       }
     },
     {
@@ -135,7 +171,7 @@
       "status": "resurrected-library-smoke",
       "last_commit": "2016-08-24T14:09:20+02:00",
       "license_file_present": true,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "frameworks": [
         "django"
       ],
@@ -173,25 +209,36 @@
         "source": "reported by the builder after running backend/scripts/run_autopsy.py; full report not recorded here"
       },
       "ritual_run": {
-        "date": "2026-11-28",
+        "date": "2026-12-01",
+        "mode": "deterministic",
         "outcome": "succeeded",
         "attempts": 2,
-        "fixers_applied": [
+        "fixers_kept": [
           "relax-pins",
           "py2to3"
         ],
-        "duration_s": 451.9,
-        "final": "succeeded via an exec (library import) smoke test, not an app boot",
-        "next_step": "keep as the verified library example; builds took 204 s and 228 s, so keep the raised timeouts",
-        "source": "events.jsonl last lines reported by the builder; full outputs not recorded here",
-        "kind": "exec"
+        "duration_s": 104.2,
+        "reason": "library smoke test (exec) passed",
+        "source": "out/django-userena/result.json (one run at a time; exported to frontend/public/demo-data)"
       },
       "ritual": {
         "build_timeout_s": 480,
         "total_budget_s": 1500,
         "boot_timeout_s": 180
       },
-      "smoke_note": "Command copied from the suggested prompt, not from the run output; confirm it matches what you ran."
+      "smoke_note": "Command copied from the suggested prompt, not from the run output; confirm it matches what you ran.",
+      "llm_only_run": {
+        "date": "2026-12-01",
+        "mode": "llm-only",
+        "outcome": "succeeded",
+        "attempts": 1,
+        "fixers_kept": [
+          "llm-patch"
+        ],
+        "duration_s": 61.3,
+        "reason": "library smoke test (exec) passed",
+        "source": "out-llm/django-userena/result.json (one run at a time; exported to frontend/public/demo-data)"
+      }
     },
     {
       "id": "channels-example",
@@ -203,7 +250,7 @@
       "status": "autopsy-verified",
       "last_commit": "2016-05-24T12:04:57-07:00",
       "license_file_present": true,
-      "license_spdx": null,
+      "license_spdx": "MIT",
       "frameworks": [
         "django"
       ],
@@ -236,17 +283,32 @@
         "source": "reported by the builder after running backend/scripts/run_autopsy.py; full report not recorded here"
       },
       "ritual_run": {
-        "date": "2026-11-28",
+        "date": "2026-12-01",
+        "mode": "deterministic",
         "outcome": "failed",
         "attempts": 2,
-        "fixers_applied": [
+        "fixers_kept": [
           "swap-binary-wheel",
           "relax-pins"
         ],
-        "duration_s": 100.1,
-        "final": "native-build-failure: Failed building wheel for Twisted",
-        "next_step": "let relax-pins also act on native-build-failure (Twisted pin)",
-        "source": "events.jsonl last lines reported by the builder; full outputs not recorded here"
+        "duration_s": 82.8,
+        "reason": "no fixer left (tried: swap-binary-wheel, relax-pins)",
+        "source": "out/channels-example/result.json (one run at a time; exported to frontend/public/demo-data)"
+      },
+      "llm_only_run": {
+        "date": "2026-12-01",
+        "mode": "llm-only",
+        "outcome": "partial",
+        "attempts": 4,
+        "fixers_kept": [
+          "llm-patch",
+          "llm-patch",
+          "llm-patch",
+          "llm-patch"
+        ],
+        "duration_s": 79.2,
+        "reason": "install and compile passed; boot failed: boot not configured for this tomb (smoke_test.command is null)",
+        "source": "out-llm/channels-example/result.json (one run at a time; exported to frontend/public/demo-data)"
       }
     },
     {
@@ -259,7 +321,7 @@
       "status": "installs-and-compiles",
       "last_commit": "2016-02-23T13:56:10-08:00",
       "license_file_present": true,
-      "license_spdx": null,
+      "license_spdx": "Apache-2.0",
       "frameworks": [
         "django"
       ],
@@ -294,24 +356,39 @@
         "source": "reported by the builder after running backend/scripts/run_autopsy.py; full report not recorded here"
       },
       "ritual_run": {
-        "date": "2026-11-28",
+        "date": "2026-12-01",
+        "mode": "deterministic",
         "outcome": "partial",
         "attempts": 1,
-        "fixers_applied": [
+        "fixers_kept": [
           "py2to3"
         ],
-        "duration_s": 73.8,
-        "final": "exec smoke failed: ImportError: cannot import name 'get_cache' from 'django.core.cache' (Django 4.2 removed it)",
-        "next_step": "code-level migration (get_cache -> caches); first real target for the optional LLM fixer",
-        "source": "events.jsonl last lines reported by the builder; full outputs not recorded here",
-        "kind": "exec"
+        "duration_s": 26.5,
+        "reason": "install and compile passed; exec smoke failed: exit code 1; last log lines:   File \"/work/gargoyle/manager.py\", line 2, in <module> |     from django.core.cache import get_cache | ImportError: cannot import name 'get_cache' from 'django.core.cache' (/venv/lib/python3.12/site-packages/django/core/cac",
+        "source": "out/gargoyle/result.json (one run at a time; exported to frontend/public/demo-data)"
       },
       "ritual": {
         "build_timeout_s": 480,
         "total_budget_s": 1500,
         "boot_timeout_s": 180
       },
-      "smoke_note": "Command taken from the boot.started event of the real run. Expected to fail today (get_cache removed in Django 4.2); that failure is the demo's honest partial result."
+      "smoke_note": "Command taken from the boot.started event of the real run. Expected to fail today (get_cache removed in Django 4.2); that failure is the demo's honest partial result.",
+      "llm_only_run": {
+        "date": "2026-12-01",
+        "mode": "llm-only",
+        "outcome": "partial",
+        "attempts": 6,
+        "fixers_kept": [
+          "llm-patch",
+          "llm-patch",
+          "llm-patch",
+          "llm-patch",
+          "llm-patch"
+        ],
+        "duration_s": 145.7,
+        "reason": "install and compile passed; exec smoke failed: exit code 1; last log lines:   File \"/venv/lib/python3.12/site-packages/django/db/models/base.py\", line 134, in __new__ |     raise RuntimeError( | RuntimeError: Model class gargoyle.models.Switch doesn't declare an explicit app_label and isn't in an ap",
+        "source": "out-llm/gargoyle/result.json (one run at a time; exported to frontend/public/demo-data)"
+      }
     },
     {
       "id": "flask-realworld-example-app",
@@ -433,5 +510,6 @@
       "notes": "Friends/invitations app with manage.py; Python 2 print statements."
     }
   ],
-  "updated": "2026-11-29"
+  "updated": "2026-11-29",
+  "license_note": "license_spdx was read from GitHub by the Autopsy clone step (clone.done event). All five demo tombs are permissively licensed (MIT, Apache-2.0); the original authors are credited on each tomb page and in the README."
 }

@@ -71,3 +71,38 @@ describe("groupAttempts edge cases", () => {
     expect(t.attempts.map((a) => a.number)).toEqual([1, 2]);
   });
 });
+
+describe("groupAttempts with smoke-stage attempts (loop R7.4)", () => {
+  const ev = (o: object) => JSON.stringify(o);
+  const fp = (c: string) => c.repeat(64);
+  const lines = [
+    ev({ type: "fixer.selected", fixer_id: "py2to3", failure_fingerprint: fp("a") }),
+    ev({ type: "attempt.started", attempt: 1, fixer_id: "py2to3" }),
+    ev({ type: "build.result", attempt: 1, install_exit: 0, compile_exit: 0, timed_out: false, duration_s: 1, primary_cause: null, failure_fingerprint: null }),
+    ev({ type: "boot.started", kind: "exec", command: "python -c 'import gargoyle'", url_path: "", boot_timeout_s: 60 }),
+    ev({ type: "boot.result", kind: "exec", ok: false, http_status: null, timed_out: false, duration_s: 1, log_tail: ["ImportError: get_cache"] }),
+    ev({ type: "progress.changed", attempt: 1, progress: true, previous_fingerprint: fp("a"), failure_fingerprint: fp("b"), reverted: false }),
+    ev({ type: "fixer.selected", fixer_id: "llm-patch", failure_fingerprint: fp("b") }),
+    ev({ type: "attempt.started", attempt: 2, fixer_id: "llm-patch" }),
+    ev({ type: "build.result", attempt: 2, install_exit: 0, compile_exit: 0, timed_out: false, duration_s: 1, primary_cause: null, failure_fingerprint: null }),
+    ev({ type: "boot.started", kind: "exec", command: "python -c 'import gargoyle'", url_path: "", boot_timeout_s: 60 }),
+    ev({ type: "boot.result", kind: "exec", ok: false, http_status: null, timed_out: false, duration_s: 1, log_tail: ["ImportError: get_cache"] }),
+    ev({ type: "progress.changed", attempt: 2, progress: false, previous_fingerprint: fp("b"), failure_fingerprint: fp("b"), reverted: true }),
+    ev({ type: "attempt.started", attempt: 3, fixer_id: "llm-patch" }),
+    ev({ type: "build.result", attempt: 3, install_exit: 1, compile_exit: 0, timed_out: false, duration_s: 1, primary_cause: "package-not-found", failure_fingerprint: fp("c") }),
+    ev({ type: "progress.changed", attempt: 3, progress: false, previous_fingerprint: fp("b"), failure_fingerprint: fp("c"), reverted: true }),
+  ];
+  const t = timeline(lines.join("\n"));
+
+  it("attaches each smoke test to the attempt whose build preceded it", () => {
+    expect(t.attempts.map((a) => a.smoke)).toEqual([{ kind: "exec", ok: false }, { kind: "exec", ok: false }, null]);
+  });
+
+  it("marks a reverted patch with a new failure as a regression", () => {
+    expect(t.attempts.map((a) => a.regressed)).toEqual([false, false, true]);
+  });
+
+  it("keeps the last boot as the boot block", () => {
+    expect(t.boot).toMatchObject({ kind: "exec", ok: false, logTail: ["ImportError: get_cache"] });
+  });
+});

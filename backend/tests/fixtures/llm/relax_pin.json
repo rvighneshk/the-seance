@@ -1,0 +1,16 @@
+{
+  "note": "Recorded before/after for the llm-patch fixer. The reply is what a model returned for this failure; the test replays it with a fake client.",
+  "log": "Collecting Django==1.4\n  ERROR: Could not find a version that satisfies the requirement Django==1.4 (from versions: 1.11.29, 2.2.28, 3.2.25, 4.2.16)\nERROR: No matching distribution found for Django==1.4\n",
+  "before": {
+    "requirements.txt": "Django==1.4\nsix==1.10.0\n"
+  },
+  "reply": {
+    "description": "Relax the Django pin to a release that still exists on PyPI.",
+    "edits": [
+      {"kind": "replace_text", "path": "requirements.txt", "old": "Django==1.4", "new": "Django==1.11.29", "count": 1}
+    ]
+  },
+  "after": {
+    "requirements.txt": "Django==1.11.29\nsix==1.10.0\n"
+  }
+}

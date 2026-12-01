@@ -1,0 +1,50 @@
+{
+  "repo_url": "https://github.com/pyecharts/pyecharts-app",
+  "sha": "316b370622c316e49a556aab71409d79e26c0a86",
+  "last_commit": "2017-12-27T04:07:19Z",
+  "days_dead": 3258,
+  "license_file": true,
+  "license_spdx": "MIT",
+  "manifests": [
+    "requirements.txt"
+  ],
+  "install_manifest": "requirements.txt",
+  "frameworks": [
+    "flask"
+  ],
+  "entrypoints": [
+    "manage.py",
+    "Procfile"
+  ],
+  "runnable": true,
+  "py2_markers": {
+    "print_statement": 0,
+    "except_comma": 0,
+    "raise_comma": 0,
+    "octal_literal": 0,
+    "py2_imports": 0,
+    "py_files": 33
+  },
+  "install_exit": 1,
+  "compile_exit": 0,
+  "syntax_errors": 0,
+  "primary_cause": "undeclared-build-dependency",
+  "signals": [
+    {
+      "cause": "undeclared-build-dependency",
+      "evidence": [
+        "ModuleNotFoundError: No module named 'jupyterpip'",
+        "ModuleNotFoundError: No module named 'pip'"
+      ]
+    }
+  ],
+  "grade": "OK",
+  "fixer_hints": [
+    "preinstall-build-dep",
+    "bump-dependency"
+  ],
+  "alive": false,
+  "score": 70,
+  "score_explanation": "base=60 (OK) +10 (runnable)",
+  "log_tail": "##STAGE install\nCollecting Flask==0.12.2 (from -r requirements.txt (line 1))\n  Downloading Flask-0.12.2-py2.py3-none-any.whl.metadata (1.9 kB)\nCollecting Flask-Bootstrap==3.3.7.1 (from -r requirements.txt (line 2))\n  Downloading Flask-Bootstrap-3.3.7.1.tar.gz (456 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting pyecharts==0.2.7 (from -r requirements.txt (line 3))\n  Downloading pyecharts-0.2.7.tar.gz (7.2 MB)\n     \u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc\u00d4\u00f6\u00fc 7.2/7.2 MB 1.4 MB/s eta 0:00:00\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'error'\n  error: subprocess-exited-with-error\n  \n  \u251c\u00f9 Getting requirements to build wheel did not run successfully.\n  \u00d4\u00f6\u00e9 exit code: 1\n  \u00d4\u00f2\u2591\u00d4\u00f6\u00c7> [27 lines of output]\n      Traceback (most recent call last):\n        File \"<string>\", line 8, in <module>\n      ModuleNotFoundError: No module named 'jupyterpip'\n      \n      During handling of the above exception, another exception occurred:\n      \n      Traceback (most recent call last):\n        File \"<workspace>\", line 389, in <module>\n          main()\n        File \"<workspace>\", line 373, in main\n          json_out[\"return_val\"] = hook(**hook_input[\"kwargs\"])\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"<workspace>\", line 143, in get_requires_for_build_wheel\n          return hook(config_settings)\n                 ^^^^^^^^^^^^^^^^^^^^^\n        File \"<workspace>\", line 333, in get_requires_for_build_wheel\n          return self._get_build_requires(config_settings, requirements=[])\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"<workspace>\", line 301, in _get_build_requires\n          self.run_setup()\n        File \"<workspace>\", line 520, in run_setup\n          super().run_setup(setup_script=setup_script)\n        File \"<workspace>\", line 317, in run_setup\n          exec(code, locals())  # noqa: S102 # exec is intentional here\n          ^^^^^^^^^^^^^^^^^^^^\n        File \"<string>\", line 10, in <module>\n      ModuleNotFoundError: No module named 'pip'\n      [end of output]\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\nerror: subprocess-exited-with-error\n\n\u251c\u00f9 Getting requirements to build wheel did not run successfully.\n\u00d4\u00f6\u00e9 exit code: 1\n\u00d4\u00f2\u2591\u00d4\u00f6\u00c7> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n##EXIT_INSTALL 1\n##STAGE compile\n##EXIT_COMPILE 0\n"
+}

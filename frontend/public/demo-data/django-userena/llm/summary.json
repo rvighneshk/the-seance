@@ -1,0 +1,25 @@
+{
+  "id": "django-userena",
+  "name": "django-userena",
+  "repo": "bread-and-pepper/django-userena",
+  "url": "https://github.com/bread-and-pepper/django-userena",
+  "sha": "7dfb3d5d148127e32f217a62096d507266a3a83c",
+  "last_commit": "2016-08-24T14:09:20+02:00",
+  "outcome": "succeeded",
+  "kind": "exec",
+  "label": "Resurrected (library: install, compile, import smoke test)",
+  "reason": "library smoke test (exec) passed",
+  "attempts": 1,
+  "fixers": [
+    "llm-patch"
+  ],
+  "duration_s": 61.318683499936014,
+  "cause_of_death": "packaging-breakage",
+  "score": 55,
+  "final_failure": null,
+  "has_autopsy": true,
+  "mode": "llm-only",
+  "files_changed": 2,
+  "llm_calls": 2,
+  "llm_calls_ok": 1
+}

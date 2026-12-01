@@ -1,6 +1,7 @@
 {
   "outcome": "failed",
   "reason": "no fixer left (tried: replace-vcs-dep, relax-pins, rename-package)",
+  "smoke_kind": null,
   "attempts": [
     {
       "number": 1,
@@ -10,7 +11,7 @@
         "install_exit": 1,
         "compile_exit": 0,
         "timed_out": false,
-        "duration_s": 14.483695800008718
+        "duration_s": 12.75057489995379
       },
       "progress": true
     },
@@ -22,7 +23,7 @@
         "install_exit": 1,
         "compile_exit": 0,
         "timed_out": false,
-        "duration_s": 12.588959100015927
+        "duration_s": 13.571638299967162
       },
       "progress": true
     },
@@ -34,7 +35,7 @@
         "install_exit": 1,
         "compile_exit": 0,
         "timed_out": false,
-        "duration_s": 22.684331199969165
+        "duration_s": 20.6656669001095
       },
       "progress": true
     }
@@ -67,5 +68,6 @@
     "evidence": null,
     "fingerprint": "1229caafdd5dc07dcb4bf8aa7c01027611a98213b322265aa6c65bce8bb960be"
   },
-  "duration_s": 50.553442000004
+  "duration_s": 47.490991099970415,
+  "mode": "deterministic"
 }

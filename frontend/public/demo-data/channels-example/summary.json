@@ -14,13 +14,18 @@
     "swap-binary-wheel",
     "relax-pins"
   ],
-  "duration_s": 81.19480250001652,
+  "duration_s": 82.83773550007027,
   "cause_of_death": "native-build-failure",
-  "score": null,
+  "score": 30,
   "final_failure": {
     "primary_cause": "native-build-failure",
     "evidence": "ERROR: Failed building wheel for Twisted",
     "fingerprint": "cb4db603f5836da7f170899f3b20e424fadfbd9f196c3db6fdcfb0e95ba74262"
   },
-  "has_autopsy": false
+  "has_autopsy": true,
+  "mode": "deterministic",
+  "files_changed": 1,
+  "llm_calls": 0,
+  "llm_calls_ok": 0,
+  "has_llm": true
 }

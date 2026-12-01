@@ -1,12 +1,14 @@
 """Tests for sandbox service support (Ritual task 6 and 6.1)."""
 from __future__ import annotations
 
+import io
 import os
 import subprocess
 import sys
 import time
 import urllib.request
 from pathlib import Path
+from typing import ClassVar
 from unittest.mock import patch
 
 import pytest
@@ -110,23 +112,58 @@ def test_user_flag_on_posix_only() -> None:
     assert pair(posix, "--user") == "1000:1000"
 
 
+class FakePopen:
+    """Stands in for the attached ``docker run`` client. ``exit_code=None`` means still running."""
+
+    instances: ClassVar[list[FakePopen]] = []
+
+    def __init__(self, argv: list[str], output: bytes = b"", exit_code: int | None = None) -> None:
+        self.args = argv
+        self.stdout = io.BytesIO(output)
+        self.returncode = exit_code
+        FakePopen.instances.append(self)
+
+    def poll(self) -> int | None:
+        return self.returncode
+
+    def wait(self, timeout: float | None = None) -> int:
+        if self.returncode is None:
+            self.returncode = 0
+        return self.returncode
+
+    def kill(self) -> None:
+        self.returncode = -9
+
+
+def popen(output: bytes = b"", exit_code: int | None = None):  # type: ignore[no-untyped-def]
+    FakePopen.instances = []
+    return patch(
+        "app.sandbox.runner.subprocess.Popen",
+        side_effect=lambda argv, **kw: FakePopen(argv, output, exit_code),
+    )
+
+
+def port_ok(argv: list[str], **kw: object) -> subprocess.CompletedProcess[bytes]:
+    if argv[:2] == ["docker", "port"]:
+        return subprocess.CompletedProcess(argv, 0, b"127.0.0.1:40000\n", b"")
+    return subprocess.CompletedProcess(argv, 0, b"", b"")
+
+
+def test_service_cmd_detaches_only_when_asked() -> None:
+    assert cmd()[:3] == ["docker", "run", "-d"]
+    attached = cmd(detach=False)
+    assert "-d" not in attached and attached[:3] == ["docker", "run", "--rm"]
+
+
 def test_unique_names_from_runner() -> None:
-    names: list[str] = []
-
-    def fake_run(argv: list[str], **kw: object) -> subprocess.CompletedProcess[bytes]:
-        if argv[:2] == ["docker", "run"]:
-            names.append(pair(argv, "--name"))
-            return subprocess.CompletedProcess(argv, 0, b"id\n", b"")
-        if argv[:2] == ["docker", "port"]:
-            return subprocess.CompletedProcess(argv, 0, b"127.0.0.1:40000\n", b"")
-        return subprocess.CompletedProcess(argv, 0, b"", b"")
-
-    with patch("app.sandbox.runner.subprocess.run", side_effect=fake_run):
+    with popen(), patch("app.sandbox.runner.subprocess.run", side_effect=port_ok):
         runner = DockerRunner()
         runner.start_service(Path("."), "sleep 1", 80, LIMITS, 10)
         runner.start_service(Path("."), "sleep 1", 80, LIMITS, 10)
+    names = [pair(p.args, "--name") for p in FakePopen.instances]
     assert len(names) == 2 and names[0] != names[1]
     assert all(n.startswith("seance-svc-") for n in names)
+    assert all("-d" not in p.args and "--rm" in p.args and "--cap-drop" in p.args for p in FakePopen.instances)
 
 
 def test_start_service_uses_url_from_docker_port() -> None:
@@ -134,26 +171,57 @@ def test_start_service_uses_url_from_docker_port() -> None:
         if argv[:2] == ["docker", "port"]:
             assert argv[3] == "8000/tcp"
             return subprocess.CompletedProcess(argv, 0, b"127.0.0.1:41234\n", b"")
-        return subprocess.CompletedProcess(argv, 0, b"id\n", b"")
+        return subprocess.CompletedProcess(argv, 0, b"", b"")
 
-    with patch("app.sandbox.runner.subprocess.run", side_effect=fake_run):
+    with popen(), patch("app.sandbox.runner.subprocess.run", side_effect=fake_run):
         handle = DockerRunner().start_service(Path("."), "sleep 1", 8000, LIMITS, 10)
     assert handle.url == "http://127.0.0.1:41234"
 
 
-def test_failed_start_cleans_up_and_raises() -> None:
+def test_failed_start_cleans_up_and_raises_with_the_output() -> None:
     calls: list[list[str]] = []
 
     def fake_run(argv: list[str], **kw: object) -> subprocess.CompletedProcess[bytes]:
         calls.append(argv)
-        if argv[:2] == ["docker", "run"]:
-            return subprocess.CompletedProcess(argv, 125, b"", b"no such image")
-        return subprocess.CompletedProcess(argv, 0, b"", b"")
+        return subprocess.CompletedProcess(argv, 1, b"", b"")
 
-    with patch("app.sandbox.runner.subprocess.run", side_effect=fake_run):
-        with pytest.raises(ServiceError):
-            DockerRunner().start_service(Path("."), "sleep 1", 8000, LIMITS, 10)
+    with (
+        popen(b"docker: Error response from daemon: no such image\n", 125),
+        patch("app.sandbox.runner.subprocess.run", side_effect=fake_run),
+        pytest.raises(ServiceError) as err,
+    ):
+        DockerRunner().start_service(Path("."), "sleep 1", 8000, LIMITS, 10)
+    assert "no such image" in str(err.value)
     assert any(c[:3] == ["docker", "rm", "-f"] for c in calls)
+
+
+def test_crash_during_startup_keeps_the_app_output() -> None:
+    crash = b"Traceback (most recent call last):\nImportError: cannot import name 'get_cache'\n"
+    with (
+        popen(crash, 1),
+        patch("app.sandbox.runner.subprocess.run", side_effect=port_ok),
+        pytest.raises(ServiceError) as err,
+    ):
+        DockerRunner().start_service(Path("."), "python manage.py runserver", 8000, LIMITS, 10)
+    assert "ImportError: cannot import name 'get_cache'" in str(err.value)
+
+
+def test_logs_survive_the_container_exiting() -> None:
+    """With --rm the container is gone after it exits; the output must come from the stream."""
+    calls: list[list[str]] = []
+
+    def fake_run(argv: list[str], **kw: object) -> subprocess.CompletedProcess[bytes]:
+        calls.append(argv)
+        return port_ok(argv, **kw)
+
+    with popen(b"starting\nKeyError: 'SECRET'\n"), patch("app.sandbox.runner.subprocess.run", side_effect=fake_run):
+        handle = DockerRunner().start_service(Path("."), "run", 8000, LIMITS, 10)
+        assert handle.is_running()
+        FakePopen.instances[0].returncode = 1  # the app crashes
+        assert not handle.is_running()
+        assert handle.logs() == "starting\nKeyError: 'SECRET'\n"
+        handle.stop()
+    assert not any(c[:2] == ["docker", "logs"] for c in calls)
 
 
 def test_parse_docker_port_accepts_only_loopback() -> None:
@@ -291,3 +359,12 @@ def test_real_http_server_service(tmp_path: Path) -> None:
     )
     assert listing.stdout.decode().strip() == ""
     assert not handle.is_running()
+
+
+@pytest.mark.docker
+@pytest.mark.skipif(os.environ.get("RUN_DOCKER_TESTS") != "1", reason="set RUN_DOCKER_TESTS=1 to run")
+def test_real_crashing_service_keeps_its_output(tmp_path: Path) -> None:
+    command = "python -c \"print('seance-crash-marker'); raise SystemExit(3)\""
+    with pytest.raises(ServiceError) as err:
+        DockerRunner().start_service(tmp_path, command, 8000, LIMITS, 30)
+    assert "seance-crash-marker" in str(err.value)

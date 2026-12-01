@@ -514,3 +514,43 @@ def test_boot_not_configured_gives_null_smoke_kind(tmp_path: Path) -> None:
     assert result["boot"]["kind"] is None and result["boot"]["status"] == "not-configured"
     assert "boot failed: boot not configured" in result["reason"]
     assert summary_line(env)["smoke_kind"] is None
+
+
+LLM_ENV = {"LLM_ENABLED": "true", "GEMINI_API_KEY": "test-key-123", "GEMINI_MODEL": "some-model"}
+
+
+def test_llm_flag_without_consent_is_refused_before_anything_runs(tmp_path: Path) -> None:
+    env = Env(tmp_path)
+    env.deps.env = dict(LLM_ENV)
+    assert env.run("--llm") == 2
+    text = env.stdout.getvalue()
+    assert "--i-consent-to-send-code" in text and "test-key-123" not in text
+    assert env.autopsy_calls == 0
+
+
+def test_llm_is_refused_in_hosted_mode_even_with_consent(tmp_path: Path) -> None:
+    env = Env(tmp_path)
+    env.deps.env = {**LLM_ENV, "HOSTED_MODE": "true"}
+    assert env.run("--llm-only", "--i-consent-to-send-code") == 2
+    assert "hosted" in env.stdout.getvalue() and env.autopsy_calls == 0
+
+
+def test_default_run_records_deterministic_mode_and_llm_stays_off(tmp_path: Path) -> None:
+    env = Env(tmp_path)
+    env.deps.env = dict(LLM_ENV)  # even with a key present, no flag means no LLM
+    assert env.run() == 0
+    result = json.loads((env.tomb_out / "result.json").read_text(encoding="utf-8"))
+    assert result["mode"] == "deterministic"
+    events = [json.loads(x) for x in (env.tomb_out / "events.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert next(e for e in events if e["type"] == "ritual.started")["config"]["llm_enabled"] is False
+
+
+def test_llm_flag_with_consent_enables_the_llm_and_records_the_mode(tmp_path: Path) -> None:
+    env = Env(tmp_path)
+    env.deps.env = dict(LLM_ENV)
+    assert env.run("--llm", "--i-consent-to-send-code") == 0
+    result = json.loads((env.tomb_out / "result.json").read_text(encoding="utf-8"))
+    assert result["mode"] == "llm-fallback"
+    events = [json.loads(x) for x in (env.tomb_out / "events.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert next(e for e in events if e["type"] == "ritual.started")["config"]["llm_enabled"] is True
+    assert "test-key-123" not in env.stdout.getvalue()

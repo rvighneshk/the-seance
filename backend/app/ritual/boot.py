@@ -414,6 +414,11 @@ def make_boot(
             return BootOutcome(ok=False, detail=crashed.detail, kind=crashed.kind)
         if on_result is not None:
             on_result(result)
-        return BootOutcome(ok=result.ok, detail="" if result.ok else result.detail, kind=result.kind)
+        return BootOutcome(
+            ok=result.ok,
+            detail="" if result.ok else result.detail,
+            kind=result.kind,
+            log="" if result.ok else "\n".join(result.log_tail),
+        )
 
     return boot
