@@ -151,7 +151,3 @@ Approximate counts (from `frontend/public/demo-data/stats.json`; test functions 
 ## Credits
 
 Each tomb belongs to its original authors and is linked with its pinned SHA in `tombs/manifest.json` and on its tomb page. Fonts (Poppins, Inter, JetBrains Mono) are open-licensed (OFL) and loaded from Google Fonts. Icons are drawn inline in `frontend/src/components/icons.tsx`.
-
-## License
-
-No license file has been added yet. Add a `LICENSE` before making the repository public.
