@@ -59,7 +59,7 @@ Raw material for the Devpost "How I used Kiro" write-up, the blog post, and the 
 | Nov 28 | Ritual task 7.2: shared venv volume | 4.56 | n/a | 15m 53s | 943 passed, 14 skipped; real-Docker test passed |
 | Nov 28 | Ritual task 10a: run_ritual.py CLI | 7.45 | n/a | 14m 52s | 11 new tests |
 
-Total so far: **113.95 credits recorded** across thirty-four Kiro sessions (the unrecorded Autopsy tasks 8, 9, 10 are not included). **Monthly usage limit reached on Nov 28; the 4,000 hackathon credits have not arrived.** The hackathon credits arrived later the same day (see the Day 1 entry), so the "remaining" column stops there. Sessions after Nov 28 (UI tasks, the LLM fixer, the loop fixes) were not logged per task; the account total in Kiro's `/usage` is the authoritative figure for those.
+Total so far: **251.19 credits recorded** across thirty-four Kiro sessions (the unrecorded Autopsy tasks 8, 9, 10 are not included). **Monthly usage limit reached on Nov 28; the 4,000 hackathon credits have not arrived.** The hackathon credits arrived later the same day (see the Day 1 entry), so the "remaining" column stops there. Sessions after Nov 28 (UI tasks, the LLM fixer, the loop fixes) were not logged per task; the account total in Kiro's `/usage` is the authoritative figure for those.
 
 ---
 
