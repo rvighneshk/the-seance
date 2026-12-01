@@ -1,5 +1,6 @@
 {
   "name": "seance-frontend",
+  "homepage": "https://github.com/rvighneshk/the-seance",
   "private": true,
   "version": "0.1.0",
   "type": "module",
