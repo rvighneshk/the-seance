@@ -6,6 +6,10 @@ Old repositories rot: pinned packages get yanked, `setup.py` hooks stop working,
 
 Built solo for **Kiroween 2026**, category **Resurrection**.
 
+- **Live viewer (recorded runs, no setup):** <ADD THE GITHUB PAGES URL>
+- **Demo video (under 3 minutes):** <ADD THE YOUTUBE URL>
+- **How Kiro was used:** [docs/kiro-journal.md](docs/kiro-journal.md) and the `.kiro/` folder (specs, steering, hook)
+
 > **Status:** hackathon project. The backend (Autopsy, Ritual, deterministic fixers, optional LLM fixer, Docker sandbox) and the static viewer are done. The viewer shows **recorded runs on five curated tombs**, each with a side-by-side "Séance vs LLM" comparison. There is no hosted live-run service.
 
 ## The hero flow
@@ -156,6 +160,13 @@ The project is spec-driven. Specs, steering and a hook live in `.kiro/`:
 
 Approximate counts from `frontend/public/demo-data/stats.json` (test functions are counted before parametrization, so real pytest cases are more): 74 of 90 spec tasks done, 803 test functions, 75 property tests, 13 golden log fixtures, 58 journal entries. The "Under the hood" page shows these numbers and eleven lessons from testing. The full log of how Kiro was used is in [docs/kiro-journal.md](docs/kiro-journal.md).
 
+## Development process and tools
+
+- **Kiro CLI** (on Windows, PowerShell) was used to implement every task in the `autopsy`, `fixers` and `ritual` specs, the sandbox, the LLM fixer and the viewer. The specs, steering documents and hook are in `.kiro/`.
+- **Claude (chat)** was used outside Kiro for planning, reviewing Kiro's logs, drafting the specs and prompts, and writing first drafts of helper scripts: `tomb-tools/`, `scripts/parity_check.py`, `scripts/export_fixtures.py`, `scripts/snapshot_tomb_files.py`, `scripts/tick_tasks.py`, `scripts/cleanup_sandbox.py`, `scripts/fe.cmd` and `scripts/fe.ps1`. Some of those were later changed by Kiro.
+- **Gemini** is used only by the optional LLM fixer at run time, never to write this repository.
+- Not used: MCP servers, custom agents, Kiro powers, Kiro Crew, the Kiro IDE.
+
 ## Limits
 
 - The viewer shows recorded runs, not live ones. Curated tombs only on the hosted site; arbitrary repos are local and best-effort.
@@ -170,11 +181,13 @@ The tombs belong to their original authors, pinned at the SHA shown on each tomb
 
 | Tomb | Repository | License |
 | --- | --- | --- |
-| django-userena | [bread-and-pepper/django-userena](https://github.com/bread-and-pepper/django-userena) | MIT |
+| django-userena | [bread-and-pepper/django-userena](https://github.com/bread-and-pepper/django-userena) | BSD (per its README; see the LICENSE file upstream) |
 | gargoyle | [disqus/gargoyle](https://github.com/disqus/gargoyle) | Apache-2.0 |
 | pyecharts-app | [pyecharts/pyecharts-app](https://github.com/pyecharts/pyecharts-app) | MIT |
 | channels-example | [jacobian/channels-example](https://github.com/jacobian/channels-example) | MIT |
 | Open-Data-Catalog | [opendataphilly/Open-Data-Catalog](https://github.com/opendataphilly/Open-Data-Catalog) | MIT |
+
+Check each tomb's LICENSE file upstream before reusing its code; this table was compiled for attribution only.
 
 Fonts (Poppins, Inter, JetBrains Mono) are open-licensed (OFL) and loaded from Google Fonts. Icons are drawn inline in `frontend/src/components/icons.tsx`.
 
