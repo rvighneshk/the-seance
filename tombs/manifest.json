@@ -171,7 +171,7 @@
       "status": "resurrected-library-smoke",
       "last_commit": "2016-08-24T14:09:20+02:00",
       "license_file_present": true,
-      "license_spdx": "MIT",
+      "license_spdx": "BSD",
       "frameworks": [
         "django"
       ],
@@ -250,7 +250,7 @@
       "status": "autopsy-verified",
       "last_commit": "2016-05-24T12:04:57-07:00",
       "license_file_present": true,
-      "license_spdx": "MIT",
+      "license_spdx": "BSD",
       "frameworks": [
         "django"
       ],
