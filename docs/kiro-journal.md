@@ -59,7 +59,7 @@ Raw material for the Devpost "How I used Kiro" write-up, the blog post, and the 
 | Nov 28 | Ritual task 7.2: shared venv volume | 4.56 | n/a | 15m 53s | 943 passed, 14 skipped; real-Docker test passed |
 | Nov 28 | Ritual task 10a: run_ritual.py CLI | 7.45 | n/a | 14m 52s | 11 new tests |
 
-Total so far: **251.19 credits recorded** across thirty-four Kiro sessions (the unrecorded Autopsy tasks 8, 9, 10 are not included). **Monthly usage limit reached on Nov 28; the 4,000 hackathon credits have not arrived.** The hackathon credits arrived later the same day (see the Day 1 entry), so the "remaining" column stops there. Sessions after Nov 28 (UI tasks, the LLM fixer, the loop fixes) were not logged per task; the account total in Kiro's `/usage` is the authoritative figure for those.
+Recorded per-task credits add up to **113.95** across thirty-four sessions up to Nov 28 (Autopsy tasks 8, 9, 10 were not recorded). The Kiro usage page showed **241.66 of 4,000** credits used in total on Dec 2, which is the authoritative figure; the later sessions (viewer, LLM fixer, loop fixes, recordings) were not logged per task. The Kiro monthly limit stopped work on Nov 28 and the 4,000 hackathon credits arrived later the same day.
 
 ---
 
@@ -562,6 +562,14 @@ Total so far: **251.19 credits recorded** across thirty-four Kiro sessions (the 
 
 ### Repository put in order
 - What happened: the folder is now a git repository connected to GitHub (it was not, see Day 1). Added an MIT `LICENSE`; recorded each tomb's license in the manifest from the Autopsy's GitHub check (four MIT, gargoyle Apache-2.0, all permissive); added the pyecharts-app smoke command to the manifest (marked unconfirmed); wrote `docs/llm-fixer.md` and `docs/demo-data.md`; checked that no exported file contains host paths or tokens.
+
+### Final review before submission (Dec 2)
+- Feature: Other
+- Tool used: Claude chat (review), by hand
+- What I checked: the README and this journal for secrets and host paths (none found), for stale statements (the credits line above was out of date and is fixed), and for overstatements. The README now links the viewer and the video (to be filled in), and has a section naming the tools used: Kiro CLI for implementation, Claude chat for planning, log review, spec and prompt drafting and first drafts of the helper scripts, Gemini only inside the optional LLM fixer.
+- Correction: the README listed django-userena as MIT, but its own README says it is BSD licensed. The license table now says BSD (per its README) and I must confirm each tomb's LICENSE file upstream. The other four came from the Autopsy's GitHub check and are still unverified by me.
+- Security: Kiro printed `GITHUB_TOKEN` in full during a `.env` check on Dec 1 and asked me to revoke it. Revoke it (GitHub -> Settings -> Developer settings -> Tokens) and create a new one only if needed; also rotate the Gemini key if it was ever shown.
+- Not done (honest list): no controlled spec-driven versus vibe-coding experiment; no MCP, custom agents, powers or Crew; the viewer shows recorded runs only.
 
 #### Decisions
 - Keep the LLM fixer: optional, off by default, never hosted, file edits only, and shown beside the deterministic result rather than mixed into it.
