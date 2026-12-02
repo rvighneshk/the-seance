@@ -181,10 +181,10 @@ The tombs belong to their original authors, pinned at the SHA shown on each tomb
 
 | Tomb | Repository | License |
 | --- | --- | --- |
-| django-userena | [bread-and-pepper/django-userena](https://github.com/bread-and-pepper/django-userena) | BSD (per its README; see the LICENSE file upstream) |
+| django-userena | [bread-and-pepper/django-userena](https://github.com/bread-and-pepper/django-userena) | BSD |
 | gargoyle | [disqus/gargoyle](https://github.com/disqus/gargoyle) | Apache-2.0 |
 | pyecharts-app | [pyecharts/pyecharts-app](https://github.com/pyecharts/pyecharts-app) | MIT |
-| channels-example | [jacobian/channels-example](https://github.com/jacobian/channels-example) | MIT |
+| channels-example | [jacobian/channels-example](https://github.com/jacobian/channels-example) | BSD |
 | Open-Data-Catalog | [opendataphilly/Open-Data-Catalog](https://github.com/opendataphilly/Open-Data-Catalog) | MIT |
 
 Check each tomb's LICENSE file upstream before reusing its code; this table was compiled for attribution only.
