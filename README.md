@@ -158,7 +158,7 @@ The project is spec-driven. Specs, steering and a hook live in `.kiro/`:
 - **A hook** that runs the fast test suite whenever the agent saves a Python file in `autopsy` or `tests`.
 - **Property-based tests** (Hypothesis). One exposed a flaw in the spec itself: patch application is not idempotent, so fixers must be.
 
-Approximate counts from `frontend/public/demo-data/stats.json` (test functions are counted before parametrization, so real pytest cases are more): 74 of 90 spec tasks done, 803 test functions, 75 property tests, 13 golden log fixtures, 58 journal entries. The "Under the hood" page shows these numbers and eleven lessons from testing. The full log of how Kiro was used is in [docs/kiro-journal.md](docs/kiro-journal.md).
+Approximate counts from `frontend/public/demo-data/stats.json` (test functions are counted before parametrization, so real pytest cases are more): 74 of 90 spec tasks done, 803 test functions, 1,030 passing pytest cases (across 803 test functions), 75 property tests, 13 golden log fixtures, 58 journal entries. The "Under the hood" page shows these numbers and eleven lessons from testing. The full log of how Kiro was used is in [docs/kiro-journal.md](docs/kiro-journal.md).
 
 ## Development process and tools
 
