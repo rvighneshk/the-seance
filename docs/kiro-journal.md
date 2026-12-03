@@ -607,15 +607,3 @@ The model-based classifier test agreed with an independent reference on 500 exam
 
 ### Kiro surfaces used
 - Kiro CLI on Windows (PowerShell) for every task. It shows credits and time per turn, which made the tracker possible. MCP servers, custom agents, powers and Kiro Crew were not used.
-
----
-
-## Write-up map (where each journal item goes in the Devpost submission)
-| Devpost question | Journal source |
-|---|---|
-| Spec-driven development | Day 1 task entries, "Real logs corrected the draft", Day 2 "The first LLM runs did nothing useful" (spec amendments) |
-| Steering strategy | "Steering: what mattered most" |
-| Agent hooks | "Hooks" table and the "Hooks: what I learned" entry |
-| Property-based testing | "Bugs caught by property-based testing" |
-| Kiro surfaces | "Kiro surfaces used" |
-| Results and honesty | Day 2 "Results: deterministic fixers vs LLM only" and "A dead container is not a verdict" |
