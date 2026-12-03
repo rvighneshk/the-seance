@@ -6,7 +6,7 @@ Old repositories rot: pinned packages get yanked, `setup.py` hooks stop working,
 
 Built solo for **Kiroween 2026**, category **Resurrection**.
 
-- **Live viewer (recorded runs, no setup):** <ADD THE GITHUB PAGES URL>
+- **Live viewer (recorded runs, no setup):** https://rvighneshk.github.io/the-seance/
 - **Demo video (under 3 minutes):** <ADD THE YOUTUBE URL>
 - **How Kiro was used:** [docs/kiro-journal.md](docs/kiro-journal.md) and the `.kiro/` folder (specs, steering, hook)
 
