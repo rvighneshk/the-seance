@@ -7,7 +7,7 @@ Old repositories rot: pinned packages get yanked, `setup.py` hooks stop working,
 Built solo for **Kiroween 2026**, category **Resurrection**.
 
 - **Live viewer (recorded runs, no setup):** https://rvighneshk.github.io/the-seance/
-- **Demo video (under 3 minutes):** <ADD THE YOUTUBE URL>
+- **Demo video (under 3 minutes):** https://www.youtube.com/watch?v=k_8h3yHdGzk
 - **How Kiro was used:** [docs/kiro-journal.md](docs/kiro-journal.md) and the `.kiro/` folder (specs, steering, hook)
 
 > **Status:** hackathon project. The backend (Autopsy, Ritual, deterministic fixers, optional LLM fixer, Docker sandbox) and the static viewer are done. The viewer shows **recorded runs on five curated tombs**, each with a side-by-side "Séance vs LLM" comparison. There is no hosted live-run service.
