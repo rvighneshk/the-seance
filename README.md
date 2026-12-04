@@ -51,7 +51,7 @@ The deterministic fixers are reproducible; model output varies between runs, so 
 - **The loop never edits files directly.** It applies `Patch` objects through a workspace that commits each one, so every change is logged and reversible. Only the files a patch changed are committed, so build output never enters the published patch.
 - **Stages are ordered:** install, compile, smoke test. A patch that moves the build back to an earlier stage is undone.
 - **Infrastructure failures are not verdicts.** A build that ends without exit codes (Docker stopped, out of memory) stops the Ritual with "sandbox error", and the exporter refuses to publish that run.
-- **The LLM is an optional last resort** (`backend/app/llm/`, `backend/app/fixers/llm_patch.py`). It is off by default, needs `LLM_ENABLED=true` and an explicit consent flag, and is never enabled in hosted mode. It may only propose file edits, which go through the same path and size checks as any patch; install requests, commands and URLs in a reply are ignored. It can retry a failure up to 3 times and is told which of its patches were undone. See [docs/llm-fixer.md](docs/llm-fixer.md).
+- **The LLM is an optional last resort** (`backend/app/llm/`, `backend/app/fixers/llm_patch.py`). It is off by default, needs `LLM_ENABLED=true` and an explicit consent flag, and is never enabled in hosted mode. It may only propose file edits, which go through the same path and size checks as any patch; install requests, commands and URLs in a reply are ignored. It can retry a failure up to 6 times and is told which of its patches were undone. See [docs/llm-fixer.md](docs/llm-fixer.md).
 - **Reproducible.** Every run starts from the SHA pinned in `tombs/manifest.json`.
 
 ## Safety
